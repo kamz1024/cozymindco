@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cozy Mind Co.</title>
+<meta name="claude:search" content="An enchanted-library website for a stationery, journalling and personal-growth brand. Visitors click one of five carved wooden doors to shop paper goods, book creative workshops from a calendar, explore guided growth boxes, reserve woodland retreats with deposits, or join book, journalling and writing communities. Ivory parchment pages with forest green and rose-gold accents; works like a storybook e-commerce and booking site prototype.">
+<meta name="description" content="The Cozy Mind Co. — Creative Paper to Inner Well-being. Stationery, journalling workshops, Cozy Mind Boxes, retreats and creative communities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cinzel:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"The Cozy Mind Co.","slogan":"Creative Paper to Inner Well-being.","description":"Connecting paper crafting and creative storytelling with personal growth, healing, workshops and retreats.","areaServed":"AE"}</script>
+<style>
+/* VOICE  occasion: feminine, calm, storybook-premium; quiet pages behind a rich enchanted hero
+   IDEA   an antique library you walk through: the locked hero artwork is the lobby, each door opens onto a parchment room
+   PICTURE the approved Final Version hero with five live door hit areas; door crops head each internal room
+   COLOUR warm ivory/parchment ground, forest + emerald for navigation and buttons, walnut structure, blush and rose-gold accents only
+   TYPE   Cormorant Garamond headings, Cinzel for tiny decorative labels, Source Sans 3 for all functional text
+   LAYOUT hero fits the laptop screen whole; phones get title crop + swipeable door rail; rooms run 1240px max, two columns collapsing below 860px */
+:root{color-scheme:light;--ink-deep:#112D20;--forest:#183D32;--emerald:#245548;--teal:#214A46;--blush:#D5A1AB;--rose:#B77C89;--sage:#A3AD91;--moss:#687B50;--ivory:#F5EDDF;--parch:#E5D2B4;--walnut:#50372A;--espresso:#30231D;--burgundy:#76332E;--rosegold:#B98A7C;--champ:#F2DFBC;--paper:#FBF6EE;--line:#DCC9AC;--hdr:104px;--serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;--deco:Cinzel,"Cormorant Garamond",serif;--sans:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--espresso);font:16.5px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--emerald);text-underline-offset:3px}
+a:hover{color:var(--forest)}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--ink-deep);font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,52px)}h2{font-size:clamp(30px,3.4vw,40px)}h3{font-size:24px}h4{font-size:20px}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--emerald);outline-offset:3px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--forest);color:var(--ivory);padding:10px 16px;border-radius:8px}
+.skip:focus{top:12px;color:var(--ivory)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+.nw{white-space:nowrap}
+.muted{color:#6b5a4c}
+.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--forest);background:var(--forest);color:var(--ivory);font:600 15.5px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--emerald);border-color:var(--emerald);color:var(--ivory)}
+.btn.ghost{background:transparent;color:var(--forest)}
+.btn.ghost:hover{background:var(--forest);color:var(--ivory)}
+.btn.light{background:var(--ivory);color:var(--forest);border-color:var(--ivory)}
+.btn.light:hover{background:var(--champ);border-color:var(--champ);color:var(--ink-deep)}
+.btn.sm{min-height:40px;padding:8px 16px;font-size:14.5px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.link{background:none;border:0;padding:0;color:var(--emerald);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--espresso);font:600 14px/1.2 var(--sans);cursor:pointer}
+.chip:hover{border-color:var(--emerald)}
+.chip[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:var(--ivory)}
+label{font-weight:600;font-size:14.5px;color:var(--ink-deep)}
+input,select,textarea{font:16px/1.4 var(--sans);color:var(--espresso);background:#fffdf9;border:1.5px solid #CDB89A;border-radius:10px;padding:11px 13px;width:100%;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 3px #24554833}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;accent-color:var(--forest);flex:none;margin:2px 0 0}
+.field{display:grid;gap:6px;margin-bottom:14px;align-content:start}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--espresso)}
+.err{color:#9b2c2c;font-size:14px;font-weight:600}
+.orn{display:block;width:220px;height:22px;margin:0 auto;color:var(--rosegold)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font:600 12.5px/1.4 var(--sans);background:var(--ivory);color:var(--forest);border:1px solid var(--line)}
+.badge.blush{background:#F4E2E5;border-color:#E8C6CC;color:#6E2F3A}
+.badge.green{background:var(--forest);border-color:var(--forest);color:var(--ivory)}
+.meter{height:7px;border-radius:9px;background:#E9DCC6;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--emerald);border-radius:9px}
+.meter.low i{background:var(--burgundy)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-4 4-5.6 7.5-5.6s6.3 1.6 7.5 5.6"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8 3.5v4M16 3.5v4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="16.8" cy="7.2" r=".7"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 19l1.3-3.8A7.5 7.5 0 1 1 9.2 18z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+<symbol id="p-journal" viewBox="0 0 64 64"><rect x="16" y="10" width="32" height="44" rx="3"/><path d="M22 10v44M48 26h4v12h-4M28 22h14M28 28h10"/></symbol>
+<symbol id="p-notebook" viewBox="0 0 64 64"><rect x="17" y="10" width="30" height="44" rx="2"/><path d="M13 16h8M13 24h8M13 32h8M13 40h8M13 48h8M27 20h14M27 26h14M27 32h10"/></symbol>
+<symbol id="p-bookmark" viewBox="0 0 64 64"><path d="M24 8h16v42l-8-7-8 7z"/><path d="M32 50v5"/><circle cx="32" cy="58" r="2.2"/><path d="M27 19c2 3 8 3 10 0M32 22v8"/></symbol>
+<symbol id="p-washi" viewBox="0 0 64 64"><circle cx="27" cy="30" r="15"/><circle cx="27" cy="30" r="6.5"/><path d="M41 34l17 5-2.5 8L38 42"/></symbol>
+<symbol id="p-sticker" viewBox="0 0 64 64"><path d="M14 12h30l8 8v32H14z"/><path d="M44 12v8h8"/><circle cx="26" cy="26" r="5"/><path d="M33 39c3-5 9-5 11 0M20 45l6-6 5 5"/></symbol>
+<symbol id="p-kit" viewBox="0 0 64 64"><rect x="12" y="25" width="40" height="27" rx="2"/><path d="M10 19h44v6H10zM32 19v33M32 19c-5-8-13-7-12-2s12 2 12 2c5-8 13-7 12-2s-12 2-12 2"/></symbol>
+<symbol id="p-scrap" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="3"/><rect x="20" y="20" width="18" height="14"/><path d="M20 24l4-4M38 30l-4 4M42 40h4M20 42h16"/></symbol>
+<symbol id="p-quill" viewBox="0 0 64 64"><path d="M50 8C32 12 21 26 19 44l-5 12"/><path d="M50 8c-2 14-12 26-29 32M27 30l8 2M31 22l7 2"/></symbol>
+<symbol id="p-gift" viewBox="0 0 64 64"><rect x="14" y="26" width="36" height="26" rx="2"/><path d="M12 20h40v6H12zM32 20v32M32 20c-4-8-12-8-11-3 1 4 11 3 11 3 4-8 12-8 11-3-1 4-11 3-11 3"/></symbol>
+<symbol id="p-planner" viewBox="0 0 64 64"><rect x="16" y="8" width="32" height="48" rx="2"/><path d="M22 18h20M30 28h12M30 38h12M30 48h8"/><rect x="22" y="26" width="4" height="4"/><rect x="22" y="36" width="4" height="4"/><rect x="22" y="46" width="4" height="4"/></symbol>
+<symbol id="p-tablet" viewBox="0 0 64 64"><rect x="14" y="8" width="36" height="48" rx="5"/><path d="M20 15h24v33H20zM24 23h16M24 29h12M24 35h14"/></symbol>
+<symbol id="p-cards" viewBox="0 0 64 64"><rect x="17" y="15" width="22" height="34" rx="3" transform="rotate(-14 28 32)"/><rect x="25" y="14" width="22" height="34" rx="3"/><path d="M36 25c-3.5 3-3.5 8 0 11 3.5-3 3.5-8 0-11z"/></symbol>
+<symbol id="p-candle" viewBox="0 0 64 64"><rect x="24" y="27" width="16" height="27" rx="2"/><path d="M32 27v-5M18 56h28"/><path d="M32 8c4 5 4 9 0 12-4-3-4-7 0-12z"/></symbol>
+<symbol id="p-tea" viewBox="0 0 64 64"><path d="M14 28h30v5a15 15 0 0 1-30 0z"/><path d="M44 31h4a5 5 0 0 1 0 10h-5M10 52h40M24 13c-2 3 2 5 0 8M32 11c-2 3 2 5 0 8"/></symbol>
+<symbol id="p-book" viewBox="0 0 64 64"><path d="M8 16c8-3 16-3 24 2v34c-8-5-16-5-24-2zM56 16c-8-3-16-3-24 2v34c8-5 16-5 24-2z"/></symbol>
+<symbol id="p-lantern" viewBox="0 0 64 64"><path d="M26 14h12l3 6H23z"/><rect x="22" y="20" width="20" height="26" rx="2"/><path d="M32 7v7M24 46h16l-2 6H26z"/><path d="M32 27c3 4 3 7 0 9-3-2-3-5 0-9z"/></symbol>
+<symbol id="p-leaf" viewBox="0 0 64 64"><path d="M12 52C20 30 36 18 54 12"/><path d="M24 40c-6-2-8-8-6-12 5 1 8 6 6 12zM34 30c-1-6 3-11 8-11 0 5-3 10-8 11zM40 25c5-2 10 0 12 4-5 2-10 0-12-4z"/></symbol>
+<symbol id="p-dl" viewBox="0 0 64 64"><path d="M32 10v28M22 28l10 10 10-10M14 40v12h36V40"/></symbol>
+<symbol id="p-brush" viewBox="0 0 64 64"><path d="M44 10l10 10-22 22-10-10z"/><path d="M22 32c-6 0-10 4-10 10 0 4-2 8-4 10 8 0 18-2 20-10"/></symbol>
+<symbol id="p-cottage" viewBox="0 0 64 64"><path d="M12 34L32 16l20 18M16 30v22h32V30"/><rect x="28" y="40" width="8" height="12"/><rect x="20" y="36" width="6" height="6"/><rect x="38" y="36" width="6" height="6"/></symbol>
+<symbol id="p-chat" viewBox="0 0 64 64"><path d="M10 14h30v20H22l-8 6v-6h-4z"/><path d="M44 24h10v18h-4v6l-7-6H30v-6"/></symbol>
+<symbol id="orn" viewBox="0 0 240 24"><path d="M8 12h78M154 12h78" stroke-width="1.2"/><path d="M120 3c-7 4-7 14 0 18 7-4 7-14 0-18z" stroke-width="1.3"/><path d="M110 12c-6 0-10-3-14-6M130 12c6 0 10-3 14-6M110 12c-6 0-10 3-14 6M130 12c6 0 10 3 14 6" stroke-width="1.1"/><circle cx="90" cy="12" r="1.6"/><circle cx="150" cy="12" r="1.6"/></symbol>
+<symbol id="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice"><rect width="320" height="180" style="fill:var(--s1)"/><circle cx="238" cy="58" r="44" fill="#fff" opacity=".18"/><path d="M0 112C50 82 98 92 148 100s110-30 172-12v92H0z" style="fill:var(--s2)"/><path d="M0 134c40-18 92-20 140-8s120 4 180-14v68H0z" style="fill:var(--s3)"/><g style="fill:var(--s4)"><path d="M28 140l14-46 14 46z"/><path d="M48 146l18-62 18 62z"/><path d="M252 142l13-40 13 40z"/><path d="M272 148l17-56 17 56z"/></g><path d="M150 132l26-20 26 20v24h-52z" fill="#50372A"/><path d="M144 134l32-26 32 26" fill="none" stroke="#30231D" stroke-width="5" stroke-linejoin="round"/><rect x="160" y="138" width="10" height="10" fill="#F2DFBC"/><rect x="182" y="138" width="10" height="10" fill="#F2DFBC"/><circle cx="165" cy="143" r="10" fill="#F2DFBC" opacity=".25"/><circle cx="187" cy="143" r="10" fill="#F2DFBC" opacity=".25"/><path d="M0 158c60-8 140-10 200-4s90 4 120 0v26H0z" style="fill:var(--s5)"/></symbol>
+</defs>
+</svg>
+
+<style>
+.util{background:var(--forest);color:var(--ivory);font-size:13.5px;text-align:center;padding:7px 16px;line-height:1.35}
+.util a{color:var(--champ)}
+.hdr{position:sticky;top:0;z-index:50;background:#F8F2E7}
+.hdr::after{content:"";display:block;height:4px;background:repeating-linear-gradient(90deg,#50372A 0 38px,#5d4131 38px 61px,#4a3226 61px 97px,#62452f 97px 120px)}
+.hdr-in{max-width:1440px;margin:auto;display:flex;align-items:center;gap:16px;padding:8px max(3vw,14px);min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink-deep)}
+.brand img{height:44px;width:auto}
+.brand span{font:600 23px/1 var(--serif);white-space:nowrap}
+.nav{display:flex;gap:2px;margin-inline:auto}
+.nav a{padding:12px 11px;color:var(--forest);font:600 15px/1 var(--sans);text-decoration:none;border-radius:8px;position:relative;white-space:nowrap}
+.nav a:hover{background:#EEE3D1}
+.nav a[aria-current=page]::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;background:var(--rosegold)}
+.tools{display:flex;gap:2px;margin-left:auto}
+.ic{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:50%;color:var(--forest);cursor:pointer;position:relative;text-decoration:none}
+.ic:hover{background:#ECE0CD;color:var(--forest)}
+.ic svg,.si{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.count{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--burgundy);color:#fff;font:700 11.5px/19px var(--sans);text-align:center}
+.count:empty{display:none}
+.menu-btn{display:none}
+@media (max-width:1080px){.nav{display:none}.menu-btn{display:grid}}
+@media (max-width:480px){.acct{display:none}.brand span{font-size:19px}.brand img{height:38px}.hdr-in{gap:6px}}
+</style>
+<div class="util" id="util">Prototype preview for approval · products, dates, prices and contact details shown are sample content</div>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <button class="ic menu-btn" id="menuBtn" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+    <a class="brand" href="#" aria-label="The Cozy Mind Co. home"><img src="assets/logo.webp" alt="" width="640" height="530"><span>The Cozy Mind Co.</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#shop">Shop</a><a href="#workshops">Workshops</a><a href="#inner-growth">Inner Growth</a><a href="#retreats">Retreats</a><a href="#community">Community</a><a href="#about">Our Story</a>
+    </nav>
+    <div class="tools">
+      <button class="ic" id="searchBtn" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      <a class="ic acct" href="#account" aria-label="Your account"><svg><use href="#i-user"/></svg></a>
+      <button class="ic" id="cartBtn" aria-label="Shopping bag"><svg><use href="#i-bag"/></svg><span class="count" id="cartCount"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div id="home">
+<style>
+.stage{position:relative;overflow:hidden;background:#3a2a20}
+.hero{position:relative;margin:0 auto;width:min(100%,max(780px,calc((100svh - var(--hdr)) * 1.7728)));aspect-ratio:1670/942;max-width:1670px}
+.hero img{position:absolute;inset:0;width:100%;height:100%}
+.hero canvas,.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero canvas{pointer-events:none}
+.door{cursor:pointer;outline:none}
+.door .hit{fill:transparent}
+.door .wash{opacity:0;mix-blend-mode:soft-light;transition:opacity .45s ease}
+.door .halo{fill:none;stroke:var(--champ);stroke-width:10;opacity:0;transition:opacity .35s ease}
+.door .rim{fill:none;stroke:var(--ivory);stroke-width:2.4;opacity:0;transition:opacity .35s ease}
+.door:hover .wash,.door:focus-visible .wash{opacity:1}
+.door:hover .halo{opacity:.8}
+.door:hover .rim{opacity:.55}
+.door:focus-visible .halo{opacity:1}
+.door:focus-visible .rim{opacity:1;stroke-width:4}
+.m-home{display:none}
+@media (min-width:820px){.stage::before{content:"";position:absolute;inset:-60px;background:url(assets/hero-small.webp) center/cover;filter:blur(30px) brightness(.5)}}
+@media (max-width:819px){
+.stage{display:none}
+.m-home{display:block;background:linear-gradient(180deg,#F1DCC4 0,#F3E4CF 68%,#7a5640 68.2%,#5b3e2d 100%);padding-bottom:18px}
+.m-top{position:relative;overflow:hidden}
+.m-top::before{content:"";position:absolute;inset:-30px;background:url(assets/hero-small.webp) center 6%/cover;filter:blur(18px);opacity:.75}
+.m-top::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(180deg,#F3E4CF00,#F3E4CF)}
+.m-title{position:relative;z-index:1;width:min(118%,700px);max-width:none;height:auto;margin-left:50%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,#000 82%,transparent);mask-composite:intersect}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(16px,calc(50% - min(31vw,150px)));scrollbar-width:none;outline-offset:-3px}
+.rail::-webkit-scrollbar{display:none}
+.dcard{flex:none;width:min(62vw,300px);scroll-snap-align:center;border-radius:46% 46% 10px 10px/26% 26% 10px 10px;overflow:hidden;box-shadow:0 10px 24px #0005;transition:transform .3s}
+.dcard img{width:100%;height:auto}
+.dcard:focus-visible{outline:3px solid var(--champ);outline-offset:3px}
+.rail-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.rail-ctl .ic{background:#F5EDDFdd;color:var(--forest)}
+.dots{display:flex;gap:8px}
+.dots button{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--champ);background:transparent;padding:0;cursor:pointer}
+.dots button[aria-current=true]{background:var(--champ)}
+.m-cap{color:var(--champ);text-align:center;font:600 22px/1.2 var(--serif);margin:10px 16px 0;min-height:27px}
+}
+.brandband{text-align:center;background:var(--ivory);padding:34px 16px 6px}
+.brand-desc{font:italic 500 clamp(22px,2.4vw,30px)/1.3 var(--serif);color:var(--ink-deep);max-width:760px;margin:14px auto 8px;text-wrap:balance}
+.motion{font-size:14px;color:#6b5a4c}
+.orn{fill:none;stroke:currentColor}
+.orn circle{fill:currentColor;stroke:none}
+.doorlinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.doorlinks a{padding:20px 18px;text-decoration:none;color:var(--espresso);display:grid;gap:4px;align-content:start;border-left:1px solid var(--line);transition:background .2s}
+.doorlinks a:first-child{border-left:0}
+.doorlinks a:hover{background:#EFE3D0}
+.dl-n{font:600 21px/1.15 var(--serif);color:var(--ink-deep)}
+.dl-d{font-size:14.5px;color:#6b5a4c}
+.dl-go{font-weight:600;font-size:14px;color:var(--emerald);margin-top:4px}
+@media (max-width:900px){.doorlinks{grid-template-columns:minmax(0,1fr)}.doorlinks a{border-left:0;border-top:1px solid var(--line);grid-template-columns:minmax(0,1fr) auto;align-items:center}.doorlinks a:first-child{border-top:0}.dl-go{grid-row:1/3;grid-column:2}.doorlinks .dl-go span{display:none}}
+</style>
+  <h1 class="sr">The Cozy Mind Co.</h1>
+  <p class="sr">Creative Paper to Inner Well-being.</p>
+  <section class="stage" aria-label="Enchanted library entrance">
+    <div class="hero" id="hero">
+      <picture><source media="(max-width:819px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="assets/hero.webp" width="1670" height="942" fetchpriority="high" alt="An enchanted library opening onto a misty woodland with a distant gazebo. Beneath the title The Cozy Mind Co. and the tagline Creative Paper to Inner Well-being stand five carved wooden doors with parchment labels."></picture>
+      <canvas id="motes" aria-hidden="true"></canvas>
+      <nav aria-label="The five doors">
+      <svg class="doors" id="doorSvg" viewBox="0 0 1670 942" focusable="false">
+        <defs>
+          <radialGradient id="washG" cx=".5" cy=".72" r=".52"><stop offset="0" stop-color="#F2DFBC" stop-opacity=".9"/><stop offset=".6" stop-color="#F5EDDF" stop-opacity=".35"/><stop offset="1" stop-color="#F5EDDF" stop-opacity="0"/></radialGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+        </defs>
+<a href="#shop" class="door" data-door="shop" aria-label="Paper &amp; Bookish Shop"><path class="wash" d="M60 838V483A161 165 0 0 1 382 483V838Z" fill="url(#washG)"/><path class="halo" d="M60 838V483A161 165 0 0 1 382 483V838Z" filter="url(#soft)"/><path class="rim" d="M60 838V483A161 165 0 0 1 382 483V838Z"/><path class="hit" d="M60 838V483A161 165 0 0 1 382 483V838Z"/></a>
+<a href="#workshops" class="door" data-door="workshops" aria-label="Creative Workshops &amp; Learning"><path class="wash" d="M392 812V500A146 150 0 0 1 684 500V812Z" fill="url(#washG)"/><path class="halo" d="M392 812V500A146 150 0 0 1 684 500V812Z" filter="url(#soft)"/><path class="rim" d="M392 812V500A146 150 0 0 1 684 500V812Z"/><path class="hit" d="M392 812V500A146 150 0 0 1 684 500V812Z"/></a>
+<a href="#inner-growth" class="door" data-door="inner-growth" aria-label="Inner Growth &amp; Transformation"><path class="wash" d="M696 812V502A146 150 0 0 1 988 502V812Z" fill="url(#washG)"/><path class="halo" d="M696 812V502A146 150 0 0 1 988 502V812Z" filter="url(#soft)"/><path class="rim" d="M696 812V502A146 150 0 0 1 988 502V812Z"/><path class="hit" d="M696 812V502A146 150 0 0 1 988 502V812Z"/></a>
+<a href="#retreats" class="door" data-door="retreats" aria-label="Retreats &amp; Escapes"><path class="wash" d="M1000 812V496A147 150 0 0 1 1294 496V812Z" fill="url(#washG)"/><path class="halo" d="M1000 812V496A147 150 0 0 1 1294 496V812Z" filter="url(#soft)"/><path class="rim" d="M1000 812V496A147 150 0 0 1 1294 496V812Z"/><path class="hit" d="M1000 812V496A147 150 0 0 1 1294 496V812Z"/></a>
+<a href="#community" class="door" data-door="community" aria-label="Community &amp; Connection"><path class="wash" d="M1304 838V483A169 165 0 0 1 1642 483V838Z" fill="url(#washG)"/><path class="halo" d="M1304 838V483A169 165 0 0 1 1642 483V838Z" filter="url(#soft)"/><path class="rim" d="M1304 838V483A169 165 0 0 1 1642 483V838Z"/><path class="hit" d="M1304 838V483A169 165 0 0 1 1642 483V838Z"/></a>
+      </svg>
+      </nav>
+    </div>
+  </section>
+  <section class="m-home" aria-label="Enchanted library entrance">
+    <div class="m-top"><img class="m-title" src="assets/title.webp" width="770" height="294" alt="The Cozy Mind Co. — Creative Paper to Inner Well-being." loading="lazy"></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Doors — swipe or use the arrows"><a class="dcard" href="#shop" data-door="shop"><img src="assets/door-shop.webp" alt="" width="346" height="548" loading="lazy"><span class="sr">Paper &amp; Bookish Shop</span></a><a class="dcard" href="#workshops" data-door="workshops"><img src="assets/door-workshops.webp" alt="" width="310" height="488" loading="lazy"><span class="sr">Creative Workshops &amp; Learning</span></a><a class="dcard" href="#inner-growth" data-door="inner-growth"><img src="assets/door-inner-growth.webp" alt="" width="310" height="486" loading="lazy"><span class="sr">Inner Growth &amp; Transformation</span></a><a class="dcard" href="#retreats" data-door="retreats"><img src="assets/door-retreats.webp" alt="" width="310" height="492" loading="lazy"><span class="sr">Retreats &amp; Escapes</span></a><a class="dcard" href="#community" data-door="community"><img src="assets/door-community.webp" alt="" width="358" height="548" loading="lazy"><span class="sr">Community &amp; Connection</span></a></div>
+    <p class="m-cap" id="mCap" aria-hidden="true"></p>
+    <div class="rail-ctl"><button class="ic" id="railPrev" aria-label="Previous door"><svg><use href="#i-left"/></svg></button><div class="dots" id="dots"><button type="button" aria-label="Door 1: Paper &amp; Bookish Shop"></button><button type="button" aria-label="Door 2: Creative Workshops &amp; Learning"></button><button type="button" aria-label="Door 3: Inner Growth &amp; Transformation"></button><button type="button" aria-label="Door 4: Retreats &amp; Escapes"></button><button type="button" aria-label="Door 5: Community &amp; Connection"></button></div><button class="ic" id="railNext" aria-label="Next door"><svg><use href="#i-right"/></svg></button></div>
+  </section>
+  <section class="brandband" aria-label="About the brand">
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <p class="brand-desc">Connecting paper crafting and creative storytelling with personal growth, healing, workshops and retreats.</p>
+    <button class="link motion" id="motionBtn" aria-pressed="false">Pause gentle motion</button>
+  </section>
+  <nav class="wrap" aria-label="Doors, as text links"><div class="doorlinks" id="doorLinks"><a href="#shop" data-doortext="shop"><span class="dl-n">Paper &amp; Bookish Shop</span><span class="dl-d">Stationery, journals, kits and digital downloads</span><span class="dl-go" aria-hidden="true">Enter &rarr;</span></a><a href="#workshops" data-doortext="workshops"><span class="dl-n">Creative Workshops &amp; Learning</span><span class="dl-d">Journalling, crafting and writing classes</span><span class="dl-go" aria-hidden="true">Enter &rarr;</span></a><a href="#inner-growth" data-doortext="inner-growth"><span class="dl-n">Inner Growth &amp; Transformation</span><span class="dl-d">The Cozy Mind Box and guided journeys</span><span class="dl-go" aria-hidden="true">Enter &rarr;</span></a><a href="#retreats" data-doortext="retreats"><span class="dl-n">Retreats &amp; Escapes</span><span class="dl-d">Reading, writing and wellness getaways</span><span class="dl-go" aria-hidden="true">Enter &rarr;</span></a><a href="#community" data-doortext="community"><span class="dl-n">Community &amp; Connection</span><span class="dl-d">Book club, journalling and writers circles</span><span class="dl-go" aria-hidden="true">Enter &rarr;</span></a></div></nav>
+  <div id="homeMore"></div>
+</div>
+<div id="view"></div>
+</main>
+<style>
+#view.enter,#home.enter{animation:fadeUp .45s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.door-hd,.page-hd{background:radial-gradient(120% 160% at 0% 0%,#F8EFE1 0,#EFE1CB 58%,#E8D6BB 100%);border-bottom:1px solid var(--line)}
+.door-hd .wrap{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center;padding-block:26px 30px}
+.dh-door{width:100%;height:auto;border-radius:47% 47% 10px 10px/30% 30% 10px 10px;box-shadow:0 14px 30px #30231d47}
+.page-hd .wrap{padding-block:26px 30px}
+.back{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--sans);color:var(--burgundy);text-decoration:none;margin-bottom:14px;padding:6px 0}
+.back:hover{color:var(--ink-deep)}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.dh-intro{font-size:18px;max-width:64ch;margin-bottom:12px}
+.jump{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;font-size:15px}
+@media(max-width:640px){.door-hd .wrap{grid-template-columns:96px minmax(0,1fr);align-items:start;gap:16px}.dh-intro{font-size:16.5px}.door-hd h1{font-size:32px}}
+.sec-hd{display:flex;justify-content:space-between;align-items:end;gap:10px 20px;margin-bottom:20px;flex-wrap:wrap}
+.sec-hd h2{margin:0}
+.sec-hd p{margin:6px 0 0;max-width:60ch}
+.alt{background:#EFE4D3}
+.green-band{background:var(--forest);color:#EEE5D6}
+.green-band h2,.green-band h3{color:var(--ivory)}
+.green-band a:not(.btn){color:var(--champ)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:20px}
+.pcard{position:relative;display:grid;grid-template-rows:auto 1fr;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px #50372a1f}
+.ph{aspect-ratio:4/3.3;display:grid;place-items:center;position:relative;color:var(--walnut)}
+.ph>svg{width:44%;height:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ph .sprig{position:absolute;right:8px;bottom:6px;width:22%;opacity:.45;stroke-width:1.3}
+.t0{background:radial-gradient(circle at 30% 22%,#FCF5EA,#E8D6B9)}
+.t1{background:radial-gradient(circle at 30% 22%,#FAEDEE,#E3C0C6);color:#6E2F3A}
+.t2{background:radial-gradient(circle at 30% 22%,#F0F2E9,#C7CEB6);color:#3D4D31}
+.t3{background:radial-gradient(circle at 30% 22%,#2E6152,#183D32);color:var(--champ)}
+.ph .tags{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.pbody{padding:14px 16px 16px;display:grid;gap:4px;align-content:start}
+.pname{font:600 20px/1.15 var(--serif);color:var(--ink-deep);text-decoration:none}
+.pname::before{content:"";position:absolute;inset:0}
+.pcat{font-size:13.5px;color:#6b5a4c}
+.price{font-weight:700;color:var(--forest);white-space:nowrap}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.prow .btn{position:relative;z-index:1}
+.shop-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px;align-items:start}
+.side{position:sticky;top:90px}
+.side h3{font-size:19px;margin:18px 0 6px}
+.side h3:first-child{margin-top:0}
+.cat{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;font:15px/1.3 var(--sans);color:var(--espresso);cursor:pointer}
+.cat:hover{background:#EBDFCC}
+.cat[aria-pressed=true]{background:var(--forest);color:var(--ivory)}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:end;margin-bottom:18px}
+.toolbar .field{margin:0}
+.cat-sel{display:none}
+.result-n{font-size:14.5px;color:#6b5a4c;margin-bottom:12px}
+.empty{padding:40px 20px;text-align:center;border:1px dashed #CDB89A;border-radius:14px;color:#6b5a4c}
+@media(max-width:860px){.shop-layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.cat-sel{display:grid}.toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.toolbar .q{grid-column:1/-1}}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pd .main-ph{border-radius:18px;aspect-ratio:1/1;border:1px solid var(--line)}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.thumbs .ph{aspect-ratio:1;border-radius:10px;border:1px solid var(--line)}
+.thumbs .ph>svg{width:40%}
+.pd-price{font:600 32px/1 var(--serif);color:var(--forest);margin:4px 0 12px}
+.opt{margin:16px 0}
+.opt>label,.opt>.lbl{display:block;margin-bottom:8px;font-weight:600;font-size:14.5px;color:var(--ink-deep)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid #CDB89A;border-radius:999px;background:#fffdf9}
+.qty button{width:42px;height:44px;border:0;background:none;cursor:pointer;color:var(--forest);display:grid;place-items:center;border-radius:999px}
+.qty button:disabled{opacity:.35;cursor:not-allowed}
+.qty .si{width:18px;height:18px}
+.qty output{min-width:28px;text-align:center;font-weight:700}
+.stock{font-size:14.5px;font-weight:600;color:var(--moss)}
+.stock.low{color:var(--burgundy)}
+.buyrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.note{background:#EFE4D3;border-radius:12px;padding:12px 14px;font-size:14.5px}
+.pairs{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+@media(max-width:860px){.pd{grid-template-columns:minmax(0,1fr)}}
+.ws-layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:34px;align-items:start}
+.cal{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:90px}
+.cal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal-hd h3{margin:0;font-size:22px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.dow{font-size:12.5px;font-weight:700;color:#6b5a4c;padding:6px 0}
+.cal-grid button{aspect-ratio:1;border:0;border-radius:10px;background:none;font:600 14.5px var(--sans);color:#8a7a6c;position:relative;padding:0}
+.cal-grid button.has{cursor:pointer;background:#E6EBDD;color:var(--forest)}
+.cal-grid button.has:hover{background:#D6DFCA}
+.cal-grid button.has::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--rose)}
+.cal-grid button[aria-pressed=true]{background:var(--forest);color:var(--ivory)}
+.cal-grid button.today{box-shadow:inset 0 0 0 1.5px var(--rosegold)}
+.cal-grid .nd{aspect-ratio:1;display:grid;place-items:center;font:600 14.5px var(--sans);color:#9b8b7d;border-radius:10px}
+.cal-grid .nd.today{box-shadow:inset 0 0 0 1.5px var(--rosegold)}
+.ic[disabled]{opacity:.35;cursor:not-allowed}
+.wlist{display:grid;gap:14px}
+.wcard{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:20px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;align-items:start}
+.wdate{text-align:center;border-right:1px solid var(--line);padding-right:16px}
+.wdate b{display:block;font:600 44px/1 var(--serif);color:var(--forest)}
+.wdate span{display:block;font-size:13.5px;font-weight:700;color:var(--burgundy)}
+.wcard h3{margin:2px 0 4px}
+.wmeta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px;color:#5b4a3d;margin:2px 0 8px}
+.wmeta span{display:inline-flex;gap:6px;align-items:center}
+.wmeta .si{width:17px;height:17px}
+.wside{display:grid;gap:8px;justify-items:end;min-width:160px;text-align:right}
+.spaces{font-size:14px;font-weight:600;width:100%}
+.spaces .meter{margin-top:5px}
+@media(max-width:980px){.ws-layout{grid-template-columns:minmax(0,1fr)}.cal{position:static;max-width:420px}}
+@media(max-width:620px){.wcard{grid-template-columns:62px minmax(0,1fr);gap:14px;padding:16px}.wside{grid-column:1/-1;justify-items:stretch;text-align:left;min-width:0;grid-template-columns:minmax(0,1fr) auto;align-items:center}.wside .spaces{grid-column:1/-1}.wdate{padding-right:10px}.wdate b{font-size:34px}}
+.flag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.boxart{width:100%;height:auto;max-width:520px;margin:auto;display:block}
+.inside{columns:2;column-gap:24px;padding:0;margin:8px 0 16px;list-style:none}
+.inside li{break-inside:avoid;display:flex;gap:8px;margin-bottom:6px}
+.inside .si{width:18px;height:18px;margin-top:3px;color:var(--rosegold)}
+.colls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.coll{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start}
+.coll h3{font:600 17px/1.2 var(--deco);letter-spacing:.05em;color:var(--forest);margin:0}
+.coll p{font-size:15px;margin:0}
+.formats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fmt{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px;color:var(--ink-deep)}
+.fmt svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--walnut);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.disclaimer{border:1px solid #DDBDB4;background:#F8ECE8;border-radius:14px;padding:18px 20px}
+.disclaimer h3{font-size:21px;color:var(--burgundy)}
+@media(max-width:1060px){.colls{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:860px){.flag{grid-template-columns:minmax(0,1fr)}.formats{grid-template-columns:repeat(2,minmax(0,1fr))}.inside{columns:1}}
+.rlist{display:grid;gap:18px}
+.rcard{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr) auto;gap:22px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rart{display:block;width:100%;height:100%;min-height:190px}
+.rbody{padding:20px 0}
+.rbody h3{margin:4px 0 6px;font-size:26px}
+.rside{padding:20px 22px;display:grid;gap:8px;align-content:center;justify-items:end;text-align:right;border-left:1px solid var(--line);min-width:210px}
+.from{font-size:13.5px;color:#6b5a4c}
+.big-price{font:600 28px/1 var(--serif);color:var(--forest);white-space:nowrap}
+@media(max-width:900px){.rcard{grid-template-columns:minmax(0,1fr)}.rart{min-height:150px;height:170px}.rbody{padding:0 18px}.rside{border-left:0;border-top:1px solid var(--line);justify-items:start;text-align:left;min-width:0}}
+.rd{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:40px;align-items:start}
+.rd-art{width:100%;height:220px;border-radius:18px;display:block;margin-bottom:20px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;position:sticky;top:90px}
+.panel h3{font-size:24px}
+.itin{list-style:none;padding:0;margin:0 0 8px}
+.itin li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.itin b{font:600 20px/1.2 var(--serif);color:var(--forest)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.ticks li{display:flex;gap:8px}
+.ticks .si{width:18px;height:18px;color:var(--emerald);margin-top:3px}
+.ticks.no .si{color:var(--burgundy)}
+.radio-card{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;font-weight:400;font-size:15px;color:var(--espresso);background:#fffdf9}
+.radio-card:has(input:checked){border-color:var(--forest);background:#EEF1EA}
+.radio-card b{color:var(--ink-deep)}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:15px;margin:12px 0}
+.sum span:nth-child(even){text-align:right;white-space:nowrap}
+.sum .tot{font-weight:700;font-size:17px;color:var(--ink-deep);border-top:1px solid var(--line);padding-top:8px}
+@media(max-width:980px){.rd{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.itin li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.comm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:36px;border-top:1px solid var(--line)}
+.comm:first-child{border-top:0;padding-top:0}
+.comm-art{border-radius:22px;aspect-ratio:5/4;display:grid;place-items:center;position:relative;overflow:hidden}
+.comm-art svg{width:40%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.comm h3{font-size:clamp(26px,3vw,34px)}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.soc .si{width:19px;height:19px}
+.evs{display:grid;gap:0;margin:10px 0 0;padding:0;list-style:none}
+.evs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.evs b{color:var(--burgundy);font-size:14.5px;white-space:nowrap}
+.ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.ig div{aspect-ratio:1;border-radius:10px;display:grid;place-items:center}
+.ig svg{width:42%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){.comm{grid-template-columns:minmax(0,1fr)}.comm-art{aspect-ratio:16/7}.comm-art svg{width:18%}}
+@media(max-width:640px){.ig{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.news{background:linear-gradient(180deg,#EADBC2,#E3CFAF)}
+.news .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.nform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.nform .check{grid-column:1/-1;font-size:14px}
+.nform .ok{grid-column:1/-1;font-weight:600;color:var(--forest)}
+@media(max-width:760px){.news .wrap{grid-template-columns:minmax(0,1fr)}.nform{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
+@media(max-width:860px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.hret{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hret svg{width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;display:block}
+@media(max-width:860px){.hret{grid-template-columns:minmax(0,1fr)}}
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 40px 16px 0;font:600 21px/1.25 var(--serif);color:var(--ink-deep);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:8px;top:12px;font:400 26px/1 var(--sans);color:var(--emerald)}
+.faq details[open] summary::after{content:"–"}
+.faq details>div{padding:0 0 18px;max-width:68ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.policy{max-width:780px}
+.policy h2{font-size:32px}
+.draft{display:inline-block;background:#F4E2E5;color:#6E2F3A;border-radius:8px;padding:4px 10px;font-size:13.5px;font-weight:600;margin-bottom:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.co{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:36px;align-items:start}
+.co-sec{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.co-sec h2{font-size:26px}
+.pay-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.co .panel{top:90px}
+@media(max-width:980px){.co{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.row2,.pay-opts{grid-template-columns:minmax(0,1fr)}}
+.citems{list-style:none;margin:0;padding:0}
+.citem{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.citem .ph{aspect-ratio:1;border-radius:10px}
+.citem .ph>svg{width:58%}
+.citem b{font:600 18px/1.15 var(--serif);color:var(--ink-deep);display:block}
+.citem .small{color:#6b5a4c}
+.citem .qty button{width:34px;height:36px}
+.ci-r{display:grid;gap:6px;justify-items:end}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.steps span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#E9DCC6;color:#6b5a4c}
+.steps span.on{background:var(--forest);color:var(--ivory)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.swc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.swc i{display:block;height:70px}
+.swc div{padding:10px 12px;font-size:14px;display:grid;gap:2px}
+.swc b{color:var(--ink-deep);font-size:15px}
+.pass{color:var(--emerald);font-weight:700}
+.fail{color:var(--burgundy);font-weight:700}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:700;color:var(--ink-deep)}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px}
+.assets figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;align-content:start}
+.assets img{width:100%;height:150px;object-fit:contain;border-radius:8px;background:repeating-conic-gradient(#efe6d8 0 25%,#f9f4ec 0 50%) 0 0/16px 16px}
+.assets figure.dark img{background:var(--forest)}
+.assets figcaption{font-size:13.5px}
+.ftr{background:var(--forest);color:#E8DFD0}
+.ftr::before{content:"";display:block;height:6px;background:repeating-linear-gradient(90deg,#50372A 0 38px,#5d4131 38px 61px,#4a3226 61px 97px,#62452f 97px 120px)}
+.ftr-top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;padding-block:44px 30px}
+.ftr h2{font-size:20px;color:var(--champ);margin-bottom:12px}
+.ftr a{color:var(--ivory);text-decoration:none}
+.ftr a:hover{text-decoration:underline;color:#fff}
+.ftr ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:15px}
+.ftr-logo{width:96px;height:auto;margin-bottom:10px}
+.ftr .tag{font:italic 500 21px/1.3 var(--serif);color:var(--champ);margin:2px 0 12px}
+.ftr-bot{border-top:1px solid #ffffff26;padding-block:18px 26px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:13.5px;color:#D5CBBB}
+.ftr .soc .btn{min-height:42px}
+@media(max-width:900px){.ftr-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ftr-top{grid-template-columns:minmax(0,1fr)}}
+dialog{border:0;padding:0;background:var(--ivory);color:var(--espresso);width:min(560px,calc(100vw - 24px));max-width:none;border-radius:18px;box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:#1d150fb8}
+.dlg-in{padding:22px 24px 24px}
+.dlg-hd{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:6px}
+.dlg-hd h2{font-size:30px;margin:4px 0 0}
+.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100vw);border-radius:0}
+.drawer.left{margin:0 auto 0 0;width:min(340px,92vw)}
+.drawer[open]{animation:slideIn .28s ease}
+.drawer.left[open]{animation:slideL .28s ease}
+@keyframes slideIn{from{transform:translateX(40px);opacity:.5}}
+@keyframes slideL{from{transform:translateX(-40px);opacity:.5}}
+.drawer .dlg-in{display:flex;flex-direction:column;height:100%}
+.drawer .scroll{flex:1;overflow:auto;margin:0 -24px;padding:0 24px}
+.mnav{display:grid;gap:2px;margin-top:10px}
+.mnav a{padding:13px 8px;border-bottom:1px solid var(--line);text-decoration:none;font:600 21px/1.2 var(--serif);color:var(--ink-deep)}
+.mnav a.sub{font:600 15.5px/1.3 var(--sans);color:var(--forest);border:0;padding:9px 8px}
+.sres{list-style:none;padding:0;margin:12px 0 0;max-height:min(60vh,520px);overflow:auto}
+.sres li a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:10px 8px;border-radius:10px;text-decoration:none;color:var(--espresso)}
+.sres li a:hover{background:#EBDFCC}
+.sres .k{grid-row:1/3;font-size:12.5px;font-weight:700;color:var(--burgundy);width:84px;padding-top:3px}
+.sres b{font:600 18px/1.2 var(--serif);color:var(--ink-deep)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink-deep);color:var(--ivory);padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .3s,transform .3s;z-index:300;max-width:calc(100vw - 32px);box-shadow:0 10px 30px #0004;pointer-events:none;font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.portal{position:fixed;z-index:120;pointer-events:none;background-size:cover;background-position:center;border-radius:46% 46% 10px 10px/28% 28% 10px 10px}
+.veil{position:fixed;inset:0;z-index:119;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#F2DFBCd9 0,#F5EDDF66 35%,#F5EDDF00 70%)}
+</style>
+
+<footer class="ftr">
+  <div class="wrap ftr-top">
+    <div>
+      <img class="ftr-logo" src="assets/logo-ivory.webp" alt="" width="640" height="532" loading="lazy">
+      <h2 style="font-size:26px;color:var(--ivory);margin:0">The Cozy Mind Co.</h2>
+      <p class="tag">Creative Paper to Inner Well-being.</p>
+      <p class="small" style="max-width:36ch">Connecting paper crafting and creative storytelling with personal growth, healing, workshops and retreats.</p>
+      <div class="soc"><a class="btn light sm" href="#community" data-social="instagram"><svg class="si"><use href="#i-cam"/></svg>Instagram</a><a class="btn light sm" href="#community" data-social="whatsapp"><svg class="si"><use href="#i-chat"/></svg>WhatsApp</a></div>
+    </div>
+    <div>
+      <h2>The five doors</h2>
+      <ul><li><a href="#shop">Paper &amp; Bookish Shop</a></li><li><a href="#workshops">Creative Workshops &amp; Learning</a></li><li><a href="#inner-growth">Inner Growth &amp; Transformation</a></li><li><a href="#retreats">Retreats &amp; Escapes</a></li><li><a href="#community">Community &amp; Connection</a></li></ul>
+    </div>
+    <div>
+      <h2>Help &amp; about</h2>
+      <ul><li><a href="#about">About us &amp; our story</a></li><li><a href="#contact">Contact us</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#account">Your account</a></li><li><a href="#search">Search</a></li><li><a href="#style-guide">Design tokens (for approval)</a></li></ul>
+    </div>
+    <div>
+      <h2>Policies</h2>
+      <ul><li><a href="#policy-shipping">Shipping &amp; delivery</a></li><li><a href="#policy-returns">Returns &amp; refunds</a></li><li><a href="#policy-digital">Digital product terms</a></li><li><a href="#policy-workshops">Workshop policies</a></li><li><a href="#policy-retreats">Retreat booking &amp; cancellation</a></li><li><a href="#policy-disclaimer">Personal development disclaimer</a></li><li><a href="#policy-privacy">Privacy policy</a></li><li><a href="#policy-terms">Terms &amp; conditions</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap ftr-bot">
+    <span>© 2026 The Cozy Mind Co. · Dubai, United Arab Emirates · Prices in AED, VAT inclusive</span>
+    <span>Visa · Mastercard · Apple Pay · Google Pay · PayPal (subject to UAE gateway approval)</span>
+  </div>
+</footer>
+
+<dialog id="cartDlg" class="drawer" aria-labelledby="cartTitle"><div class="dlg-in" id="cartIn"></div></dialog>
+<dialog id="menuDlg" class="drawer left" aria-label="Menu">
+  <div class="dlg-in">
+    <div class="dlg-hd"><a class="brand" href="#" data-close><img src="assets/logo.webp" alt="" width="640" height="530" style="height:40px;width:auto"><span style="font:600 21px/1 var(--serif)">The Cozy Mind Co.</span></a><button class="ic" data-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button></div>
+    <nav class="mnav" aria-label="Mobile">
+      <a href="#" data-close>Return to the Library</a><a href="#shop" data-close>Paper &amp; Bookish Shop</a><a href="#workshops" data-close>Creative Workshops &amp; Learning</a><a href="#inner-growth" data-close>Inner Growth &amp; Transformation</a><a href="#retreats" data-close>Retreats &amp; Escapes</a><a href="#community" data-close>Community &amp; Connection</a>
+      <a class="sub" href="#about" data-close>About us &amp; our story</a><a class="sub" href="#account" data-close>Your account</a><a class="sub" href="#contact" data-close>Contact us</a><a class="sub" href="#faq" data-close>FAQ</a>
+    </nav>
+  </div>
+</dialog>
+<dialog id="searchDlg" aria-labelledby="searchTitle" style="margin-top:8vh;width:min(640px,calc(100vw - 24px))">
+  <div class="dlg-in">
+    <div class="dlg-hd"><h2 id="searchTitle">Search the library</h2><button class="ic" data-close aria-label="Close search"><svg><use href="#i-close"/></svg></button></div>
+    <label class="sr" for="sq">Search products, workshops, retreats and pages</label>
+    <input id="sq" type="search" placeholder="Try journal, washi, retreat, writing…" autocomplete="off">
+    <ul class="sres" id="sres" aria-live="polite"></ul>
+  </div>
+</dialog>
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg-in" id="dlgIn"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const DOORS=[
+ {id:'shop',name:'Paper & Bookish Shop',d:'Stationery, journals, kits and digital downloads'},
+ {id:'workshops',name:'Creative Workshops & Learning',d:'Journalling, crafting and writing classes'},
+ {id:'inner-growth',name:'Inner Growth & Transformation',d:'The Cozy Mind Box and guided journeys'},
+ {id:'retreats',name:'Retreats & Escapes',d:'Reading, writing and wellness getaways'},
+ {id:'community',name:'Community & Connection',d:'Book club, journalling and writers circles'}];
+const CATS=[
+ ['Paper goods',[['exclusive','Exclusive Cozy Mind Co. stationery',p=>!!p.ex],['personalised','Customised & personalised stationery',p=>p.c==='personalised'||!!p.per],['journals','Journals & notebooks'],['bookmarks','Bookmarks'],['accessories','Bookish accessories'],['stickers','Stickers & washi tapes'],['junk','Junk journalling kits'],['scrap','Scrapbooking supplies'],['craft','Paper crafting kits'],['reading','Reading journals & trackers']]],
+ ['Gifts & collections',[['gifts','Curated gift sets'],['seasonal','Seasonal collections',p=>!!p.sea],['limited','Limited-edition products',p=>!!p.lim],['giftcards','Gift cards']]],
+ ['Digital downloads',[['planners','Printable planners'],['djournals','Digital journals'],['dstationery','Digital stationery'],['dkits','Downloadable creative kits']]]];
+const P=[
+ {id:'signature-journal',n:'Enchanted Library Signature Journal',c:'journals',p:145,s:24,i:'p-journal',t:3,ex:1,per:1,v:['Cover',['Evergreen','Dusty blush','Walnut']],d:'A lay-flat A5 journal with 192 ivory pages, a ribbon marker and a gently debossed library-arch cover. Our signature notebook for morning pages, reading notes and reflections.'},
+ {id:'monogram-stationery',n:'Personalised Monogram Stationery Set',c:'personalised',p:165,s:15,i:'p-quill',t:0,ex:1,per:1,req:1,v:['Paper',['Warm ivory','Dusty blush']],d:'Twenty correspondence cards with matching envelopes, finished with your initials in a delicate script foil. Made to order in 3–5 working days.'},
+ {id:'notebook-trio',n:'Ivy & Ink Notebook Trio',c:'journals',p:98,s:40,i:'p-notebook',t:2,v:['Ruling',['Lined','Dotted','Plain']],d:'Three slim A5 notebooks with botanical covers in sage, blush and parchment. 64 pages each, for lists, quotes and travel notes.'},
+ {id:'botanical-bookmarks',n:'Pressed Botanical Bookmark Set',c:'bookmarks',p:45,s:60,i:'p-bookmark',t:1,d:'Four laminated bookmarks with real pressed flowers and silk tassels. No two sets are exactly alike.'},
+ {id:'quill-bookmark',n:'Rose-Gold Quill Bookmark',c:'bookmarks',p:39,s:4,i:'p-quill',t:3,lim:1,ex:1,d:'A slim metal bookmark shaped like our signature quill, in a soft rose-gold finish. Limited first run.'},
+ {id:'book-light',n:'Library Lantern Book Light',c:'accessories',p:89,s:18,i:'p-lantern',t:0,d:'A clip-on reading light with a warm, candle-toned glow and three brightness levels. Rechargeable by USB-C.'},
+ {id:'book-sleeve',n:'Reading Nook Book Sleeve',c:'accessories',p:75,s:12,i:'p-book',t:1,v:['Fabric',['Forest velvet','Blush linen']],d:'A padded sleeve that protects paperbacks and hardbacks in your tote, with a snap closure and a small pocket for bookmarks.'},
+ {id:'washi-collection',n:'Woodland Washi Tape Collection',c:'stickers',p:59,s:35,i:'p-washi',t:2,d:'Six rolls of washi tape in ivy, fern, blush rose and parchment-script patterns. Easy to tear and repositionable.'},
+ {id:'sticker-sheets',n:'Fairytale Library Sticker Sheets',c:'stickers',p:35,s:50,i:'p-sticker',t:1,d:'Five matte sticker sheets with lanterns, teacups, keys, books and botanical frames for journals and planners.'},
+ {id:'junk-journal-kit',n:'Vintage Ephemera Junk Journal Kit',c:'junk',p:185,s:9,i:'p-kit',t:0,ex:1,d:'Everything to begin a junk journal: a stitched signature book, ephemera pack, tags, envelopes, lace, twine, stickers and a step-by-step guide.'},
+ {id:'scrapbook-bundle',n:'Memory Keeper Scrapbook Bundle',c:'scrap',p:129,s:14,i:'p-scrap',t:2,d:'A linen-bound 12×12 scrapbook with photo corners, journalling cards, adhesive dots and a pack of patterned papers.'},
+ {id:'lantern-kit',n:'Paper Lantern Crafting Kit',c:'craft',p:110,s:8,i:'p-lantern',t:3,d:'Fold and assemble two paper lanterns with pre-cut templates, vellum panels and LED tea lights included.'},
+ {id:'reading-journal',n:'A Year of Reading Journal & Tracker',c:'reading',p:120,s:22,i:'p-book',t:0,per:1,d:'Log every book of the year: reading trackers, review pages, quote collections, a to-be-read shelf and monthly reflections.'},
+ {id:'reader-gift-set',n:'The Cozy Reader Gift Set',c:'gifts',p:249,s:7,i:'p-gift',t:1,ex:1,d:'Our signature journal, book light, botanical bookmarks and a loose-leaf tea tin, gift-wrapped with a handwritten card.'},
+ {id:'winter-hearth-box',n:'Winter Hearth Collection Box',c:'gifts',p:195,s:5,i:'p-candle',t:3,sea:1,lim:1,d:'A seasonal box of fireside stationery: a winter journal, candle-motif stickers, washi, a soy candle and a reflective writing prompt deck.'},
+ {id:'printable-planner',n:'Printable Enchanted Planner 2027',c:'planners',p:49,dg:1,i:'p-planner',t:0,v:['Size',['A4','A5','US Letter']],d:'Over 180 printable pages: yearly, monthly and weekly spreads, habit trackers and reading logs in our library style. Instant PDF download.'},
+ {id:'digital-reading-journal',n:'Digital Reading Journal',c:'djournals',p:39,dg:1,i:'p-tablet',t:2,v:['Layout',['Portrait','Landscape']],d:'A hyperlinked PDF journal for tablet note-taking apps, with tabbed sections for books, reviews, quotes and reading challenges.'},
+ {id:'digital-stickers',n:'Woodland Digital Sticker Pack',c:'dstationery',p:25,dg:1,i:'p-sticker',t:1,d:'Over 300 transparent-background stickers for digital planning, from ivy borders to teacups and keys.'},
+ {id:'ephemera-printables',n:'Printable Ephemera Kit',c:'dkits',p:35,dg:1,i:'p-dl',t:0,d:'Print-at-home ephemera for junk journalling: tickets, letters, labels, botanical plates and vintage book pages.'},
+ {id:'gift-card',n:'The Cozy Mind Co. Gift Card',c:'giftcards',p:100,dg:1,i:'p-gift',t:3,v:['Amount',['AED 100','AED 250','AED 500']],vp:[100,250,500],d:'A digital gift card delivered by email, redeemable across the shop, workshops, Cozy Mind Boxes and retreats.'},
+ {id:'cozy-mind-box',sec:'growth',n:'The Cozy Mind Box',c:'growth',p:395,s:16,i:'p-gift',t:3,ex:1,v:['Edition',['Signature box','Signature box + digital companion']],vp:[395,445],d:'Our flagship guided transformation journey in a keepsake box: coaching cards, a guided journal, creative activities and gentle exercises that work together over six weeks.'},
+ {id:'coaching-cards',sec:'growth',n:'Gentle Questions Coaching Card Deck',c:'growth',p:120,s:30,i:'p-cards',t:1,d:'Fifty-two reflective coaching prompts across self-worth, rest, relationships and goals, in a keepsake box.'},
+ {id:'growth-journal',sec:'growth',n:'Becoming: A Guided Growth Journal',c:'growth',p:135,s:20,i:'p-journal',t:2,d:'Twelve weeks of guided prompts, habit pages and gentle check-ins for steady personal growth.'},
+ {id:'digital-workbook',sec:'growth',n:'Quiet Mind Digital Workbook',c:'growth',p:59,dg:1,i:'p-tablet',t:0,d:'A printable and tablet-friendly workbook of exercises for overthinking, worry and rest.'},
+ {id:'printable-exercises',sec:'growth',n:'Self-Compassion Printable Exercises',c:'growth',p:29,dg:1,i:'p-planner',t:1,d:'Ten printable reflection exercises for kinder self-talk, with a gentle weekly tracker.'},
+ {id:'expansion-pack',sec:'growth',n:'Rest & Gratitude Expansion Pack',c:'growth',p:85,s:25,i:'p-candle',t:2,d:'Add-on cards, prompts and a mini journal that extend your Cozy Mind Box with a rest and gratitude theme.'}];
+const W=[
+ {id:'winter-junk-journal',t:'Winter Junk Journal Afternoon',c:'Junk journalling',d:'2026-12-12',st:'14:00',en:'17:00',m:'In person',p:220,cap:12,bk:9,i:'p-kit',desc:'Build a winter-themed junk journal from vintage ephemera, lace, tea-dyed papers and pockets. All materials and tea included.'},
+ {id:'closing-the-year',t:'Guided Journalling: Closing the Year Gently',c:'Guided journalling',d:'2026-12-16',st:'19:30',en:'21:00',m:'Online',p:95,cap:30,bk:18,i:'p-journal',desc:'A calm evening of guided prompts to look back with kindness and set soft intentions for the year ahead.'},
+ {id:'pressed-flower-bookmarks',t:'Pressed Flower Bookmark Making',c:'Bookmark making',d:'2026-12-19',st:'10:30',en:'12:30',m:'In person',p:160,cap:10,bk:10,i:'p-bookmark',desc:'Press, arrange and seal botanical bookmarks to keep or gift, finished with silk tassels.'},
+ {id:'vision-board-2027',t:'Vision Board Morning for 2027',c:'Vision boards',d:'2027-01-09',st:'10:00',en:'13:00',m:'In person',p:240,cap:16,bk:7,i:'p-scrap',desc:'Collage your hopes for the year with curated magazines, papers and prompts, then turn the board into a pocket journal.'},
+ {id:'storytelling-scrapbooks',t:'Storytelling Through Scrapbooks',c:'Scrapbooking',d:'2027-01-14',st:'18:30',en:'21:00',m:'In person',p:210,cap:12,bk:4,i:'p-scrap',desc:'Bring a handful of photos and leave with three finished scrapbook pages that tell their story.'},
+ {id:'first-page',t:'Creative Writing: The First Page',c:'Creative writing',d:'2027-01-21',st:'19:00',en:'21:00',m:'Online',p:120,cap:20,bk:11,i:'p-quill',desc:'Openings, voice and atmosphere: write and share the first page of a story in a supportive small group.'},
+ {id:'tea-and-tales',t:'Tea & Tales: An Evening of Storytelling',c:'Storytelling',d:'2027-01-28',st:'19:00',en:'21:00',m:'In person',p:140,cap:18,bk:6,i:'p-tea',desc:'Learn simple storytelling structures over tea, then tell a short true or imagined tale to the circle.'},
+ {id:'paper-lantern',t:'Paper Lantern Craft Workshop',c:'Paper crafting',d:'2027-01-31',st:'15:00',en:'17:30',m:'In person',p:195,cap:12,bk:2,i:'p-lantern',desc:'Cut, fold and assemble two vellum paper lanterns lit with LED tea lights.'},
+ {id:'self-compassion-circle',t:'Self-Compassion Journalling Circle',c:'Personal development',d:'2027-02-06',st:'10:00',en:'12:00',m:'In person',p:150,cap:14,bk:6,i:'p-candle',desc:'Gentle journalling exercises for kinder self-talk, guided by our studio host. A reflective session, not therapy.'},
+ {id:'journalling-beginners',t:'Creative Journalling for Beginners',c:'Creative journalling',d:'2027-02-11',st:'19:00',en:'20:30',m:'Online',p:85,cap:40,bk:13,i:'p-notebook',desc:'Layouts, lettering and simple collage to make journalling feel joyful rather than precious.'},
+ {id:'guest-calligraphy',t:'Guest Workshop: Modern Calligraphy for Journals',c:'Guest-led',d:'2027-02-14',st:'14:00',en:'17:00',m:'In person',p:260,cap:10,bk:3,i:'p-quill',host:'Guest calligrapher (announced in January)',desc:'Brush-pen basics, flourishes and headers for journal spreads, with a starter pen set to keep.'},
+ {id:'spring-journal-setup',t:'Spring Journal Set-Up',c:'Seasonal',d:'2027-02-20',st:'11:00',en:'13:00',m:'In person',p:175,cap:14,bk:1,i:'p-leaf',desc:'Welcome the new season with botanical spreads, trackers and a pressed-flower cover.'}];
+const R=[
+ {id:'winter-reading-retreat',t:'Winter Reading Retreat',type:'Overnight',kind:'Reading retreat',dest:'Hatta mountains, UAE',start:'2027-01-22',end:'2027-01-24',cap:14,bk:9,dep:30,due:'2027-01-08',pk:[['Shared lodge room',1450],['Private room',1950]],sum:'Two slow nights of reading, journalling and fireside conversation in a mountain lodge, with whole hours set aside simply to read.',itin:[['Day 1','Arrive from 15:00, welcome tea and book box, candlelit dinner and fireside introductions.'],['Day 2','Morning nature walk, silent reading hours, a guided reading-journal session, book swap and an evening under the stars.'],['Day 3','Slow breakfast, reflective writing, closing circle and departure by 13:00.']],accom:'A small mountain lodge with shared and private rooms, a library lounge and an outdoor fire pit. Every room has a private bathroom.',act:['Silent reading hours','Guided reading-journal session','Book swap','Nature walk','Fireside conversation'],inc:['Two nights accommodation','All meals and refreshments','Welcome book box and journal','All workshop materials'],exc:['Travel to and from the venue','Personal expenses','Travel insurance'],sc:['#EED9C2','#C9CFB9','#A3AD91','#687B50','#4C5E3B']},
+ {id:'garden-journalling-day',t:'Garden Journalling Day Retreat',type:'Day',kind:'Journalling retreat',dest:'Garden venue, Dubai',start:'2027-02-13',end:'2027-02-13',cap:20,bk:12,dep:0,pk:[['Day pass',395]],sum:'A restorative day of journalling, botanical collage and a long garden lunch, without leaving the city.',itin:[['09:30','Welcome coffee and setting intentions'],['10:30','Guided journalling in the garden'],['12:30','Long-table lunch'],['14:00','Botanical collage workshop'],['16:00','Closing tea and reflection']],accom:'Day retreat, no accommodation. A shaded garden and an indoor studio are both available.',act:['Guided journalling','Botanical collage','Mindful garden walk'],inc:['Lunch, refreshments and afternoon tea','Journal and collage materials','Take-home stationery gift'],exc:['Transport','Parking fees'],sc:['#F3E2D2','#E3C7C7','#C4CDB2','#8A9A6A','#5D6E46']},
+ {id:'creative-writing-escape',t:'Creative Writing Escape',type:'Overnight',kind:'Writing retreat',dest:'Ras Al Khaimah mountains, UAE',start:'2027-03-12',end:'2027-03-14',cap:12,bk:12,dep:30,due:'2027-02-26',pk:[['Shared room',1650],['Private room',2250]],sum:'A weekend for writers to make real progress: morning craft sessions, long quiet writing hours and gentle evening read-alouds.',itin:[['Day 1','Arrive from 14:00, welcome circle, opening prompt session and dinner.'],['Day 2','Craft session on voice and setting, four hours of protected writing time, one-to-one page feedback, evening read-aloud.'],['Day 3','Revision workshop, closing readings and departure by 14:00.']],accom:'A boutique mountain guesthouse with writing desks in every room and a shared lounge library.',act:['Craft sessions','Protected writing hours','Page feedback','Read-aloud evening'],inc:['Two nights accommodation','All meals','Writing notebook and materials','Small-group feedback'],exc:['Travel to and from the venue','Personal expenses','Travel insurance'],sc:['#EBD6C6','#BFC8B0','#94A383','#5F7449','#405234']},
+ {id:'cotswolds-journalling',t:'English Countryside Journalling Retreat',type:'International',kind:'International retreat',dest:'The Cotswolds, England',start:'2027-05-17',end:'2027-05-22',cap:10,bk:3,dep:25,due:'2027-04-01',app:1,pk:[['Shared cottage room',8900],['Private cottage room',10900]],sum:'Five nights in a stone cottage among English gardens: journalling walks, bookshop visits, afternoon teas and a day of paper crafting.',itin:[['Day 1','Arrive at the cottage, welcome supper and journal gifting.'],['Day 2','Garden journalling walk and pressed-flower workshop.'],['Day 3','Village bookshops and a reading afternoon.'],['Day 4','Paper crafting day: bookbinding and junk journalling.'],['Day 5','Free morning, farewell afternoon tea and closing circle.'],['Day 6','Breakfast and departures.']],accom:'A restored stone cottage for up to ten guests, with a walled garden, reading room and shared kitchen.',act:['Journalling walks','Bookshop visits','Bookbinding workshop','Afternoon teas'],inc:['Five nights accommodation','Breakfasts, four dinners and afternoon teas','All workshop materials','Local transport during the retreat'],exc:['International flights','Visa costs','Travel insurance','Lunches on free days'],sc:['#E6E2D3','#C6D0B8','#9AAD87','#62794E','#3E5232']}];
+const COMM=[
+ {id:'booklovers',n:'BookLovers Club',i:'p-book',t:'t1',intro:'A warm, unhurried book club for readers who love good stories, good tea and good company. We read one book a month and meet in person to talk about it.',does:['Monthly picks across fiction, memoir and classics','In-person meetups with tea and a book-swap table','Reading challenges and seasonal readathons','Photos from past gatherings shared on Instagram'],ev:[['2026-12-20','December read & gather, Dubai'],['2027-01-17','New year book-swap brunch']],cta:'Join the Community'},
+ {id:'journalling',n:'Journalling Community',i:'p-journal',t:'t2',intro:'For creative journallers, junk journallers, scrapbookers and reflective writers. Share spreads, try monthly challenges and meet to create side by side.',does:['Creative journalling and junk journalling','Scrapbooking and reflective writing','Monthly creative challenges','Create-together gatherings'],ev:[['2027-01-10','January spread challenge begins'],['2027-01-24','Create-together afternoon']],cta:'Join or Register Interest'},
+ {id:'quill-whispers',n:'Quill & Whispers Writers Society',i:'p-quill',t:'t3',intro:'A circle for writers at every stage: storytelling, poetry, memoir and fiction. We write together, share gently and challenge each other to keep going.',does:['Creative writing and storytelling','Weekly writing prompts and challenges','Seasonal writing competitions','Writing gatherings and read-aloud evenings'],ev:[['2027-01-07','New year prompt series opens'],['2027-02-04','Read-aloud evening']],cta:'Join the Writers Community'}];
+const POL={
+ shipping:['Shipping & delivery',['We deliver across the United Arab Emirates. Standard delivery takes 2–4 working days and costs AED 20, complimentary on shop orders over AED 250. Express delivery (next working day in most areas) costs AED 35.','Personalised items are made to order and dispatch within 3–5 working days.','You will receive a shipping confirmation with tracking as soon as your parcel leaves the studio.','International shipping will be added in a later phase.']],
+ returns:['Returns & refunds',['Unused physical items in original condition can be returned within 14 days of delivery.','Personalised and made-to-order items cannot be returned unless they arrive damaged or faulty.','Digital products are non-refundable once downloaded, except where a file is faulty and cannot be replaced.','Approved refunds are made to the original payment method within 5–10 working days.']],
+ digital:['Digital product terms',['Digital products are licensed for personal, non-commercial use.','Files may not be shared, resold or redistributed, in whole or in part.','Download links are emailed after payment is verified and remain available in your account.']],
+ workshops:['Workshop policies',['Tickets can be cancelled for a full refund up to 7 days before the workshop. Within 7 days, we offer a credit for a future workshop.','You may transfer your ticket to a friend at any time by letting us know their name.','Workshops have fixed capacity and online booking stops when a session is full. You can join the waiting list; if a space opens we email you and hold it for 24 hours.','If we cancel a workshop, you receive a full refund or a free transfer.']],
+ retreats:['Retreat booking & cancellation',['A deposit secures your place. For UAE retreats the balance is due 14 days before arrival; for international retreats, six weeks before.','We send balance reminders 14 days and 3 days before the due date.','Cancellations more than 30 days before arrival are refunded in full minus the deposit. Between 30 and 14 days, 50% of the total is refundable. Within 14 days, payments are non-refundable but your place can be transferred.','International retreats are by application; we confirm places before taking a deposit.']],
+ disclaimer:['Personal development disclaimer',['The Cozy Mind Box, coaching cards, journals, workshops and retreats are creative personal development tools. They are not therapy, counselling or medical treatment, and are not a substitute for professional mental health care.','If you are living with a mental health condition, please speak with a qualified professional before starting any programme.','If you are in crisis or at risk of harm, contact local emergency services immediately (999 in the UAE).']],
+ privacy:['Privacy policy',['We collect the details needed to fulfil orders, bookings and community requests: name, contact details, delivery address and booking information.','Payments are processed by our payment providers. We never see or store full card numbers.','Marketing emails are only sent with your consent, and every email includes an unsubscribe link.','Analytics cookies are used only with your consent. You can ask us to access, correct or delete your data at any time.']],
+ terms:['Terms & conditions',['Prices are shown in UAE dirhams (AED) and include VAT where applicable.','Orders and bookings are confirmed only once payment has been verified.','Product colours may vary slightly from images. Sample products in this preview are illustrative.','These terms are governed by the laws of the United Arab Emirates.']]};
+const FAQ=[
+ ['Where do you deliver, and how long does it take?','Across the UAE. Standard delivery takes 2–4 working days; express arrives the next working day in most areas. Shop orders over AED 250 ship free.'],
+ ['How do digital downloads work?','As soon as payment is verified you receive an email with your download links, and the files are saved in your account to download again later.'],
+ ['Can I buy physical items, digital files, tickets and retreats together?','Yes. Everything shares one bag and one checkout, and each item is delivered the right way: by courier, by email or as a booking confirmation.'],
+ ['What happens if a workshop is full?','Join the waiting list. If a space opens we email you and hold it for 24 hours.'],
+ ['How do retreat deposits work?','Most retreats let you pay a deposit to secure your place, with the balance due before arrival. You can pay the balance from your account, and we send reminders before it is due.'],
+ ['Is the Cozy Mind Box a form of therapy?','No. It is a creative personal development tool built from coaching exercises, journalling and creative activities. It is not a substitute for professional mental health care.'],
+ ['Can I personalise stationery?','Selected journals and stationery sets can carry a name or initials in foil. Personalised pieces are made to order and dispatch in 3–5 working days.'],
+ ['How do I join the book club or writers society?','Visit Community & Connection and use the join button for the circle you like. A host will send you the community invitation.'],
+ ['Which payment methods do you accept?','We plan to accept Visa, Mastercard, Apple Pay, Google Pay and PayPal, subject to UAE payment gateway approval. Prices are in AED and include VAT.'],
+ ['Do you offer gift cards?','Yes, digital gift cards in AED 100, 250 and 500, redeemable across the shop, workshops, Cozy Mind Boxes and retreats.']];
+const TOKENS=[['Deep evergreen ink','#112D20','Brand headings, title and logo lettering reference'],['Deep forest green','#183D32','Primary navigation, buttons, footer and headings'],['Muted emerald green','#245548','Secondary buttons, links and branded surfaces'],['Deep woodland teal','#214A46','Limited supporting accents'],['Dusty blush pink','#D5A1AB','Soft feminine accents and selected UI details'],['Antique rose','#B77C89','Muted decorative accents and illustrations'],['Muted sage green','#A3AD91','Quiet supporting botanical tones'],['Woodland moss','#687B50','Foliage and secondary decorative details'],['Warm ivory','#F5EDDF','Main content backgrounds and light surfaces'],['Antique parchment','#E5D2B4','Vintage paper textures and warm neutrals'],['Dark walnut','#50372A','Wooden frames and architectural details'],['Espresso brown','#30231D','Deep wood shadows and body text'],['Muted rose-burgundy','#76332E','Tagline and restrained ornamental flourishes'],['Antique rose gold','#B98A7C','Quill reference, fittings, fine borders'],['Soft champagne ivory','#F2DFBC','Gentle lantern highlights']];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AED=n=>{const v=Math.round(n*100)/100;return 'AED '+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})};
+const ic=(id,cls='si')=>`<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=(s,o={weekday:'short',day:'numeric',month:'short',year:'numeric'})=>D(s).toLocaleDateString('en-GB',o);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+window.dataLayer=window.dataLayer||[];
+const track=(event,p={})=>window.dataLayer.push({event,...p});
+const HOST='The Cozy Mind Co. studio host', LOC='Cozy Mind studio, Dubai';
+const DIMS={shop:[346,548],workshops:[310,488],'inner-growth':[310,486],retreats:[310,492],community:[358,548]};
+W.sort((a,b)=>a.d.localeCompare(b.d));
+
+/* ---------- state ---------- */
+const KEY='cozymind-v1';
+let S={cart:[],orders:[],wait:[],adj:{},code:null,reviews:{}};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&typeof j==='object')S={...S,...j}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let ship='standard', motionPaused=false;
+const prod=id=>P.find(p=>p.id===id);
+const inCart=id=>S.cart.filter(x=>x.id===id&&x.kind!=='balance').reduce((a,x)=>a+x.qty,0);
+const stockLeft=p=>p.dg?99:Math.max(0,p.s-(S.adj[p.id]||0));
+const wsLeft=w=>Math.max(0,w.cap-w.bk-(S.adj[w.id]||0));
+const rLeft=r=>Math.max(0,r.cap-r.bk-(S.adj[r.id]||0));
+const catList=CATS.flatMap(g=>g[1]);
+const catName=id=>id==='growth'?'Inner Growth & Transformation':(catList.find(c=>c[0]===id)||[0,'All products'])[1];
+const catFn=id=>{if(id==='all')return()=>true;const c=catList.find(x=>x[0]===id);return c&&c[2]?c[2]:p=>p.c===id};
+
+/* ---------- small UI helpers ---------- */
+const toastEl=$('#toast');let tt;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),3200)}
+const dlgEl=$('#dlg');
+function dlg(html,after){$('#dlgIn').innerHTML=html;if(!dlgEl.open)dlgEl.showModal();if(after)after();const f=dlgEl.querySelector('input,select,textarea');if(f)f.focus()}
+const closeBtn='<button class="ic" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>';
+const qtyCtl=(id,val,max,min=1)=>`<div class="qty" data-qty="${id}" data-min="${min}" data-max="${max}"><button type="button" data-step="-1" aria-label="Decrease" ${val<=min?'disabled':''}>${ic('i-minus')}</button><output id="${id}" aria-live="polite">${val}</output><button type="button" data-step="1" aria-label="Increase" ${val>=max?'disabled':''}>${ic('i-plus')}</button></div>`;
+const qv=id=>+($('#'+id)?.textContent||1);
+const ph=(p,cls='')=>`<div class="ph t${p.t??0} ${cls}">${ic(p.i,'')}<svg class="sprig" aria-hidden="true"><use href="#p-leaf"/></svg></div>`;
+function setErr(el,msg){const id=el.id+'-err';let e=document.getElementById(id);if(msg){el.setAttribute('aria-invalid','true');if(!e){e=document.createElement('p');e.className='err';e.id=id;(el.closest('.check')||el).after(e)}e.textContent=msg;el.setAttribute('aria-describedby',id)}else{el.removeAttribute('aria-invalid');if(e)e.remove()}}
+function validate(rules){let first=null;for(const [id,ok,msg] of rules){const el=$('#'+id);if(!el)continue;const good=ok(el);setErr(el,good?'':msg);if(!good&&!first)first=el}if(first)first.focus();return !first}
+const filled=el=>el.value.trim().length>0, emailOk=el=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()), ticked=el=>el.checked;
+function updateCount(){const n=S.cart.reduce((a,x)=>a+x.qty,0);$('#cartCount').textContent=n||'';$('#cartBtn').setAttribute('aria-label',`Shopping bag, ${n} item${n===1?'':'s'}`)}
+
+/* ---------- cart ---------- */
+function maxFor(x){const others=inCart(x.id)-x.qty;if(x.kind==='balance')return 1;if(x.kind==='ticket')return wsLeft(W.find(w=>w.id===x.id))-others;if(x.kind==='retreat')return Math.min(4,rLeft(R.find(r=>r.id===x.id))-others);const p=prod(x.id);return Math.min(10,stockLeft(p)-others)}
+function room(kind,id){if(kind==='ticket')return wsLeft(W.find(w=>w.id===id))-inCart(id);if(kind==='retreat')return rLeft(R.find(r=>r.id===id))-inCart(id);const p=prod(id);return (p.dg?10:stockLeft(p))-inCart(id)}
+function addItem(it){const left=room(it.kind,it.id);if(it.kind!=='balance'&&it.qty>left){toast(left>0?`Only ${left} more available`:'No more available');return false}const ex=S.cart.find(x=>x.key===it.key);if(ex)ex.qty+=it.qty;else S.cart.push(it);save();updateCount();track('add_to_cart',{item_id:it.id,item_kind:it.kind,value:it.price*it.qty,currency:'AED'});return true}
+function quickAdd(id){const p=prod(id);if(addItem({key:'p:'+id+':{}',kind:'product',id,name:p.n,price:p.p,qty:1,icon:p.i,tone:p.t,digital:!!p.dg,opts:{}})){toast(`${p.n} added to your bag`);refreshView()}}
+function totals(){let pr=0,tk=0,now=0,bal=0,phys=false;for(const x of S.cart){const v=x.price*x.qty;if(x.kind==='product'){pr+=v;if(!x.digital)phys=true}else if(x.kind==='ticket')tk+=v;else if(x.kind==='retreat'){const n=x.meta.pay==='deposit'?Math.round(v*x.meta.dep/100):v;now+=n;bal+=v-n}else now+=v}
+ const disc=S.code==='COZY10'?Math.round(pr*10)/100:0;const shipping=phys?(ship==='express'?35:(pr>=250?0:20)):0;const sub=pr+tk+now-disc+shipping;const gift=S.code==='GIFT100'?Math.min(100,sub):0;const total=sub-gift;return {pr,tk,now,bal,phys,disc,shipping,gift,total,vat:total*5/105}}
+function sumHtml(t){return `<div class="sum">${t.pr?`<span>Shop items</span><span>${AED(t.pr)}</span>`:''}${t.tk?`<span>Workshop tickets</span><span>${AED(t.tk)}</span>`:''}${t.now?`<span>Retreats due today</span><span>${AED(t.now)}</span>`:''}${t.disc?`<span>Discount COZY10</span><span>−${AED(t.disc)}</span>`:''}${t.phys?`<span>Delivery, ${ship}</span><span>${t.shipping?AED(t.shipping):'Free'}</span>`:''}${t.gift?`<span>Gift card GIFT100</span><span>−${AED(t.gift)}</span>`:''}<span class="tot">Total due today</span><span class="tot">${AED(t.total)}</span>${t.bal?`<span class="small">Retreat balance due later</span><span class="small">${AED(t.bal)}</span>`:''}<span class="small muted">Includes VAT (5%)</span><span class="small muted">${AED(t.vat)}</span></div>`}
+function itemDesc(x){if(x.kind==='ticket')return `${fmt(x.meta.date)} · ${x.meta.time}`;if(x.kind==='retreat'){const v=x.price*x.qty;return `${fmt(x.meta.date,{day:'numeric',month:'short',year:'numeric'})} · ${x.qty} guest${x.qty>1?'s':''} · ${x.meta.pay==='deposit'?`${x.meta.dep}% deposit today: ${AED(Math.round(v*x.meta.dep/100))}`:'paid in full'}`}if(x.kind==='balance')return `Outstanding balance for order ${x.meta.order}`;const o=x.opts||{};return [o.variant,o.personal&&`“${o.personal}” in ${o.foil} foil`,x.digital?'Digital download':''].filter(Boolean).join(' · ')}
+function cartList(){return `<ul class="citems">${S.cart.map((x,i)=>`<li class="citem"><div class="ph t${x.tone??0}">${ic(x.icon||'p-gift','')}</div><div><b>${esc(x.name)}</b><span class="small">${esc(itemDesc(x))}</span>${x.kind==='balance'?'':`<div style="margin-top:6px">${qtyCtl('cq'+i,x.qty,Math.max(x.qty,maxFor(x)))}</div>`}</div><div class="ci-r"><span class="price">${AED(x.price*x.qty)}</span><button class="link small" data-remove="${i}">Remove</button></div></li>`).join('')}</ul>`}
+function codeForm(){return `<form class="codef" style="display:flex;gap:8px;margin-top:14px" novalidate><label class="sr" for="codeIn">Discount or gift card code</label><input id="codeIn" placeholder="Discount or gift card code" value="${esc(S.code||'')}" autocomplete="off"><button class="btn ghost sm" type="submit">Apply</button></form><p class="small muted" style="margin:6px 0 0">Sample codes: COZY10 (10% off shop items) or GIFT100 (AED 100 gift card).</p>`}
+function crossCart(){const k=new Set(S.cart.map(x=>x.kind));const physical=S.cart.some(x=>x.kind==='product'&&prod(x.id)?.sec!=='growth');let h='';
+ if(physical){const w=W.find(w=>/journalling/i.test(w.c)&&wsLeft(w)>0);if(w)h=`<a href="#workshops" data-close>${esc(w.t)}</a>, ${fmt(w.d,{day:'numeric',month:'short'})}, pairs beautifully with your stationery.`}
+ else if(k.has('ticket'))h=`Continue the reflection at home with <a href="#product-cozy-mind-box" data-close>The Cozy Mind Box</a>.`;
+ else if(k.has('retreat'))h=`Stay connected after your retreat in our <a href="#community" data-close>Journalling Community</a>.`;
+ return h?`<p class="note" style="margin-top:14px">${h}</p>`:''}
+function cartBody(){if(!S.cart.length)return `<div class="empty" style="margin-top:16px"><p>Your bag is empty.</p><a class="btn" href="#shop" data-close>Visit the shop</a></div>`;const t=totals();return `${cartList()}${crossCart()}${codeForm()}${sumHtml(t)}<a class="btn" href="#checkout" data-close style="width:100%">Checkout · ${AED(t.total)}</a>`}
+function renderCart(){const c=$('#cartIn');if(c)c.innerHTML=`<div class="dlg-hd"><h2 id="cartTitle">Your bag</h2>${closeBtn}</div><div class="scroll">${cartBody()}</div>`;if(location.hash==='#cart'){const v=$('#cartPage');if(v)v.innerHTML=cartBody()}if(location.hash==='#checkout'){const s=$('#coSum');if(s)s.innerHTML=coSummary()}}
+function openCart(){renderCart();$('#cartDlg').showModal()}
+
+/* ---------- shared bits ---------- */
+function doorHd(id,title,intro,jumps){const [w,h]=DIMS[id];return `<section class="door-hd"><div class="wrap"><img class="dh-door" src="assets/door-${id}.webp" alt="" width="${w}" height="${h}"><div><a class="back" href="#">${ic('i-back','')}Return to the Library</a><h1>${title}</h1><p class="dh-intro">${intro}</p>${jumps?`<div class="jump">${jumps.map(([t,j])=>`<button class="link" data-jump="${j}">${t}</button>`).join('')}</div>`:''}</div></div></section>`}
+function pageHd(title,intro='',extra=''){return `<section class="page-hd"><div class="wrap"><a class="back" href="#">${ic('i-back','')}Return to the Library</a><h1>${title}</h1>${intro?`<p class="dh-intro">${intro}</p>`:''}${extra}</div></section>`}
+function pcard(p){const left=stockLeft(p)-inCart(p.id);const tags=[p.dg&&'<span class="badge green">Digital</span>',p.lim&&'<span class="badge blush">Limited</span>',p.sea&&'<span class="badge">Seasonal</span>',p.ex&&!p.lim&&'<span class="badge">Exclusive</span>',p.per&&'<span class="badge">Personalise</span>'].filter(Boolean).slice(0,2).join('');const opts=p.v||p.per;
+ return `<article class="pcard"><div class="ph t${p.t}"><span class="tags">${tags}</span>${ic(p.i,'')}<svg class="sprig" aria-hidden="true"><use href="#p-leaf"/></svg></div><div class="pbody"><span class="pcat">${esc(catName(p.c))}</span><a class="pname" href="#product-${p.id}">${esc(p.n)}</a><div class="prow"><span class="price">${p.vp?'From ':''}${AED(p.p)}</span>${left<=0?'<span class="stock low">Sold out</span>':opts?`<a class="btn sm ghost" href="#product-${p.id}" aria-label="Choose options for ${esc(p.n)}">Options</a>`:`<button class="btn sm" data-add="${p.id}" aria-label="Add ${esc(p.n)} to bag">Add</button>`}</div>${!p.dg&&left>0&&left<=5?`<span class="stock low">Only ${left} left</span>`:''}</div></article>`}
+const scene=(r,cls='rart')=>`<svg class="${cls}" viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="${r.sc.map((c,i)=>`--s${i+1}:${c}`).join(';')}"><use href="#scene" width="320" height="180"/></svg>`;
+function boxArt(){return `<svg class="boxart" viewBox="0 0 420 320" role="img" aria-label="Illustration of The Cozy Mind Box with coaching cards and a journal"><ellipse cx="210" cy="286" rx="168" ry="16" fill="#000" opacity=".16"/><g transform="rotate(-9 210 120)"><rect x="70" y="70" width="270" height="70" rx="8" fill="#245548" stroke="#B98A7C" stroke-width="1.5"/><rect x="70" y="70" width="270" height="12" rx="6" fill="#2F6A5A"/><rect x="196" y="70" width="20" height="70" fill="#B98A7C"/></g><rect x="128" y="96" width="70" height="104" rx="5" fill="#F5EDDF" stroke="#DCC9AC" transform="rotate(-16 163 148)"/><rect x="166" y="86" width="70" height="104" rx="5" fill="#FBF6EE" stroke="#DCC9AC" transform="rotate(-3 201 138)"/><path d="M201 116c-7 7-7 18 0 25 7-7 7-18 0-25z" fill="none" stroke="#B77C89" stroke-width="2.2" transform="rotate(-3 201 138)"/><rect x="236" y="100" width="76" height="98" rx="5" fill="#D5A1AB" transform="rotate(9 274 149)"/><rect x="246" y="100" width="6" height="98" fill="#B77C89" transform="rotate(9 274 149)"/><rect x="60" y="164" width="300" height="114" rx="8" fill="#2B5E50" stroke="#B98A7C" stroke-width="1.5"/><rect x="61" y="165" width="298" height="14" rx="7" fill="#3A7363"/><rect x="200" y="164" width="20" height="114" fill="#B98A7C"/><rect x="200" y="164" width="20" height="114" fill="url(#rg)" opacity=".5"/><rect x="104" y="198" width="212" height="54" rx="6" fill="#F5EDDF" stroke="#B98A7C" stroke-width="1.5"/><text x="210" y="231" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="20" textLength="180" lengthAdjust="spacingAndGlyphs" fill="#112D20">The Cozy Mind Box</text><g fill="#687B50"><path d="M60 250c-18-6-26-22-20-34 14 4 22 18 20 34z"/><path d="M48 274c-18 2-30-8-30-20 14-2 26 6 30 20z"/><path d="M362 240c16-8 22-24 14-34-12 6-18 20-14 34z"/></g><path d="M58 280c4-30-2-50-16-66M362 276c-2-20 2-40 14-60" fill="none" stroke="#50372A" stroke-width="2"/><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>`}
+function newsBand(sfx){return `<section class="band news" aria-labelledby="nh${sfx}"><div class="wrap"><div><h2 id="nh${sfx}">Letters from the library</h2><p>New collections, workshop dates, retreat announcements and the occasional journalling prompt, once or twice a month.</p></div><form class="nform" data-news novalidate><label class="sr" for="ne${sfx}">Email address</label><input id="ne${sfx}" type="email" placeholder="Your email address" autocomplete="email"><button class="btn" type="submit">Subscribe</button><label class="check"><input type="checkbox" id="nc${sfx}"> Yes, email me news and offers. Unsubscribe any time.</label></form></div></section>`}
+function crossBand(ctx){const sets={
+ shop:[['p-journal','Journalling workshops','Turn new stationery into a habit in a small, hands-on class.','#workshops','See workshop dates'],['p-chat','Journalling Community','Share spreads and join monthly creative challenges.','#community','Meet the community'],['p-gift','The Cozy Mind Box','Guided growth exercises that pair with your journal.','#product-cozy-mind-box','Discover the box']],
+ workshops:[['p-gift','The Cozy Mind Box','Keep the reflection going at home after a workshop.','#product-cozy-mind-box','Discover the box'],['p-kit','Junk journal kit','Everything from our junk journalling class, boxed.','#product-junk-journal-kit','Shop the kit'],['p-cottage','Garden Journalling Day','A whole day of journalling in a city garden.','#retreat-garden-journalling-day','View retreat']],
+ 'inner-growth':[['p-journal','Signature Journal','The journal our growth exercises are designed around.','#product-signature-journal','Shop the journal'],['p-candle','Self-Compassion Circle','A gentle in-person journalling circle.','#workshops','See dates'],['p-cards','Coaching cards','Fifty-two reflective prompts in a keepsake box.','#product-coaching-cards','Shop the deck']],
+ retreats:[['p-chat','Journalling Community','Stay connected with fellow retreat guests afterwards.','#community','Meet the community'],['p-book','Reading journal','Log every book you finish by the fire.','#product-reading-journal','Shop the journal'],['p-quill','Writers Society','Weekly prompts and read-aloud evenings.','#community','Join the writers']],
+ community:[['p-cottage','Winter Reading Retreat','A weekend of reading for book club members.','#retreat-winter-reading-retreat','View retreat'],['p-book','Book light','A candle-toned clip-on light for late chapters.','#product-book-light','Shop the light'],['p-quill','Creative writing class','Write your first page in a supportive group.','#workshops','See dates']]}[ctx];
+ return `<section class="band alt" aria-labelledby="xs-${ctx}"><div class="wrap"><div class="sec-hd"><h2 id="xs-${ctx}">You might also love</h2></div><div class="cols3">${sets.map(([i,t,d,h,c])=>`<div class="card"><svg class="si" style="width:40px;height:40px;stroke-width:2.6;color:var(--rosegold)" aria-hidden="true"><use href="#${i}"/></svg><h3>${t}</h3><p style="margin:0">${d}</p><a href="${h}" class="btn ghost sm" style="justify-self:start;margin-top:6px">${c}</a></div>`).join('')}</div></div></section>`}
+
+/* ---------- home ---------- */
+function homeMore(){const today=ymd(new Date());let next=W.filter(w=>w.d>=today);if(next.length<3)next=W;next=next.slice(0,3);const ret=R[0];
+ return `<section class="band green-band" aria-labelledby="hb"><div class="wrap flag">${boxArt()}<div><h2 id="hb">The Cozy Mind Box</h2><p style="font-size:18px">Our flagship guided transformation journey: coaching tools, personal development exercises and creative activities gathered in one keepsake box, to work through at your own pace.</p><ul class="inside">${['Coaching card deck','Guided journal','Creative activities','Six-week journey guide'].map(x=>`<li>${ic('i-check')}${x}</li>`).join('')}</ul><div class="buyrow"><a class="btn light" href="#product-cozy-mind-box">Discover the box · ${AED(395)}</a><a href="#inner-growth">Explore Inner Growth</a></div></div></div></section>
+ <section class="band" aria-labelledby="hw"><div class="wrap"><div class="sec-hd"><div><h2 id="hw">Upcoming in the studio</h2><p>Small classes, warm lantern light and every material provided.</p></div><a class="btn ghost sm" href="#workshops">See the full calendar</a></div><div class="cols3">${next.map(w=>{const l=wsLeft(w)-inCart(w.id);return `<div class="card"><span class="small" style="color:var(--burgundy);font-weight:700">${fmt(w.d)} · ${w.st}</span><h3 style="margin:0">${esc(w.t)}</h3><span class="small muted">${w.c} · ${w.m==='Online'?'Online, live':LOC}</span><div class="spaces small">${l>0?`${l} of ${w.cap} spaces left`:'Fully booked'}<div class="meter ${l<=3?'low':''}"><i style="width:${Math.round((w.cap-l)/w.cap*100)}%"></i></div></div><div class="prow"><span class="price">${AED(w.p)}</span>${l>0?`<button class="btn sm" data-book="${w.id}">Book</button>`:`<button class="btn sm ghost" data-wait="${w.id}">Waiting list</button>`}</div></div>`}).join('')}</div></div></section>
+ <section class="band alt" aria-labelledby="hs"><div class="wrap"><div class="sec-hd"><div><h2 id="hs">New on the shelves</h2><p>Exclusive stationery, kits and instant digital downloads.</p></div><a class="btn ghost sm" href="#shop">Visit the shop</a></div><div class="grid">${['signature-journal','junk-journal-kit','washi-collection','printable-planner'].map(id=>pcard(prod(id))).join('')}</div></div></section>
+ <section class="band" aria-labelledby="hr"><div class="wrap hret">${scene(ret,'')}<div><span class="badge">${ret.kind} · ${fmt(ret.start,{day:'numeric',month:'short'})}–${fmt(ret.end,{day:'numeric',month:'short',year:'numeric'})}</span><h2 id="hr" style="margin-top:10px">${ret.t}</h2><p style="font-size:18px">${ret.sum}</p><p class="small muted">${ret.dest} · from ${AED(ret.pk[0][1])} · secure your place with a ${ret.dep}% deposit</p><div class="buyrow"><a class="btn" href="#retreat-${ret.id}">View retreat</a><a href="#retreats">All retreats &amp; escapes</a></div></div></div></section>
+ <section class="band alt" aria-labelledby="hc"><div class="wrap"><div class="sec-hd"><div><h2 id="hc">Find your people</h2><p>Three gentle circles for readers, journallers and writers.</p></div></div><div class="cols3">${COMM.map(c=>`<div class="card"><svg class="si" style="width:40px;height:40px;stroke-width:2.6;color:var(--rosegold)" aria-hidden="true"><use href="#${c.i}"/></svg><h3 style="margin:0">${c.n}</h3><p style="margin:0">${c.intro.split('. ')[0]}.</p><button class="btn ghost sm" style="justify-self:start;margin-top:6px" data-join="${c.id}">${c.cta}</button></div>`).join('')}</div></div></section>${newsBand('h')}`}
+
+/* ---------- shop ---------- */
+let shopF={cat:'all',type:'all',q:'',sort:'featured'};
+function vShop(){return {title:'Paper & Bookish Shop',html:doorHd('shop','Paper &amp; Bookish Shop','An enchanted stationery boutique of journals, bookmarks, washi, junk journalling kits and gift sets, with printable and digital downloads delivered instantly. Physical and digital pieces share one bag and one checkout.')+
+ `<section class="band" aria-label="Products"><div class="wrap shop-layout"><aside class="side" aria-label="Collections"><button class="cat" data-cat="all" aria-pressed="${shopF.cat==='all'}">All products</button>${CATS.map(([g,l])=>`<h3>${g}</h3>${l.map(([id,n])=>`<button class="cat" data-cat="${id}" aria-pressed="${shopF.cat===id}">${n}</button>`).join('')}`).join('')}</aside><div>
+ <div class="toolbar"><div class="field q"><label for="shopQ">Search the shop</label><input id="shopQ" type="search" value="${esc(shopF.q)}" placeholder="Journal, washi, bookmark…"></div><div class="field cat-sel"><label for="catSel">Collection</label><select id="catSel"><option value="all">All products</option>${CATS.map(([g,l])=>`<optgroup label="${g}">${l.map(([id,n])=>`<option value="${id}">${n}</option>`).join('')}</optgroup>`).join('')}</select></div><div class="field"><label for="typeSel">Format</label><select id="typeSel"><option value="all">Physical &amp; digital</option><option value="physical">Physical only</option><option value="digital">Digital downloads</option></select></div><div class="field"><label for="sortSel">Sort by</label><select id="sortSel"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="az">Name, A to Z</option></select></div></div>
+ <div class="chips" style="margin-bottom:16px">${[['all','All'],['exclusive','Exclusive'],['personalised','Personalised'],['limited','Limited edition'],['seasonal','Seasonal'],['gifts','Gift sets'],['giftcards','Gift cards']].map(([id,n])=>`<button class="chip" data-cat="${id}" aria-pressed="${shopF.cat===id}">${n}</button>`).join('')}</div>
+ <p class="result-n" id="resN" aria-live="polite"></p><div class="grid" id="pgrid"></div></div></div></section>${crossBand('shop')}`,
+ after(){$('#catSel').value=shopF.cat;$('#typeSel').value=shopF.type;$('#sortSel').value=shopF.sort;$('#shopQ').addEventListener('input',e=>{shopF.q=e.target.value;shopGrid()});$('#catSel').addEventListener('change',e=>{shopF.cat=e.target.value;shopGrid()});$('#typeSel').addEventListener('change',e=>{shopF.type=e.target.value;shopGrid()});$('#sortSel').addEventListener('change',e=>{shopF.sort=e.target.value;shopGrid()});shopGrid()}}}
+function shopGrid(){const g=$('#pgrid');if(!g)return;const q=shopF.q.trim().toLowerCase();let l=P.filter(p=>p.sec!=='growth').filter(catFn(shopF.cat)).filter(p=>shopF.type==='all'||(shopF.type==='digital')===!!p.dg).filter(p=>!q||(p.n+' '+p.d+' '+catName(p.c)).toLowerCase().includes(q));
+ if(shopF.sort==='low')l.sort((a,b)=>a.p-b.p);else if(shopF.sort==='high')l.sort((a,b)=>b.p-a.p);else if(shopF.sort==='az')l.sort((a,b)=>a.n.localeCompare(b.n));
+ $('#resN').textContent=`${l.length} ${l.length===1?'piece':'pieces'}${shopF.cat!=='all'?' in '+catName(shopF.cat):''}${q?` matching “${shopF.q.trim()}”`:''}`;
+ g.innerHTML=l.length?l.map(pcard).join(''):`<div class="empty" style="grid-column:1/-1"><p>Nothing matches those filters yet.</p><button class="btn ghost sm" data-reset-shop>Clear filters</button></div>`;
+ $$('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===shopF.cat));const cs=$('#catSel');if(cs)cs.value=shopF.cat}
+
+/* ---------- product ---------- */
+let pS={v:0,foil:'Rose gold'};
+function vProduct(id){const p=prod(id);if(!p)return notFound();pS={v:0,foil:'Rose gold'};const back=p.sec==='growth'?['#inner-growth','Inner Growth &amp; Transformation']:['#shop','Paper &amp; Bookish Shop'];const left=stockLeft(p)-inCart(p.id);const max=Math.max(1,Math.min(10,left));
+ const rel=P.filter(x=>x.id!==p.id&&(x.sec||'shop')===(p.sec||'shop')).sort((a,b)=>(b.c===p.c)-(a.c===p.c)).slice(0,4);
+ const pair=p.sec==='growth'?W.find(w=>w.id==='self-compassion-circle'):p.dg?W.find(w=>w.c==='Creative journalling'):W.find(w=>/journal|scrap|bookmark/i.test(w.c)&&wsLeft(w)>0);
+ const revs=S.reviews[p.id]||[];
+ return {title:p.n,html:`<section class="page-hd"><div class="wrap" style="padding-block:16px"><a class="back" href="${back[0]}" style="margin:0">${ic('i-back','')}${back[1]}</a></div></section>
+ <section class="band"><div class="wrap pd"><div>${ph(p,'main-ph')}<div class="thumbs">${[0,1,2].map(k=>`<div class="ph t${(p.t+k+1)%4}">${ic([p.i,'p-leaf','p-gift'][k],'')}</div>`).join('')}</div><p class="small muted" style="margin-top:10px">Illustrated placeholders shown until product photography is supplied.</p></div>
+ <div><span class="pcat">${esc(catName(p.c))}</span><h1 style="margin-top:4px">${esc(p.n)}</h1><p class="pd-price" id="pdPrice">${AED(p.p)}</p><p>${esc(p.d)}</p>
+ ${p.v?`<div class="opt"><span class="lbl" id="vl">${p.v[0]}</span><div class="chips" role="radiogroup" aria-labelledby="vl">${p.v[1].map((o,i)=>`<button type="button" class="chip" role="radio" aria-checked="${i===0}" aria-pressed="${i===0}" data-var="${i}">${esc(o)}</button>`).join('')}</div></div>`:''}
+ ${p.per?`<div class="opt"><label for="perTxt">Personalisation${p.req?'':' <span class="muted" style="font-weight:400">(optional)</span>'}</label><input id="perTxt" maxlength="18" placeholder="Name or initials, up to 18 characters" autocomplete="off"><div class="chips" role="radiogroup" aria-label="Foil colour" style="margin-top:8px">${['Rose gold','Ivory'].map((f,i)=>`<button type="button" class="chip" role="radio" aria-checked="${i===0}" aria-pressed="${i===0}" data-foil="${f}">${f} foil</button>`).join('')}</div></div>`:''}
+ <div class="opt"><span class="lbl">Quantity</span>${qtyCtl('pq',1,max)}</div>
+ <p class="stock ${left<=5&&!p.dg?'low':''}">${p.dg?'Instant download once payment is verified':left<=0?'Sold out':left<=5?`Only ${left} left in stock`:'In stock · dispatched in 1–2 working days'}</p>
+ <div class="buyrow"><button class="btn" id="pdAdd" ${left<=0?'disabled':''}>Add to bag</button><button class="btn ghost" id="pdBuy" ${left<=0?'disabled':''}>Buy now</button></div>
+ <p class="note">${p.dg?'Files are emailed and saved in your account straight after payment. Personal use licence; see digital product terms.':'Delivery across the UAE in 2–4 working days, free on shop orders over AED 250.'}${p.sec==='growth'?' <a href="#policy-disclaimer">A creative personal development tool, not a substitute for professional care.</a>':''}</p>
+ ${pair?`<div class="pairs"><h4>Pairs well with</h4><p style="margin:0"><a href="#workshops">${esc(pair.t)}</a> · ${fmt(pair.d)} · ${AED(pair.p)}</p></div>`:''}</div></div></section>
+ <section class="band alt" aria-labelledby="rvh"><div class="wrap"><div class="sec-hd"><h2 id="rvh">Reviews</h2><button class="btn ghost sm" data-review="${p.id}">Write a review</button></div>${revs.length?`<div class="cols3">${revs.map(r=>`<div class="card"><span aria-label="${r.stars} out of 5 stars" style="color:var(--rosegold);font-size:20px">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span><p style="margin:0">${esc(r.text)}</p><span class="small muted">${esc(r.name)} · saved in this browser only</span></div>`).join('')}</div>`:`<div class="empty">No reviews yet. Reviews from verified buyers appear here once orders begin.</div>`}</div></section>
+ <section class="band" aria-labelledby="relh"><div class="wrap"><div class="sec-hd"><h2 id="relh">You may also like</h2></div><div class="grid">${rel.map(pcard).join('')}</div></div></section>`,
+ after(){const price=()=>p.vp?p.vp[pS.v]:p.p;$$('[data-var]').forEach(b=>b.addEventListener('click',()=>{pS.v=+b.dataset.var;$$('[data-var]').forEach(x=>{const on=x===b;x.setAttribute('aria-checked',on);x.setAttribute('aria-pressed',on)});$('#pdPrice').textContent=AED(price())}));$$('[data-foil]').forEach(b=>b.addEventListener('click',()=>{pS.foil=b.dataset.foil;$$('[data-foil]').forEach(x=>{const on=x===b;x.setAttribute('aria-checked',on);x.setAttribute('aria-pressed',on)})}));
+ const add=()=>{const per=$('#perTxt');if(p.req&&!validate([['perTxt',filled,'Please add the initials or name for your foil.']]))return false;const o={};if(p.v)o.variant=p.v[1][pS.v];if(per&&per.value.trim()){o.personal=per.value.trim();o.foil=pS.foil}const ok=addItem({key:'p:'+p.id+':'+JSON.stringify(o),kind:'product',id:p.id,name:p.n,price:price(),qty:qv('pq'),icon:p.i,tone:p.t,digital:!!p.dg,opts:o});if(ok)toast(`${p.n} added to your bag`);return ok};
+ $('#pdAdd').addEventListener('click',()=>{if(add())openCart()});$('#pdBuy').addEventListener('click',()=>{if(add())location.hash='checkout'})}}}
+
+/* ---------- workshops ---------- */
+let wsF={cat:'all',mode:'all',day:null,month:W[0].d.slice(0,7)};
+const wsMatch=w=>(wsF.cat==='all'||w.c===wsF.cat)&&(wsF.mode==='all'||w.m===wsF.mode);
+function vWorkshops(){const cats=[...new Set(W.map(w=>w.c))];return {title:'Creative Workshops & Learning',html:doorHd('workshops','Creative Workshops &amp; Learning','Small, hands-on classes in an enchanted crafting studio and online: journalling, junk journalling, scrapbooking, bookmark making, vision boards, creative writing and storytelling. Spaces are limited so every table stays cosy.',[['Workshop calendar','cal'],['Upcoming workshops','wh'],['Policies & what is next','wfut']])+
+ `<section class="band"><div class="wrap ws-layout"><div><div class="cal" id="cal" aria-label="Workshop calendar"></div><p class="small muted" style="margin-top:10px">Days with workshops are marked. Choose a day to see its sessions.</p></div>
+ <div><div class="sec-hd"><h2 id="wh">Upcoming workshops</h2><div class="field" style="margin:0;min-width:190px"><label for="modeSel">Format</label><select id="modeSel"><option value="all">In person &amp; online</option><option>In person</option><option>Online</option></select></div></div>
+ <div class="chips" style="margin-bottom:12px"><button class="chip" data-wcat="all">All</button>${cats.map(c=>`<button class="chip" data-wcat="${esc(c)}">${esc(c)}</button>`).join('')}</div><p class="result-n" id="wsN" aria-live="polite"></p><div class="wlist" id="wlist"></div></div></div></section>
+ <section class="band alt" id="wfut"><div class="wrap split"><div><h2>Booking with care</h2><ul class="ticks">${['Free cancellation up to 7 days before; credit for a future class after that','Tickets transfer to a friend at no cost','Booking closes automatically when a class is full, so it is never overbooked','Waiting list places are offered by email and held for 24 hours','A reminder email arrives two days before each workshop'].map(x=>`<li>${ic('i-check')}<span>${x}</span></li>`).join('')}</ul><p style="margin-top:14px"><a href="#policy-workshops">Read the full workshop policies</a></p></div><div><h2>Coming to the studio later</h2><p>Recorded workshops, self-paced online courses, downloadable learning materials and premium learning experiences will be added in a later phase.</p><button class="btn ghost" data-notify="Online learning">Register interest</button></div></div></section>${crossBand('workshops')}`,
+ after(){$('#modeSel').value=wsF.mode;$('#modeSel').addEventListener('change',e=>{wsF.mode=e.target.value;wsF.day=null;wsRender()});wsRender()}}}
+function wsRender(){const cal=$('#cal');if(!cal)return;const [y,m]=wsF.month.split('-').map(Number);const first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),off=(first.getDay()+6)%7;const months=[...new Set(W.map(w=>w.d.slice(0,7)))].sort();const mi=months.indexOf(wsF.month);const counts={};W.filter(wsMatch).forEach(w=>counts[w.d]=(counts[w.d]||0)+1);const tk=ymd(new Date());
+ let cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span class="dow" aria-hidden="true">${d}</span>`).join('')+'<span></span>'.repeat(off);
+ for(let d=1;d<=days;d++){const k=`${y}-${pad(m)}-${pad(d)}`,n=counts[k];cells+=n?`<button type="button" class="has ${k===tk?'today':''}" data-day="${k}" aria-pressed="${wsF.day===k}" aria-label="${fmt(k,{weekday:'long',day:'numeric',month:'long'})}, ${n} workshop${n>1?'s':''}">${d}</button>`:`<span class="nd ${k===tk?'today':''}">${d}</span>`}
+ cal.innerHTML=`<div class="cal-hd"><button class="ic" data-month="-1" aria-label="Previous month" ${mi<=0?'disabled':''}><svg><use href="#i-left"/></svg></button><h3 aria-live="polite">${first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h3><button class="ic" data-month="1" aria-label="Next month" ${mi>=months.length-1?'disabled':''}><svg><use href="#i-right"/></svg></button></div><div class="cal-grid">${cells}</div>${wsF.day?`<button class="link small" data-day="clear" style="margin-top:10px">Show all dates</button>`:''}`;
+ $$('[data-wcat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.wcat===wsF.cat));
+ const l=W.filter(wsMatch).filter(w=>!wsF.day||w.d===wsF.day);$('#wsN').textContent=`${l.length} workshop${l.length===1?'':'s'}${wsF.day?' on '+fmt(wsF.day):''}`;
+ $('#wlist').innerHTML=l.length?l.map(w=>{const left=wsLeft(w)-inCart(w.id);const pct=Math.round((w.cap-left)/w.cap*100);return `<article class="wcard" id="w-${w.id}"><div class="wdate" aria-hidden="true"><span>${fmt(w.d,{weekday:'short'})}</span><b>${D(w.d).getDate()}</b><span>${fmt(w.d,{month:'short'})}</span></div><div><span class="badge">${esc(w.c)}</span><h3>${esc(w.t)}</h3><div class="wmeta"><span class="sr">${fmt(w.d)}</span><span>${ic('i-clock')}<span class="nw">${w.st}–${w.en}</span></span><span>${ic('i-pin')}${w.m==='Online'?'Online, live':LOC}</span><span>${ic('i-user')}${esc(w.host||HOST)}</span></div><p style="margin:0">${esc(w.desc)}</p></div><div class="wside"><span class="big-price">${AED(w.p)}</span><div class="spaces">${left>0?`${left} of ${w.cap} spaces left`:'Fully booked'}<div class="meter ${left<=3?'low':''}"><i style="width:${pct}%"></i></div></div>${left>0?`<button class="btn sm" data-book="${w.id}">Book now</button>`:`<button class="btn sm ghost" data-wait="${w.id}">Join waiting list</button>`}</div></article>`}).join(''):`<div class="empty"><p>No workshops match those filters.</p><button class="btn ghost sm" data-wcat="all">Show all</button></div>`}
+function openBook(id){const w=W.find(x=>x.id===id);const max=Math.min(6,wsLeft(w)-inCart(id));if(max<=0)return openWait(id,'workshop');
+ dlg(`<div class="dlg-hd"><div><span class="badge">${esc(w.c)}</span><h2 id="dlgTitle">${esc(w.t)}</h2></div>${closeBtn}</div><p class="muted">${fmt(w.d)} · ${w.st}–${w.en} · ${w.m==='Online'?'Online, live':LOC}</p><form id="bookF" novalidate><div class="opt"><span class="lbl">Tickets</span><div style="display:flex;gap:12px;align-items:center">${qtyCtl('bq',1,max)}<span class="small muted">${max} available to book</span></div></div><div class="field"><label for="bn">Lead attendee name</label><input id="bn" autocomplete="name"></div><div class="field"><label for="be">Email for confirmation and reminders</label><input id="be" type="email" autocomplete="email"></div><div class="sum"><span class="tot">Total</span><span class="tot" id="bTot">${AED(w.p)}</span></div><p class="small muted">Free cancellation up to 7 days before. <a href="#policy-workshops" data-close>Workshop policies</a></p><button class="btn" type="submit" style="width:100%">Add tickets to bag</button></form>`,()=>{
+ $('#bookF').addEventListener('qtychange',()=>{$('#bTot').textContent=AED(w.p*qv('bq'))});
+ $('#bookF').addEventListener('submit',e=>{e.preventDefault();if(!validate([['bn',filled,'Please enter the attendee name.'],['be',emailOk,'Please enter a valid email address.']]))return;if(addItem({key:'w:'+id,kind:'ticket',id,name:w.t,price:w.p,qty:qv('bq'),icon:w.i,tone:2,meta:{date:w.d,time:`${w.st}–${w.en}`,attendee:$('#bn').value.trim()}})){track('workshop_booking_started',{workshop:id});dlgEl.close();toast('Tickets added to your bag');refreshView()}})})}
+function openWait(id,kind){const item=kind==='retreat'?R.find(r=>r.id===id):W.find(w=>w.id===id);
+ dlg(`<div class="dlg-hd"><div><span class="badge blush">Fully booked</span><h2 id="dlgTitle">Join the waiting list</h2></div>${closeBtn}</div><p>${esc(item.t)} is full. If a place opens we will email you and hold it for 24 hours.</p><form id="waitF" novalidate><div class="field"><label for="wn">Full name</label><input id="wn" autocomplete="name"></div><div class="field"><label for="we">Email</label><input id="we" type="email" autocomplete="email"></div><div class="field"><label for="wq">Places wanted</label><select id="wq"><option>1</option><option>2</option><option>3</option></select></div><button class="btn" type="submit" style="width:100%">Join waiting list</button></form>`,()=>{
+ $('#waitF').addEventListener('submit',e=>{e.preventDefault();if(!validate([['wn',filled,'Please enter your name.'],['we',emailOk,'Please enter a valid email address.']]))return;S.wait.push({id,kind,title:item.t,name:$('#wn').value.trim(),places:+$('#wq').value,at:Date.now()});save();track('waitlist_join',{item_id:id});dlgEl.close();toast('You are on the waiting list. We will email you if a place opens.')})})}
+
+/* ---------- inner growth ---------- */
+function vGrowth(){const box=prod('cozy-mind-box');const colls=[['SELF','Self-worth, identity, the inner critic and self-compassion.'],['MIND','Anxiety, overthinking, stress, fear, resilience and mindfulness.'],['RELATIONSHIPS','Forgiveness, trust, family, marriage and friendships.'],['GROWTH','Productivity, discipline, goals, habits, creativity and motivation.'],['WELLNESS','Sleep, rest, gratitude, joy, self-care and daily routines.']];const fm=[['p-gift','Physical Cozy Mind Boxes'],['p-cards','Coaching card decks'],['p-leaf','Guided transformation journeys'],['p-journal','Personal development journals'],['p-tablet','Digital workbooks'],['p-planner','Printable exercises'],['p-kit','Themed activity kits'],['p-scrap','Expansion packs']];
+ return {title:'Inner Growth & Transformation',html:doorHd('inner-growth','Inner Growth &amp; Transformation','A calm, candlelit room for reflection. Coaching tools, guided journals and creative exercises that help you know yourself a little better, gently and at your own pace.',[['The Cozy Mind Box','box'],['Collections','colls'],['Available now','now']])+
+ `<section class="band" id="box" aria-labelledby="bxh"><div class="wrap flag">${boxArt()}<div><span class="badge green">Flagship</span><h2 id="bxh" style="margin-top:10px">The Cozy Mind Box</h2><p style="font-size:18px">${esc(box.d)}</p><ul class="inside">${['Gentle Questions coaching card deck','Guided transformation journal','Creative activities and art prompts','Six-week journey guide','Reflection exercises for each week','Keepsake box for your progress'].map(x=>`<li>${ic('i-check')}${x}</li>`).join('')}</ul><a class="btn" href="#product-cozy-mind-box">Choose your edition · from ${AED(395)}</a></div></div></section>
+ <section class="band alt" id="colls" aria-labelledby="clh"><div class="wrap"><div class="sec-hd"><div><h2 id="clh">Five collections, coming in turn</h2><p>Each collection will offer its own boxes, card decks, journals and printables. Register interest to hear first.</p></div></div><div class="colls">${colls.map(([n,d])=>`<div class="coll"><h3>${n}</h3><p>${d}</p><button class="btn ghost sm" style="justify-self:start" data-notify="${n} collection">Notify me</button></div>`).join('')}</div></div></section>
+ <section class="band" aria-labelledby="fmh"><div class="wrap"><div class="sec-hd"><h2 id="fmh">Ways to work with us</h2></div><div class="formats">${fm.map(([i,n])=>`<div class="fmt"><svg aria-hidden="true"><use href="#${i}"/></svg>${n}</div>`).join('')}</div></div></section>
+ <section class="band alt" id="now" aria-labelledby="nwh"><div class="wrap"><div class="sec-hd"><div><h2 id="nwh">Available now</h2><p>Same bag and checkout as the Paper &amp; Bookish Shop. Physical pieces ship; digital pieces download instantly.</p></div></div><div class="grid">${P.filter(p=>p.sec==='growth').map(pcard).join('')}</div></div></section>
+ <section class="band" aria-labelledby="dch"><div class="wrap"><div class="disclaimer"><h3 id="dch">A gentle note</h3><p style="margin:0">Our boxes, cards, journals and exercises are creative personal development tools. They are not therapy, counselling or medical treatment and are not a substitute for professional mental health care. If you are struggling, please reach out to a qualified professional; in an emergency in the UAE, call 999. <a href="#policy-disclaimer">Read the full disclaimer</a>.</p></div></div></section>${crossBand('inner-growth')}`}}
+
+/* ---------- retreats ---------- */
+let rF='all';
+function vRetreats(){return {title:'Retreats & Escapes',html:doorHd('retreats','Retreats &amp; Escapes','Hidden woodland sanctuaries, lantern-lit cottages and peaceful reading spaces. Day retreats in the city, overnight escapes in the mountains and journalling journeys abroad.')+
+ `<section class="band" aria-labelledby="rlh"><div class="wrap"><div class="sec-hd"><h2 id="rlh">Upcoming retreats</h2><div class="chips">${[['all','All'],['Day','Day retreats'],['Overnight','Overnight'],['International','International']].map(([v,n])=>`<button class="chip" data-rf="${v}" aria-pressed="${rF===v}">${n}</button>`).join('')}</div></div><div class="rlist" id="rlist"></div></div></section>
+ <section class="band alt"><div class="wrap split"><div><h2>How booking works</h2><ul class="ticks">${['Reserve online with a deposit, or pay in full','Pay your balance from your account before it is due','Reminders 14 and 3 days before the balance is due','Places are capped, so retreats are never overbooked','International retreats are by application'].map(x=>`<li>${ic('i-check')}<span>${x}</span></li>`).join('')}</ul></div><div><h2>Other ways to escape</h2><p>Reading retreats, writing retreats, creative weekends, women’s wellness retreats and personal growth retreats are planned through the year. Tell us what you would love next.</p><button class="btn ghost" data-notify="Future retreats">Register interest</button> <a href="#policy-retreats" style="margin-left:12px">Retreat policies</a></div></div></section>${crossBand('retreats')}`,after:rRender}}
+function rRender(){const l=$('#rlist');if(!l)return;$$('[data-rf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rf===rF));l.innerHTML=R.filter(r=>rF==='all'||r.type===rF).map(r=>{const left=rLeft(r)-inCart(r.id);const nights=Math.round((D(r.end)-D(r.start))/864e5);return `<article class="rcard">${scene(r)}<div class="rbody"><span class="badge">${r.kind}</span><h3>${r.t}</h3><div class="wmeta"><span>${ic('i-cal')}<span>${r.start===r.end?fmt(r.start):`${fmt(r.start,{day:'numeric',month:'short'})} – ${fmt(r.end)}`}</span></span><span>${ic('i-pin')}${r.dest}</span><span>${nights?`${nights} nights`:'Day retreat'}</span></div><p style="margin:0">${r.sum}</p></div><div class="rside"><span class="from">from</span><span class="big-price">${AED(r.pk[0][1])}</span><span class="small">${left>0?`${left} of ${r.cap} places left`:'Fully booked'}</span><a class="btn sm" href="#retreat-${r.id}">${left>0?(r.app?'View & apply':'View & reserve'):'View & join waiting list'}</a></div></article>`}).join('')}
+function vRetreat(id){const r=R.find(x=>x.id===id);if(!r)return notFound();const left=rLeft(r)-inCart(r.id);const nights=Math.round((D(r.end)-D(r.start))/864e5);const pct=Math.round((r.cap-left)/r.cap*100);
+ const form=left<=0?`<p>This retreat is fully booked.</p><button class="btn" style="width:100%" data-wait-r="${r.id}">Join the waiting list</button>`:
+ `<form id="resF" novalidate><fieldset style="border:0;padding:0;margin:14px 0 0"><legend class="lbl" style="font-weight:600;margin-bottom:8px">Package</legend>${r.pk.map(([n,pr],i)=>`<label class="radio-card"><input type="radio" name="pk" value="${i}" ${i?'':'checked'}><span><b>${n}</b><br>${AED(pr)} per person</span></label>`).join('')}</fieldset><div class="opt"><span class="lbl">Guests</span>${qtyCtl('rq',1,Math.min(4,left))}</div>
+ ${r.dep&&!r.app?`<fieldset style="border:0;padding:0;margin:0"><legend class="lbl" style="font-weight:600;margin-bottom:8px">Payment</legend><label class="radio-card"><input type="radio" name="pay" value="deposit" checked><span><b>Pay a ${r.dep}% deposit now</b><br>Balance due by ${fmt(r.due)}</span></label><label class="radio-card"><input type="radio" name="pay" value="full"><span><b>Pay in full now</b></span></label></fieldset>`:''}
+ <div class="sum" id="rSum"></div><h4 style="margin-top:16px">${r.app?'Your application':'Participant registration'}</h4><div class="field"><label for="rn">Full name</label><input id="rn" autocomplete="name"></div><div class="field"><label for="re">Email</label><input id="re" type="email" autocomplete="email"></div><div class="field"><label for="rp">Mobile number</label><input id="rp" type="tel" autocomplete="tel" placeholder="+971"></div><div class="field"><label for="rd">Dietary requirements or access needs</label><input id="rd"></div><div class="field"><label for="rec">Emergency contact name and number</label><input id="rec"></div>${r.app?`<div class="field"><label for="ra">What draws you to this retreat?</label><textarea id="ra"></textarea></div>`:''}<label class="check"><input type="checkbox" id="rt"> <span>I have read the <a href="#policy-retreats">retreat booking &amp; cancellation policy</a>.</span></label><button class="btn" type="submit" style="width:100%;margin-top:14px">${r.app?'Submit application':'Reserve & add to bag'}</button></form>`;
+ return {title:r.t,html:`<section class="page-hd"><div class="wrap"><a class="back" href="#retreats">${ic('i-back','')}Retreats &amp; Escapes</a><h1>${r.t}</h1><p class="dh-intro">${r.kind} · ${r.start===r.end?fmt(r.start):`${fmt(r.start,{day:'numeric',month:'long'})} – ${fmt(r.end,{day:'numeric',month:'long',year:'numeric'})}`} · ${r.dest}${nights?` · ${nights} nights`:''}</p></div></section>
+ <section class="band"><div class="wrap rd"><div>${scene(r,'rd-art')}<p style="font-size:18px">${r.sum}</p><h2>Itinerary</h2><ol class="itin">${r.itin.map(([d,t])=>`<li><b>${d}</b><span>${t}</span></li>`).join('')}</ol><h2>Accommodation</h2><p>${r.accom}</p><h2>Activities</h2><div class="chips" style="margin-bottom:22px">${r.act.map(a=>`<span class="badge">${a}</span>`).join('')}</div><div class="two"><div><h3>Included</h3><ul class="ticks">${r.inc.map(x=>`<li>${ic('i-check')}<span>${x}</span></li>`).join('')}</ul></div><div><h3>Not included</h3><ul class="ticks no">${r.exc.map(x=>`<li>${ic('i-close')}<span>${x}</span></li>`).join('')}</ul></div></div></div>
+ <aside class="panel" aria-labelledby="resT"><h3 id="resT">${r.app?'Apply for a place':'Reserve your place'}</h3><div class="spaces small">${left>0?`${left} of ${r.cap} places left`:'Fully booked'}<div class="meter ${left<=3?'low':''}"><i style="width:${pct}%"></i></div></div>${form}</aside></div></section>${crossBand('retreats')}`,
+ after(){const f=$('#resF');if(!f)return;const calc=()=>{const k=+(f.querySelector('[name=pk]:checked')?.value||0);const g=qv('rq');const pay=f.querySelector('[name=pay]:checked')?.value||'full';const tot=r.pk[k][1]*g;const now=r.app?0:pay==='deposit'?Math.round(tot*r.dep/100):tot;$('#rSum').innerHTML=`<span>${r.pk[k][0]} × ${g}</span><span>${AED(tot)}</span>${r.app?`<span class="tot">Deposit after acceptance</span><span class="tot">${AED(Math.round(tot*r.dep/100))}</span><span class="small muted">No payment is taken until your place is confirmed.</span><span></span>`:`<span class="tot">Due today</span><span class="tot">${AED(now)}</span>${tot-now?`<span class="small">Balance due ${fmt(r.due,{day:'numeric',month:'short',year:'numeric'})}</span><span class="small">${AED(tot-now)}</span>`:''}`}`;return {k,g,pay}};calc();f.addEventListener('change',calc);f.addEventListener('qtychange',calc);
+ f.addEventListener('submit',e=>{e.preventDefault();const rules=[['rn',filled,'Please enter your full name.'],['re',emailOk,'Please enter a valid email address.'],['rp',el=>el.value.replace(/\D/g,'').length>=7,'Please enter a mobile number we can reach you on.'],['rec',filled,'Please add an emergency contact.']];if(r.app)rules.push(['ra',filled,'Please tell us a little about why you would like to join.']);rules.push(['rt',ticked,'Please confirm you have read the retreat policy.']);if(!validate(rules))return;const {k,g,pay}=calc();
+ if(r.app){S.wait.push({id:r.id,kind:'application',title:r.t,name:$('#rn').value.trim(),places:g,at:Date.now()});save();track('retreat_application',{retreat:r.id});dlg(`<div class="dlg-hd"><h2 id="dlgTitle">Application received</h2>${closeBtn}</div><p>Thank you, ${esc($('#rn').value.trim())}. In the live site your application goes to The Cozy Mind Co., who reply within five working days. If your place is confirmed you receive a secure link to pay the ${r.dep}% deposit.</p><p class="small muted">Preview only: nothing has been sent.</p><button class="btn" data-close>Close</button>`);return}
+ if(addItem({key:`r:${r.id}:${k}:${pay}`,kind:'retreat',id:r.id,name:`${r.t}, ${r.pk[k][0]}`,price:r.pk[k][1],qty:g,icon:'p-cottage',tone:2,meta:{pay:r.dep?pay:'full',dep:r.dep,due:r.due,date:r.start,guest:$('#rn').value.trim()}})){track('retreat_booking_started',{retreat:r.id,payment:pay});openCart()}})}}}
+
+/* ---------- community ---------- */
+function vCommunity(){const evs=COMM.flatMap(c=>c.ev.map(e=>[...e,c.n])).sort((a,b)=>a[0].localeCompare(b[0]));const ig=['p-book','p-tea','p-quill','p-journal','p-lantern','p-leaf'];
+ return {title:'Community & Connection',html:doorHd('community','Community &amp; Connection','A welcoming literary gathering room for friendship, books and creativity. Join one of our three circles to meet in person, share your work and take part in gentle challenges.',COMM.map(c=>[c.n,'c-'+c.id]))+
+ `<section class="band"><div class="wrap">${COMM.map(c=>`<article class="comm" id="c-${c.id}" aria-labelledby="ch-${c.id}"><div class="comm-art ${c.t}"><svg aria-hidden="true"><use href="#${c.i}"/></svg></div><div><h3 id="ch-${c.id}">${c.n}</h3><p style="font-size:17.5px">${c.intro}</p><ul class="ticks">${c.does.map(d=>`<li>${ic('i-check')}<span>${d}</span></li>`).join('')}</ul><h4 style="margin-top:18px">Upcoming</h4><ul class="evs">${c.ev.map(([d,t])=>`<li><b>${fmt(d,{weekday:'short',day:'numeric',month:'short'})}</b><span>${t}</span></li>`).join('')}</ul><div class="soc"><button class="btn" data-join="${c.id}">${c.cta}</button><a class="btn ghost" href="#community" data-social="instagram" data-c="${c.id}">${ic('i-cam')}Instagram</a><a class="btn ghost" href="#community" data-social="whatsapp" data-c="${c.id}">${ic('i-chat')}WhatsApp</a></div></div></article>`).join('')}<p class="small muted">Instagram and WhatsApp links are supplied by The Cozy Mind Co. before launch.</p></div></section>
+ <section class="band alt" aria-labelledby="igh"><div class="wrap"><div class="sec-hd"><div><h2 id="igh">From our gatherings</h2><p>Photographs from past meetups will appear here from the Instagram feed once it is connected.</p></div></div><div class="ig">${ig.map((i,k)=>`<div class="t${k%4}" aria-hidden="true"><svg><use href="#${i}"/></svg></div>`).join('')}</div></div></section>
+ <section class="band" aria-labelledby="evh"><div class="wrap"><div class="sec-hd"><h2 id="evh">All upcoming community dates</h2></div><div class="tbl"><table><thead><tr><th>Date</th><th>Gathering</th><th>Circle</th></tr></thead><tbody>${evs.map(([d,t,c])=>`<tr><td class="nw">${fmt(d)}</td><td>${t}</td><td>${c}</td></tr>`).join('')}</tbody></table></div></div></section>${crossBand('community')}${newsBand('c')}`}}
+function openJoin(id,topic){const c=COMM.find(x=>x.id===id);const t=topic||c.n;
+ dlg(`<div class="dlg-hd"><h2 id="dlgTitle">${esc(c?c.cta:'Register interest')}</h2>${closeBtn}</div><p>${c?`Tell us a little about yourself and a ${esc(c.n)} host will send you the community invitation.`:`Leave your email and we will write when ${esc(t)} opens.`}</p><form id="joinF" novalidate><div class="field"><label for="jn">Full name</label><input id="jn" autocomplete="name"></div><div class="field"><label for="je">Email</label><input id="je" type="email" autocomplete="email"></div>${c?`<div class="field"><label for="jc">Community</label><select id="jc">${COMM.map(x=>`<option value="${x.id}" ${x.id===id?'selected':''}>${x.n}</option>`).join('')}</select></div><div class="field"><label for="jm">What would you love from the community? <span class="muted" style="font-weight:400">(optional)</span></label><textarea id="jm"></textarea></div>`:''}<label class="check"><input type="checkbox" id="jk"> <span>I agree to be contacted about ${esc(t)}.</span></label><button class="btn" type="submit" style="width:100%;margin-top:14px">Send</button></form>`,()=>{
+ $('#joinF').addEventListener('submit',e=>{e.preventDefault();if(!validate([['jn',filled,'Please enter your name.'],['je',emailOk,'Please enter a valid email address.'],['jk',ticked,'Please agree to be contacted.']]))return;track(c?'community_join_request':'register_interest',{topic:c?$('#jc').value:t});$('#dlgIn').innerHTML=`<div class="dlg-hd"><h2 id="dlgTitle">Thank you</h2>${closeBtn}</div><p>${c?'Your request is ready for the community host, who will send the invitation by email.':`We will let you know when ${esc(t)} opens.`}</p><p class="small muted">Preview only: nothing has been sent.</p><button class="btn" data-close>Close</button>`})})}
+
+/* ---------- info pages ---------- */
+function vAbout(){return {title:'About us & our story',html:pageHd('About us &amp; our story','Creative Paper to Inner Well-being.')+`<section class="band"><div class="wrap split"><div><h2>About The Cozy Mind Co.</h2><p style="font-size:18px">The Cozy Mind Co. connects paper crafting and creative storytelling with personal growth, healing, workshops and retreats.</p><p>Behind five carved doors you will find an enchanted stationery boutique, a crafting studio, a quiet room for inner growth, woodland retreats and a gathering place for readers and writers. Each door leads somewhere different, and all of them share the same belief: that making something with your hands can help you feel more like yourself.</p></div><div><h2>Our story</h2><p class="draft">Draft copy for review: replace with the founder’s own words</p><p>The Cozy Mind Co. grew from a simple observation: the moments we spend with paper, choosing a notebook, writing a first line, tucking a ticket into a journal, are often the moments we feel calmest and most creative.</p><p>We wanted a place where that creative comfort could lead somewhere deeper: to reflection, to connection with other people, and to small, lasting changes in how we care for ourselves.</p></div></div></section><section class="band alt"><div class="wrap"><div class="sec-hd"><h2>What we value</h2></div><div class="cols3">${[['Warm and welcoming','Every workshop, box and gathering is designed to feel like being invited in.'],['Creative and immersive','We believe in learning by making: paper, pens, glue and stories.'],['Premium but approachable','Beautiful materials and thoughtful design, without pretence.']].map(([t,d])=>`<div class="card"><h3 style="margin:0">${t}</h3><p style="margin:0">${d}</p></div>`).join('')}</div></div></section>`}}
+function vContact(){return {title:'Contact us',html:pageHd('Contact us','Questions about an order, a workshop, a retreat or a collaboration? Send us a note.')+`<section class="band"><div class="wrap split"><div id="cWrap"><form id="cF" novalidate><div class="row2"><div class="field"><label for="cn">Full name</label><input id="cn" autocomplete="name"></div><div class="field"><label for="ce">Email</label><input id="ce" type="email" autocomplete="email"></div></div><div class="field"><label for="ct">Topic</label><select id="ct"><option>An order or delivery</option><option>Workshops</option><option>Retreats</option><option>The Cozy Mind Box</option><option>Communities</option><option>Collaborations and press</option><option>Something else</option></select></div><div class="field"><label for="cm">Message</label><textarea id="cm"></textarea></div><button class="btn" type="submit">Send message</button></form></div><div><div class="card"><h3 style="margin:0">Business contact</h3><p style="margin:0">${ic('i-mail')} hello@thecozymindco.ae</p><p style="margin:0">Phone +971 4 555 0123</p><p style="margin:0">${ic('i-pin')} Studio visits by appointment, Dubai</p><p class="small muted" style="margin:0">Replies within two working days, Monday to Friday.</p></div><p style="margin-top:16px">Many answers are already in our <a href="#faq">frequently asked questions</a>.</p></div></div></section>`,
+ after(){$('#cF').addEventListener('submit',e=>{e.preventDefault();if(!validate([['cn',filled,'Please enter your name.'],['ce',emailOk,'Please enter a valid email address.'],['cm',filled,'Please write a short message.']]))return;track('contact_submit',{topic:$('#ct').value});$('#cWrap').innerHTML=`<div class="card" role="status"><h3 style="margin:0">Thank you, ${esc($('#cn').value.trim())}</h3><p style="margin:0">In the live site your message goes straight to the studio inbox and you receive a copy by email.</p><p class="small muted" style="margin:0">Preview only: nothing has been sent.</p></div>`})}}}
+function vFaq(){return {title:'Frequently asked questions',html:pageHd('Frequently asked questions')+`<section class="band"><div class="wrap faq">${FAQ.map(([q,a])=>`<details><summary>${q}</summary><div>${a}</div></details>`).join('')}<p style="margin-top:24px">Still wondering? <a href="#contact">Contact us</a>.</p></div></section>`}}
+function vPolicies(tab){const k=POL[tab]?tab:'shipping';return {title:POL[k][0],html:pageHd('Policies','Shipping, returns, bookings, privacy and the terms that apply across all five doors.')+`<section class="band"><div class="wrap"><div class="tabs" role="tablist" aria-label="Policies">${Object.entries(POL).map(([id,[t]])=>`<a class="chip" role="tab" href="#policy-${id}" aria-selected="${id===k}" aria-pressed="${id===k}" style="text-decoration:none;display:inline-flex;align-items:center">${t}</a>`).join('')}</div><article class="policy" role="tabpanel"><span class="draft">Draft: final wording to be reviewed against applicable UAE regulations</span><h2>${POL[k][0]}</h2><ul class="ticks">${POL[k][1].map(x=>`<li>${ic('i-check')}<span>${x}</span></li>`).join('')}</ul></article></div></section>`}}
+function notFound(){return {title:'Not found',html:pageHd('This page has wandered off','Let’s get you back among the shelves.',`<a class="btn" href="#">Return to the Library</a>`)}}
+
+/* ---------- cart, checkout, account ---------- */
+function vCart(){return {title:'Your bag',html:pageHd('Your bag')+`<section class="band"><div class="wrap" style="max-width:760px"><div id="cartPage">${cartBody()}</div></div></section>`}}
+function coSummary(){const t=totals();return `<h3>Order summary</h3><ul class="citems">${S.cart.map(x=>`<li class="citem" style="grid-template-columns:48px minmax(0,1fr) auto"><div class="ph t${x.tone??0}">${ic(x.icon||'p-gift','')}</div><div><b style="font-size:16.5px">${esc(x.name)}${x.qty>1?` × ${x.qty}`:''}</b><span class="small">${esc(itemDesc(x))}</span></div><span class="price small">${AED(x.price*x.qty)}</span></li>`).join('')}</ul>${codeForm()}${sumHtml(t)}`}
+function vCheckout(){if(!S.cart.length)return {title:'Checkout',html:pageHd('Checkout')+`<section class="band"><div class="wrap"><div class="empty"><p>Your bag is empty.</p><a class="btn" href="#shop">Visit the shop</a></div></div></section>`};const t=totals();
+ return {title:'Checkout',html:pageHd('Checkout','',`<div class="steps"><span class="on">Bag</span><span class="on">Details</span><span>Secure payment</span><span>Confirmation</span></div>`)+`<section class="band"><div class="wrap co"><form id="coF" novalidate><p class="err" id="coErr" role="alert"></p>
+ <div class="co-sec"><h2>Contact</h2><div class="row2"><div class="field"><label for="coE">Email</label><input id="coE" type="email" autocomplete="email"></div><div class="field"><label for="coN">Full name</label><input id="coN" autocomplete="name"></div></div><div class="field"><label for="coP">Mobile <span class="muted" style="font-weight:400">(for delivery updates)</span></label><input id="coP" type="tel" autocomplete="tel" placeholder="+971"></div><label class="check"><input type="checkbox" id="coM"> <span>Email me news and offers. Unsubscribe any time.</span></label></div>
+ ${t.phys?`<div class="co-sec"><h2>Delivery</h2><div class="row2"><div class="field"><label for="coC">Country</label><select id="coC"><option>United Arab Emirates</option></select></div><div class="field"><label for="coEm">Emirate</label><select id="coEm"><option value="">Choose emirate</option>${['Abu Dhabi','Dubai','Sharjah','Ajman','Umm Al Quwain','Ras Al Khaimah','Fujairah'].map(x=>`<option>${x}</option>`).join('')}</select></div></div><div class="row2"><div class="field"><label for="coA">Area</label><input id="coA" autocomplete="address-level3"></div><div class="field"><label for="coS">Street, building and flat</label><input id="coS" autocomplete="street-address"></div></div><fieldset style="border:0;padding:0;margin:4px 0 0"><legend class="lbl" style="font-weight:600;margin-bottom:8px">Delivery method</legend><label class="radio-card"><input type="radio" name="ship" value="standard" ${ship==='standard'?'checked':''}><span><b>Standard, 2–4 working days</b><br>${t.pr>=250?'Free on this order':'AED 20 · free over AED 250'}</span></label><label class="radio-card"><input type="radio" name="ship" value="express" ${ship==='express'?'checked':''}><span><b>Express, next working day</b><br>AED 35</span></label></fieldset></div>`:`<div class="co-sec"><h2>Delivery</h2><p style="margin:0">Nothing to ship: tickets, reservations and downloads arrive by email and in your account.</p></div>`}
+ <div class="co-sec"><h2>Payment</h2><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Payment method</legend><div class="pay-opts">${['Card · Visa or Mastercard','Apple Pay','Google Pay','PayPal'].map((m,i)=>`<label class="radio-card"><input type="radio" name="pay" value="${m}" ${i?'':'checked'}><span><b>${m}</b></span></label>`).join('')}</div></fieldset><p class="note" style="margin-top:10px">You finish payment on the payment provider’s secure page. This preview never asks for card details, and an order is only confirmed once payment has been verified.</p></div>
+ <label class="check"><input type="checkbox" id="coT"> <span>I agree to the <a href="#policy-terms">terms &amp; conditions</a> and, where they apply, the <a href="#policy-workshops">workshop</a> and <a href="#policy-retreats">retreat</a> policies.</span></label>
+ <button class="btn" type="submit" style="margin-top:16px;width:100%" id="coBtn">Place order (preview) · ${AED(t.total)}</button></form><aside class="panel" id="coSum">${coSummary()}</aside></div></section>`,
+ after(){const f=$('#coF');f.addEventListener('change',e=>{if(e.target.name==='ship'){ship=e.target.value;$('#coSum').innerHTML=coSummary();$('#coBtn').textContent=`Place order (preview) · ${AED(totals().total)}`}});
+ f.addEventListener('submit',e=>{e.preventDefault();const tt=totals();const rules=[['coE',emailOk,'Please enter a valid email for your receipt.'],['coN',filled,'Please enter your full name.']];if(tt.phys)rules.push(['coEm',filled,'Please choose an emirate.'],['coA',filled,'Please enter your area.'],['coS',filled,'Please enter the street, building and flat.']);rules.push(['coT',ticked,'Please accept the terms to continue.']);if(!validate(rules)){$('#coErr').textContent='Please check the highlighted fields.';return}placeOrder()})}}}
+function placeOrder(){const t=totals();const no='CM-'+String(Date.now()).slice(-6);const items=S.cart.map(x=>({...x,meta:{...(x.meta||{})}}));
+ for(const x of items){if(x.kind==='balance'){const o=S.orders.find(o=>o.no===x.meta.order);const it=o&&o.items.find(i=>i.key===x.meta.key);if(it)it.meta.balancePaid=true}else S.adj[x.id]=(S.adj[x.id]||0)+x.qty}
+ S.orders.unshift({no,at:Date.now(),items,t,email:$('#coE').value.trim(),ship});S.cart=[];S.code=null;save();updateCount();track('purchase',{transaction_id:no,value:t.total,currency:'AED'});location.hash='thank-you'}
+function vThanks(){const o=S.orders[0];if(!o)return notFound();const k=new Set(o.items.map(x=>x.kind));const phys=o.items.some(x=>x.kind==='product'&&!x.digital);const dig=o.items.filter(x=>x.digital);
+ const next=[`An order confirmation and receipt are emailed to ${esc(o.email)}.`,phys&&'A shipping confirmation with tracking follows when your parcel leaves the studio.',dig.length&&'Your digital downloads are emailed now and saved in your account.',k.has('ticket')&&'Your workshop booking confirmation is attached, with a reminder two days before.',k.has('retreat')&&'Your retreat confirmation includes the itinerary; balance reminders arrive 14 and 3 days before the due date.'].filter(Boolean);
+ return {title:'Thank you',html:pageHd(`Thank you, your order ${o.no} is confirmed`,'Payment verified (preview). Here is what happens next.')+`<section class="band"><div class="wrap split"><div><h2>What happens next</h2><ul class="ticks">${next.map(x=>`<li>${ic('i-check')}<span>${x}</span></li>`).join('')}</ul><p class="small muted" style="margin-top:12px">In the live site these emails are sent automatically. Nothing has been sent from this preview.</p><div class="buyrow"><a class="btn" href="#account">View your account</a><a class="btn ghost" href="#">Return to the Library</a></div></div><div class="panel" style="position:static"><h3>Order ${o.no}</h3><ul class="citems">${o.items.map(x=>`<li class="citem" style="grid-template-columns:48px minmax(0,1fr) auto"><div class="ph t${x.tone??0}">${ic(x.icon||'p-gift','')}</div><div><b style="font-size:16.5px">${esc(x.name)}${x.qty>1?` × ${x.qty}`:''}</b><span class="small">${esc(itemDesc(x))}</span></div><span class="price small">${AED(x.price*x.qty)}</span></li>`).join('')}</ul><div class="sum"><span class="tot">Paid today</span><span class="tot">${AED(o.t.total)}</span>${o.t.bal?`<span class="small">Retreat balance due later</span><span class="small">${AED(o.t.bal)}</span>`:''}</div></div></div></section>`}}
+function vAccount(){const ords=S.orders;const bookings=ords.flatMap(o=>o.items.filter(x=>x.kind==='ticket'||x.kind==='retreat').map(x=>({o,x})));const dls=ords.flatMap(o=>o.items.filter(x=>x.digital).map(x=>({o,x})));const bals=bookings.filter(({x})=>x.kind==='retreat'&&x.meta.pay==='deposit'&&!x.meta.balancePaid);
+ const sec=(t,body)=>`<div class="co-sec"><h2>${t}</h2>${body}</div>`;
+ return {title:'Your account',html:pageHd('Your account','',`<p class="note" style="max-width:760px">At launch, sign-in uses secure customer accounts from the commerce platform, with a one-time code sent to your email. In this preview, orders and bookings placed in this browser appear below.</p>`)+`<section class="band"><div class="wrap" style="max-width:900px">
+ ${sec('Orders',ords.length?ords.map(o=>{const phys=o.items.some(x=>x.kind==='product'&&!x.digital);return `<div style="border-top:1px solid var(--line);padding:12px 0"><div class="prow" style="margin:0"><b>${o.no}</b><span class="small muted">${new Date(o.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · ${AED(o.t.total)}</span></div><p class="small" style="margin:4px 0">${o.items.map(x=>esc(x.name)).join(' · ')}</p>${phys?`<div class="steps" aria-label="Delivery status">${['Confirmed','Packed','Shipped','Delivered'].map((s,i)=>`<span class="${i===0?'on':''}">${s}</span>`).join('')}</div>`:''}</div>`}).join(''):'<p class="muted" style="margin:0">No orders yet.</p>')}
+ ${sec('Workshop & retreat bookings',bookings.length?`<ul class="evs">${bookings.map(({x})=>`<li><b>${fmt(x.meta.date,{day:'numeric',month:'short',year:'numeric'})}</b><span>${esc(x.name)} · ${x.qty} ${x.kind==='ticket'?'ticket':'guest'}${x.qty>1?'s':''}</span></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">No bookings yet. <a href="#workshops">Browse workshops</a>.</p>')}
+ ${bals.length?sec('Balances due',bals.map(({o,x})=>{const v=x.price*x.qty,b=v-Math.round(v*x.meta.dep/100);return `<div class="prow" style="border-top:1px solid var(--line);padding:10px 0"><span>${esc(x.name)}<br><span class="small muted">Due by ${fmt(x.meta.due)}</span></span><button class="btn sm" data-paybal="${o.no}|${esc(x.key)}">Pay ${AED(b)}</button></div>`}).join('')):''}
+ ${sec('Digital downloads',dls.length?dls.map(({x})=>`<div class="prow" style="border-top:1px solid var(--line);padding:10px 0"><span>${esc(x.name)}</span><button class="btn ghost sm" data-dl>${ic('i-dl')}Download</button></div>`).join(''):'<p class="muted" style="margin:0">Digital purchases appear here for re-download.</p>')}
+ ${sec('Waiting lists & applications',S.wait.length?`<ul class="evs">${S.wait.map(w=>`<li><b>${w.kind==='application'?'Application':'Waiting list'}</b><span>${esc(w.title)} · ${w.places} place${w.places>1?'s':''}</span></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">Nothing here yet.</p>')}
+ ${ords.length||S.wait.length?`<button class="link small" data-reset-demo>Clear this preview’s orders and bookings</button>`:''}</div></section>`}}
+
+/* ---------- search ---------- */
+function searchIndex(){return [...P.map(p=>({k:p.sec==='growth'?'Inner growth':'Shop',t:p.n,d:catName(p.c),h:'#product-'+p.id,x:p.d})),...W.map(w=>({k:'Workshop',t:w.t,d:`${fmt(w.d)} · ${w.c}`,h:'#workshops',x:w.desc+' '+w.c})),...R.map(r=>({k:'Retreat',t:r.t,d:`${r.dest} · ${r.kind}`,h:'#retreat-'+r.id,x:r.sum})),...COMM.map(c=>({k:'Community',t:c.n,d:'Community & Connection',h:'#community',x:c.intro})),...[['Our story','about','About us values story'],['Contact us','contact','email phone message'],['Frequently asked questions','faq','help questions delivery'],['Shipping & delivery','policy-shipping','delivery courier'],['Returns & refunds','policy-returns','refund return'],['Workshop policies','policy-workshops','cancel ticket'],['Retreat policies','policy-retreats','deposit balance cancel'],['Your account','account','orders downloads bookings']].map(([t,h,x])=>({k:'Page',t,d:'',h:'#'+h,x}))]}
+function searchHtml(q){q=q.trim().toLowerCase();if(!q)return '<li class="muted" style="padding:10px 8px">Start typing to search products, workshops, retreats and pages.</li>';const words=q.split(/\s+/);const r=searchIndex().filter(i=>words.every(w=>(i.t+' '+i.d+' '+i.x).toLowerCase().includes(w))).slice(0,14);return r.length?r.map(i=>`<li><a href="${i.h}" data-close><span class="k">${i.k}</span><b>${esc(i.t)}</b><span class="small muted">${esc(i.d)}</span></a></li>`).join(''):`<li class="muted" style="padding:10px 8px">No results for “${esc(q)}”.</li>`}
+function vSearch(){return {title:'Search',html:pageHd('Search the library')+`<section class="band"><div class="wrap" style="max-width:760px"><label class="sr" for="sq2">Search</label><input id="sq2" type="search" placeholder="Try journal, washi, retreat, writing…"><ul class="sres" id="sres2" style="max-height:none"></ul></div></section>`,after(){const i=$('#sq2');i.addEventListener('input',()=>{$('#sres2').innerHTML=searchHtml(i.value)});$('#sres2').innerHTML=searchHtml('');i.focus()}}}
+
+/* ---------- style guide ---------- */
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const grade=r=>r>=7?'<span class="pass">AAA</span>':r>=4.5?'<span class="pass">AA</span>':r>=3?'<span class="fail">AA large only</span>':'<span class="fail">Decorative only</span>';
+function vStyle(){const css=':root{\n'+TOKENS.map(([n,h])=>`  --${n.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')}: ${h};`).join('\n')+'\n}';
+ return {title:'Design tokens for approval',html:pageHd('Design tokens for approval','Web colour tokens, contrast checks, typography and prepared assets, submitted for approval before production. The approved Final Version artwork itself is used unaltered.')+`<section class="band"><div class="wrap"><div class="sec-hd"><h2>Colour tokens and contrast</h2><p>Each swatch is checked against WCAG 2.1 as text on warm ivory (#F5EDDF), and as a background under espresso body text (#30231D).</p></div><div class="sw">${TOKENS.map(([n,h,u])=>{const a=ratio(h,'#F5EDDF'),b=ratio('#30231D',h);return `<div class="swc"><i style="background:${h}"></i><div><b>${n}</b><span>${h}</span><span class="muted">${u}</span><span>As text on ivory: ${a.toFixed(2)}:1 ${grade(a)}</span><span>Espresso text on it: ${b.toFixed(2)}:1 ${grade(b)}</span></div></div>`}).join('')}</div>
+ <div class="split" style="margin-top:40px"><div><h2>Typography</h2><p style="font:600 40px/1.1 var(--serif);color:var(--ink-deep);margin:0">Cormorant Garamond</p><p class="muted">Headings and storybook display text, 600 weight.</p><p style="font:600 20px/1.2 var(--deco);letter-spacing:.05em;color:var(--forest);margin:0">CINZEL</p><p class="muted">Small decorative labels only, such as collection names.</p><p style="font:400 17px/1.6 var(--sans);margin:0">Source Sans 3 carries product descriptions, forms, checkout and body copy at 16–18px.</p><p class="muted">All three are open-licence Google Fonts, free for commercial use.</p></div><div><h2>Colour use</h2><ul class="ticks">${['Ivory and parchment for content surfaces',`Forest green buttons with ivory text (${ratio('#F5EDDF','#183D32').toFixed(1)}:1)`,'Espresso body text on ivory','Burgundy for the tagline, back links and small accents','Rose gold and blush reserved for decoration, never small text'].map(x=>`<li>${ic('i-check')}<span>${x}</span></li>`).join('')}</ul><pre style="background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;margin-top:16px" id="tokCss">${esc(css)}</pre><button class="btn ghost sm" data-copy="tokCss">Copy tokens</button></div></div></div></section>
+ <section class="band alt"><div class="wrap"><div class="sec-hd"><h2>Prepared assets awaiting approval</h2><p>Faithful derivatives of the supplied artwork: nothing has been redrawn or recoloured.</p></div><div class="assets"><figure><img src="assets/logo.webp" alt="Logo 2 with transparent background"><figcaption><b>Logo 2, transparent</b><br>White background removed for the header; shape and colour unchanged.</figcaption></figure><figure class="dark"><img src="assets/logo-ivory.webp" alt="Logo 1 in ivory"><figcaption><b>Logo 1, ivory reverse</b><br>Monochrome logo in warm ivory for the green footer.</figcaption></figure><figure><img src="assets/title.webp" alt="Title crop"><figcaption><b>Mobile title crop</b><br>Logo, title, flourishes and tagline cropped from the master.</figcaption></figure>${DOORS.map(d=>`<figure><img src="assets/door-${d.id}.webp" alt="${esc(d.name)} door crop"><figcaption><b>${esc(d.name)}</b><br>Door crop for mobile and section headers.</figcaption></figure>`).join('')}</div></div></section>
+ <section class="band"><div class="wrap"><div class="sec-hd"><h2>Door hit areas on the master artwork</h2><p>Arched SVG links drawn on the artwork’s own 1670 × 942 coordinate grid, so they scale exactly with the image and never overlap.</p></div><div class="tbl"><table><thead><tr><th>Door</th><th>Left</th><th>Right</th><th>Arch top</th><th>Base</th><th>Link</th></tr></thead><tbody>${[[60,382,318,838],[392,684,350,812],[696,988,352,812],[1000,1294,346,812],[1304,1642,318,838]].map((v,i)=>`<tr><td>${esc(DOORS[i].name)}</td>${v.map(n=>`<td>${n}</td>`).join('')}<td>#${DOORS[i].id}</td></tr>`).join('')}</tbody></table></div><p style="margin-top:14px">Below 820px wide the hero is replaced by the title crop and a swipeable rail of the five door crops, with the same five links repeated as text underneath.</p></div></section>`}}
+
+/* ---------- router ---------- */
+const VIEWS={shop:vShop,workshops:vWorkshops,'inner-growth':vGrowth,retreats:vRetreats,community:vCommunity,about:vAbout,contact:vContact,faq:vFaq,policies:vPolicies,cart:vCart,checkout:vCheckout,account:vAccount,search:vSearch,'style-guide':vStyle,'thank-you':vThanks};
+let last=null;
+function resolve(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('product-')){const p=prod(h.slice(8));return [h,vProduct,h.slice(8),p&&p.sec==='growth'?'inner-growth':'shop']}if(h.startsWith('retreat-'))return [h,vRetreat,h.slice(8),'retreats'];if(h.startsWith('policy-'))return [h,vPolicies,h.slice(7),''];if(VIEWS[h])return [h,VIEWS[h],null,h];return ['',null,null,'']}
+function route(keepScroll){const [h,fn,arg,sect]=resolve();const home=$('#home'),view=$('#view');const isHome=!fn;home.hidden=!isHome;view.hidden=isHome;
+ if(isHome){view.innerHTML='';$('#homeMore').innerHTML=homeMore();document.title='The Cozy Mind Co. · Creative Paper to Inner Well-being'}
+ else{$('#homeMore').innerHTML='';const out=fn(arg);view.innerHTML=out.html;document.title=out.title.replace(/&amp;/g,'&')+' · The Cozy Mind Co.';if(out.after)out.after()}
+ $$('#nav a').forEach(a=>{const s=a.getAttribute('href').slice(1);if(s===sect||(s==='about'&&h==='about'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(!keepScroll&&h!==last){const el=isHome?home:view;window.scrollTo(0,0);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');if(last!==null){const t=isHome?$('#hero')?.closest('section'):view.querySelector('h1');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}track('page_view',{page:h||'home'})}
+ last=h;motes.toggle(isHome)}
+function refreshView(){const y=scrollY;route(true);window.scrollTo(0,y);renderCart()}
+
+/* ---------- motes (gentle particles, off with reduced motion) ---------- */
+const motes=(()=>{const cv=$('#motes');if(!cv||!cv.getContext)return {toggle(){},pause(){}};const ctx=cv.getContext('2d');let run=false,raf=0,vis=false,onHome=true,paused=false;
+ const zones=[[160,30,560,300],[1110,30,1500,280],[200,846,1480,930]];const rnd=(a,b)=>a+Math.random()*(b-a);
+ const spawn=(p,init)=>{const z=zones[Math.random()<.4?0:Math.random()<.67?1:2];Object.assign(p,{x:rnd(z[0],z[2]),y:rnd(z[1],z[3]),z,r:rnd(.9,2.3),vx:rnd(-.07,.07),vy:rnd(-.2,-.05),max:rnd(.25,.6),span:rnd(420,900)});p.life=init?rnd(0,p.span):0;return p};
+ const ps=Array.from({length:34},()=>spawn({},true));
+ const size=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const s=r.width/1670*d;ctx.setTransform(s,0,0,s,0,0)};
+ const frame=()=>{ctx.clearRect(0,0,1670,942);ctx.fillStyle='#F7E9CC';for(const p of ps){p.life++;p.x+=p.vx;p.y+=p.vy;const k=p.life/p.span;if(k>=1){spawn(p);continue}const a=p.max*Math.sin(Math.PI*k);ctx.globalAlpha=a;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();ctx.globalAlpha=a*.22;ctx.beginPath();ctx.arc(p.x,p.y,p.r*3.2,0,6.283);ctx.fill()}raf=requestAnimationFrame(frame)};
+ const start=()=>{if(run||paused||reduce.matches||!vis||!onHome)return;run=true;raf=requestAnimationFrame(frame)};
+ const stop=()=>{run=false;cancelAnimationFrame(raf)};
+ const ro=new ResizeObserver(size);ro.observe(cv);
+ const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?start():stop()});io.observe(cv);
+ reduce.addEventListener?.('change',()=>{reduce.matches?(stop(),ctx.clearRect(0,0,1670,942)):start()});
+ return {toggle(h){onHome=h;h?start():stop()},pause(v){paused=v;if(v){stop();ctx.clearRect(0,0,1670,942)}else start()}}})();
+
+/* ---------- door portal transition (decorative; navigation is immediate) ---------- */
+function portal(a){if(reduce.matches||motionPaused)return;const id=a.dataset.door;const r=a.getBoundingClientRect();if(!r.width)return;const o=document.createElement('div');o.className='portal';Object.assign(o.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',backgroundImage:`url(assets/door-${id}.webp)`});const v=document.createElement('div');v.className='veil';v.style.setProperty('--x',(r.left+r.width/2)+'px');v.style.setProperty('--y',(r.top+r.height/2)+'px');document.body.append(v,o);
+ const s=Math.max(innerWidth/r.width,innerHeight/r.height)*1.15,dx=innerWidth/2-(r.left+r.width/2),dy=innerHeight/2-(r.top+r.height/2);
+ o.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(${s})`,opacity:0}],{duration:700,easing:'cubic-bezier(.3,.6,.2,1)'}).onfinish=()=>o.remove();v.animate([{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:820}).onfinish=()=>v.remove()}
+
+/* ---------- mobile door rail ---------- */
+const rail=$('#rail');const cards=$$('.dcard',rail);const dots=$$('#dots button');
+function railGo(i){i=Math.max(0,Math.min(cards.length-1,i));cards[i].scrollIntoView({behavior:reduce.matches?'auto':'smooth',inline:'center',block:'nearest'})}
+function railIdx(){const c=rail.scrollLeft+rail.clientWidth/2;let best=0,bd=1e9;cards.forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-c);if(d<bd){bd=d;best=i}});return best}
+function railSync(){const i=railIdx();dots.forEach((d,k)=>d.setAttribute('aria-current',k===i));$('#mCap').textContent=DOORS[i].name}
+let rt;rail.addEventListener('scroll',()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(railSync)},{passive:true});
+$('#railPrev').addEventListener('click',()=>railGo(railIdx()-1));$('#railNext').addEventListener('click',()=>railGo(railIdx()+1));
+dots.forEach((d,i)=>d.addEventListener('click',()=>railGo(i)));
+rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(e.key==='ArrowRight'){e.preventDefault();railGo(railIdx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();railGo(railIdx()-1)}});
+railSync();
+
+/* ---------- global events ---------- */
+document.addEventListener('click',e=>{const t=e.target;
+ const door=t.closest('[data-door]');if(door){track('door_click',{door:door.dataset.door,from:door.closest('svg')?'hero':door.closest('#rail')?'mobile_rail':'text_links'});portal(door)}
+ const dt=t.closest('[data-doortext]');if(dt)track('door_click',{door:dt.dataset.doortext,from:'text_links'});
+ const st=t.closest('[data-step]');if(st){const q=st.closest('.qty'),o=q.querySelector('output');const min=+q.dataset.min,max=+q.dataset.max;const v=Math.max(min,Math.min(max,+o.textContent+(+st.dataset.step)));o.textContent=v;const [a,b]=q.querySelectorAll('button');a.disabled=v<=min;b.disabled=v>=max;q.dispatchEvent(new CustomEvent('qtychange',{bubbles:true,detail:v}));return}
+ const cl=t.closest('[data-close]');if(cl){const d=cl.closest('dialog');if(d)d.close();if(cl.tagName!=='A')return}
+ if(t.closest('#skip')){e.preventDefault();$('#main').focus();return}
+ const ad=t.closest('[data-add]');if(ad){quickAdd(ad.dataset.add);return}
+ const bk=t.closest('[data-book]');if(bk){openBook(bk.dataset.book);return}
+ const wt=t.closest('[data-wait]');if(wt){openWait(wt.dataset.wait,'workshop');return}
+ const wr=t.closest('[data-wait-r]');if(wr){openWait(wr.dataset.waitR,'retreat');return}
+ const jn=t.closest('[data-join]');if(jn){openJoin(jn.dataset.join);return}
+ const nt=t.closest('[data-notify]');if(nt){openJoin(null,nt.dataset.notify);return}
+ const so=t.closest('[data-social]');if(so){track('community_link_click',{network:so.dataset.social,community:so.dataset.c||'footer'});if(location.hash==='#community'){e.preventDefault();toast(`${so.dataset.social==='instagram'?'Instagram':'WhatsApp'} link will be added once supplied.`)}return}
+ const jp=t.closest('[data-jump]');if(jp){const el=document.getElementById(jp.dataset.jump);if(el){el.scrollIntoView({behavior:reduce.matches?'auto':'smooth'});el.tabIndex=-1;el.focus({preventScroll:true})}return}
+ const ct=t.closest('[data-cat]');if(ct){shopF.cat=ct.dataset.cat;shopGrid();return}
+ if(t.closest('[data-reset-shop]')){shopF={cat:'all',type:'all',q:'',sort:'featured'};route(true);return}
+ const wc=t.closest('[data-wcat]');if(wc){wsF.cat=wc.dataset.wcat;wsF.day=null;wsRender();return}
+ const dy=t.closest('[data-day]');if(dy){wsF.day=dy.dataset.day==='clear'||wsF.day===dy.dataset.day?null:dy.dataset.day;wsRender();if(wsF.day)$('#wh').scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});return}
+ const mo=t.closest('[data-month]');if(mo){const ms=[...new Set(W.map(w=>w.d.slice(0,7)))].sort();const i=ms.indexOf(wsF.month)+(+mo.dataset.month);if(ms[i]){wsF.month=ms[i];wsF.day=null;wsRender()}return}
+ const rf=t.closest('[data-rf]');if(rf){rF=rf.dataset.rf;rRender();return}
+ const rm=t.closest('[data-remove]');if(rm){S.cart.splice(+rm.dataset.remove,1);save();updateCount();renderCart();return}
+ const rv=t.closest('[data-review]');if(rv){const id=rv.dataset.review;dlg(`<div class="dlg-hd"><h2 id="dlgTitle">Write a review</h2>${closeBtn}</div><form id="revF" novalidate><div class="field"><label for="rvS">Rating</label><select id="rvS"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div><div class="field"><label for="rvN">Your name</label><input id="rvN" autocomplete="name"></div><div class="field"><label for="rvT">Your review</label><textarea id="rvT"></textarea></div><p class="small muted">In the live shop, reviews come from verified buyers through the review app. Here your review is saved in this browser only.</p><button class="btn" type="submit" style="width:100%">Post review</button></form>`,()=>{$('#revF').addEventListener('submit',ev=>{ev.preventDefault();if(!validate([['rvN',filled,'Please add your name.'],['rvT',filled,'Please write a few words.']]))return;(S.reviews[id]=S.reviews[id]||[]).unshift({stars:+$('#rvS').value,name:$('#rvN').value.trim(),text:$('#rvT').value.trim()});save();dlgEl.close();refreshView()})});return}
+ const pb=t.closest('[data-paybal]');if(pb){const [no,key]=pb.dataset.paybal.split('|');const o=S.orders.find(o=>o.no===no);const x=o&&o.items.find(i=>i.key===key);if(x){const v=x.price*x.qty,b=v-Math.round(v*x.meta.dep/100);if(!S.cart.some(c=>c.kind==='balance'&&c.meta.order===no&&c.meta.key===key))addItem({key:'b:'+no+':'+key,kind:'balance',id:x.id,name:'Balance: '+x.name,price:b,qty:1,icon:'p-cottage',tone:2,meta:{order:no,key}});openCart()}return}
+ if(t.closest('[data-dl]')){toast('In the live site this downloads your file.');return}
+ const cp=t.closest('[data-copy]');if(cp){const txt=$('#'+cp.dataset.copy).textContent;navigator.clipboard?.writeText(txt).then(()=>toast('Tokens copied'),()=>toast('Copy was blocked here; select the text instead.'));return}
+ if(t.closest('[data-reset-demo]')){S.orders=[];S.wait=[];S.adj={};save();refreshView();toast('Preview data cleared');return}
+});
+document.addEventListener('qtychange',e=>{const id=e.target.dataset.qty||'';if(id.startsWith('cq')){const i=+id.slice(2);if(S.cart[i]){S.cart[i].qty=e.detail;save();updateCount();renderCart()}}});
+document.addEventListener('submit',e=>{const f=e.target;if(f.matches('.codef')){e.preventDefault();const v=f.querySelector('input').value.trim().toUpperCase();if(!v){S.code=null}else if(['COZY10','GIFT100'].includes(v)){S.code=v;toast(v==='COZY10'?'10% off shop items applied':'AED 100 gift card applied')}else{toast('That code is not recognised');return}save();renderCart();if(location.hash==='#checkout'){const b=$('#coBtn');if(b)b.textContent=`Place order (preview) · ${AED(totals().total)}`}}
+ else if(f.matches('[data-news]')){e.preventDefault();const em=f.querySelector('input[type=email]'),ck=f.querySelector('input[type=checkbox]');if(!validate([[em.id,emailOk,'Please enter a valid email address.'],[ck.id,ticked,'Please tick the box to agree to emails.']]))return;track('newsletter_signup');f.innerHTML='<p class="ok" role="status">Thank you. In the live site you would now receive a welcome letter. (Preview: nothing sent.)</p>'}});
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$('#cartBtn').addEventListener('click',openCart);
+$('#menuBtn').addEventListener('click',()=>$('#menuDlg').showModal());
+$('#searchBtn').addEventListener('click',()=>{$('#searchDlg').showModal();const i=$('#sq');i.value='';$('#sres').innerHTML=searchHtml('');i.focus()});
+$('#sq').addEventListener('input',e=>{$('#sres').innerHTML=searchHtml(e.target.value)});
+$('#motionBtn').addEventListener('click',e=>{motionPaused=!motionPaused;motes.pause(motionPaused);e.target.setAttribute('aria-pressed',motionPaused);e.target.textContent=motionPaused?'Resume gentle motion':'Pause gentle motion'});
+const setH=()=>document.documentElement.style.setProperty('--hdr',($('#util').offsetHeight+$('#hdr').offsetHeight)+'px');
+const hro=new ResizeObserver(setH);hro.observe($('#hdr'));hro.observe($('#util'));
+window.addEventListener('hashchange',()=>{$$('dialog[open]').forEach(d=>d.close());route()});
+updateCount();route();
+
+}
+</script>
+</body>
+</html>
