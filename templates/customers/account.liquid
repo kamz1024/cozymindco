@@ -1,0 +1,7 @@
+<section class="page-hd"><div class="wrap"><h1>Your account</h1></div></section>
+<section class="band"><div class="wrap" style="max-width:560px">
+<p>Hello {{ customer.first_name }}. <a href="{{ routes.account_logout_url }}">Sign out</a></p>
+<h2>Orders, tickets and retreats</h2>
+{%- for order in customer.orders -%}<p><a href="{{ order.customer_url }}">{{ order.name }}</a> · {{ order.created_at | date: "%-d %b %Y" }} · {{ order.financial_status_label }} · {{ order.total_price | money }}</p>{%- else -%}<p>No orders yet.</p>{%- endfor -%}
+<p><a href="{{ routes.account_addresses_url }}">Addresses</a></p>
+</div></section>

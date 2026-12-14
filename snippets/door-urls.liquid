@@ -1,0 +1,25 @@
+{%- comment -%} Renders nothing. Use: {% render 'door-urls', door: 'shop' %} to output a door's URL. {%- endcomment -%}
+{%- liquid
+  assign base = routes.root_url
+  if base == '/'
+    assign base = ''
+  endif
+  case door
+    when 'shop'
+      echo routes.collections_url | append: '/shop'
+    when 'workshops'
+      echo routes.collections_url | append: '/workshops'
+    when 'inner-growth'
+      echo routes.collections_url | append: '/inner-growth'
+    when 'retreats'
+      echo routes.collections_url | append: '/retreats'
+    when 'community'
+      echo base | append: '/pages/community'
+    when 'about'
+      echo base | append: '/pages/about'
+    when 'faq'
+      echo base | append: '/pages/faq'
+    when 'contact'
+      echo base | append: '/pages/contact'
+  endcase
+-%}

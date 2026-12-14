@@ -1,0 +1,211 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign ev = product.metafields.event
+  assign rt = product.metafields.retreat
+  assign low_at = settings.low_stock_threshold | default: 5
+-%}
+<section class="page-hd">
+  <div class="wrap">
+    {%- if collection -%}
+      <a class="back" href="{{ collection.url }}"><svg aria-hidden="true"><use href="#i-back"/></svg>{{ collection.title }}</a>
+    {%- else -%}
+      <a class="back" href="{{ routes.root_url }}"><svg aria-hidden="true"><use href="#i-back"/></svg>Return to the Library</a>
+    {%- endif -%}
+  </div>
+</section>
+<section class="band">
+  <div class="wrap pd">
+    <div>
+      {%- if product.media.size > 0 -%}
+        <div class="main-ph ph t0" style="overflow:hidden">
+          {{ product.featured_media | image_url: width: 1200 | image_tag: alt: product.featured_media.alt, sizes: '(max-width: 860px) 100vw, 50vw', style: 'width:100%;height:100%;object-fit:cover', fetchpriority: 'high' }}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <div class="thumbs">
+            {%- for m in product.media offset: 1 limit: 6 -%}
+              <div class="ph t0" style="overflow:hidden">{{ m | image_url: width: 400 | image_tag: alt: m.alt, loading: 'lazy', style: 'width:100%;height:100%;object-fit:cover' }}</div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div class="main-ph ph t3"><svg aria-hidden="true"><use href="#p-journal"/></svg></div>
+      {%- endif -%}
+    </div>
+
+    <div data-product-form>
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+          {%- when 'title' -%}
+            <span class="pcat" {{ block.shopify_attributes }}>{{ product.type }}</span>
+            <h1 {{ block.shopify_attributes }}>{{ product.title }}</h1>
+          {%- when 'price' -%}
+            <p class="pd-price" data-price {{ block.shopify_attributes }}>{{ current.price | money }}</p>
+            {%- if current.compare_at_price > current.price -%}<p class="small muted"><s>{{ current.compare_at_price | money }}</s></p>{%- endif -%}
+            <p class="small muted">VAT included.</p>
+          {%- when 'event_details' -%}
+            {%- if ev.date != blank -%}
+              <div class="wmeta" {{ block.shopify_attributes }}>
+                <span><svg class="si" aria-hidden="true"><use href="#i-cal"/></svg>{{ ev.date.value | date: '%a %-d %b %Y' }}</span>
+                {%- if ev.start_time != blank -%}<span><svg class="si" aria-hidden="true"><use href="#i-clock"/></svg>{{ ev.start_time }}{% if ev.end_time != blank %}–{{ ev.end_time }}{% endif %}</span>{%- endif -%}
+                {%- if ev.location != blank -%}<span><svg class="si" aria-hidden="true"><use href="#i-pin"/></svg>{{ ev.location }}</span>{%- endif -%}
+                {%- if ev.mode != blank -%}<span class="badge">{{ ev.mode }}</span>{%- endif -%}
+              </div>
+              {%- if ev.host != blank -%}<p class="small">Hosted by {{ ev.host }}</p>{%- endif -%}
+            {%- endif -%}
+            {%- if rt.start_date != blank -%}
+              <div class="wmeta" {{ block.shopify_attributes }}>
+                <span><svg class="si" aria-hidden="true"><use href="#i-cal"/></svg>{{ rt.start_date.value | date: '%-d %b' }}{% if rt.end_date != blank and rt.end_date.value != rt.start_date.value %} – {{ rt.end_date.value | date: '%-d %b %Y' }}{% else %} {{ rt.start_date.value | date: '%Y' }}{% endif %}</span>
+                {%- if rt.destination != blank -%}<span><svg class="si" aria-hidden="true"><use href="#i-pin"/></svg>{{ rt.destination }}</span>{%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- when 'stock' -%}
+            {%- if current.inventory_management == 'shopify' -%}
+              {%- assign is_event = false -%}
+              {%- if ev.date != blank or rt.start_date != blank -%}{%- assign is_event = true -%}{%- endif -%}
+              {%- capture stock_text -%}
+                {%- if current.available == false -%}{% if is_event %}Fully booked{% else %}Sold out{% endif %}
+                {%- elsif current.inventory_quantity <= low_at and current.inventory_policy == 'deny' -%}Only {{ current.inventory_quantity }} {% if is_event %}place{% if current.inventory_quantity != 1 %}s{% endif %}{% else %}left{% endif %}
+                {%- else -%}{% if is_event %}Places available{% else %}In stock{% endif %}{%- endif -%}
+              {%- endcapture -%}
+              <p class="stock{% if current.inventory_quantity <= low_at %} low{% endif %}" data-stock {{ block.shopify_attributes }}>{{ stock_text }}</p>
+            {%- elsif current.requires_shipping == false -%}
+              <p class="stock" {{ block.shopify_attributes }}>Instant download after payment</p>
+            {%- endif -%}
+          {%- when 'buy' -%}
+            {%- form 'product', product, id: 'product-form', class: 'buy-form' -%}
+              <input type="hidden" name="id" value="{{ current.id }}">
+              {%- unless product.has_only_default_variant -%}
+                {%- for option in product.options_with_values -%}
+                  <fieldset class="opt" data-option style="border:0;padding:0">
+                    <legend class="lbl">{{ option.name }}</legend>
+                    <div class="chips">
+                      {%- for value in option.values -%}
+                        <label class="chip" style="display:inline-flex;align-items:center;gap:8px"><input type="radio" name="option-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}>{{ value }}</label>
+                      {%- endfor -%}
+                    </div>
+                  </fieldset>
+                {%- endfor -%}
+              {%- endunless -%}
+
+              {%- if product.selling_plan_groups.size > 0 -%}
+                <fieldset class="opt" style="border:0;padding:0">
+                  <legend class="lbl">How would you like to pay?</legend>
+                  {%- unless product.requires_selling_plan -%}
+                    <label class="radio-card"><input type="radio" name="selling_plan" value="" checked><span><b>Pay in full</b><br><span class="small">{{ current.price | money }} today</span></span></label>
+                  {%- endunless -%}
+                  {%- for group in product.selling_plan_groups -%}
+                    {%- for plan in group.selling_plans -%}
+                      <label class="radio-card"><input type="radio" name="selling_plan" value="{{ plan.id }}"{% if product.requires_selling_plan and forloop.first %} checked{% endif %}><span><b>{{ plan.name }}</b>{% if plan.description != blank %}<br><span class="small">{{ plan.description }}</span>{% endif %}</span></label>
+                    {%- endfor -%}
+                  {%- endfor -%}
+                </fieldset>
+              {%- endif -%}
+
+              {%- if product.tags contains 'personalised' -%}
+                <div class="field opt">
+                  <label for="per-name">Name or initials for the foil{% if product.tags contains 'personalisation-required' %} (required){% else %} (optional){% endif %}</label>
+                  <input id="per-name" type="text" name="properties[Personalisation]" maxlength="24"{% if product.tags contains 'personalisation-required' %} required{% endif %}>
+                  <span class="small muted">Made to order. Dispatches in 3 to 5 working days.</span>
+                </div>
+              {%- endif -%}
+
+              <div class="buyrow">
+                <div class="qty">
+                  <button type="button" data-step="-1" aria-label="Decrease"><svg class="si"><use href="#i-minus"/></svg></button>
+                  <input type="number" name="quantity" value="1" min="1" aria-label="Quantity" style="width:44px;min-height:0;border:0;background:none;padding:0;text-align:center;font-weight:700">
+                  <button type="button" data-step="1" aria-label="Increase"><svg class="si"><use href="#i-plus"/></svg></button>
+                </div>
+                {%- liquid
+                  assign label = block.settings.label
+                  if label == blank
+                    if ev.date != blank
+                      assign label = 'Book your place'
+                    elsif rt.start_date != blank
+                      assign label = 'Reserve my place'
+                    else
+                      assign label = 'Add to bag'
+                    endif
+                  endif
+                -%}
+                <button class="btn" type="submit" data-label="{{ label | escape }}"{% unless current.available %} disabled{% endunless %}>{% if current.available %}{{ label }}{% elsif ev.date != blank or rt.start_date != blank %}Fully booked{% else %}Sold out{% endif %}</button>
+              </div>
+              {{ form | payment_button }}
+              <script type="application/json" data-variants>
+                [{%- for v in product.variants -%}
+                  {%- capture st -%}{%- if v.available == false -%}Sold out{%- elsif v.inventory_management == 'shopify' and v.inventory_policy == 'deny' and v.inventory_quantity <= low_at -%}Only {{ v.inventory_quantity }} left{%- elsif v.requires_shipping == false -%}Instant download after payment{%- else -%}In stock{%- endif -%}{%- endcapture -%}
+                  {"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available | json }},"price_formatted":{{ v.price | money | json }},"stock_text":{{ st | json }},"low":{% if v.inventory_management == 'shopify' and v.inventory_quantity <= low_at %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}]
+              </script>
+            {%- endform -%}
+            {%- unless current.available -%}
+              <div class="note" {{ block.shopify_attributes }}>
+                {%- form 'contact', id: 'waitlist-form' -%}
+                  {%- if form.posted_successfully? -%}
+                    <p class="ok"><b>You're on the waiting list.</b> We'll email you if a place opens.</p>
+                  {%- else -%}
+                    <p style="margin:0 0 8px"><b>Join the waiting list.</b> If a place opens, we email you and hold it for 24 hours.</p>
+                    <input type="hidden" name="contact[Waiting list for]" value="{{ product.title | escape }}{% unless product.has_only_default_variant %} ({{ current.title | escape }}){% endunless %}">
+                    <input type="hidden" name="contact[tags]" value="waitlist">
+                    <div class="nform"><label class="sr" for="wl-email">Email</label><input id="wl-email" type="email" name="contact[email]" required autocomplete="email" placeholder="Your email"><button class="btn" type="submit">Notify me</button></div>
+                  {%- endif -%}
+                {%- endform -%}
+              </div>
+            {%- endunless -%}
+          {%- when 'description' -%}
+            <div class="rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+          {%- when 'itinerary' -%}
+            {%- if rt.itinerary != blank -%}
+              <h2 style="font-size:28px;margin-top:24px" {{ block.shopify_attributes }}>Itinerary</h2>
+              <ul class="itin">
+                {%- assign lines = rt.itinerary.value | newline_to_br | split: '<br />' -%}
+                {%- for line in lines -%}
+                  {%- assign parts = line | strip | split: '|' -%}
+                  {%- if parts.size > 1 -%}<li><b>{{ parts[0] | strip }}</b><span>{{ parts[1] | strip }}</span></li>{%- elsif parts.size == 1 -%}<li><b></b><span>{{ parts[0] }}</span></li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if rt.included != blank or rt.not_included != blank -%}
+              <div class="two" style="margin-top:16px">
+                {%- if rt.included != blank -%}<div><h3>Included</h3><ul class="ticks">{%- assign inc = rt.included.value | newline_to_br | split: '<br />' -%}{%- for i in inc -%}<li><svg class="si" aria-hidden="true"><use href="#i-check"/></svg>{{ i | strip }}</li>{%- endfor -%}</ul></div>{%- endif -%}
+                {%- if rt.not_included != blank -%}<div><h3>Not included</h3><ul class="ticks no">{%- assign exc = rt.not_included.value | newline_to_br | split: '<br />' -%}{%- for i in exc -%}<li><svg class="si" aria-hidden="true"><use href="#i-close"/></svg>{{ i | strip }}</li>{%- endfor -%}</ul></div>{%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- when 'note' -%}
+            {%- if block.settings.text != blank -%}<div class="note" style="margin-top:14px" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>{%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | truncate: 300 | json }},
+  {%- if product.featured_media -%}"image": {{ product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }},{%- endif -%}
+  "offers": { "@type": "Offer", "priceCurrency": {{ cart.currency.iso_code | json }}, "price": {{ current.price | divided_by: 100.0 | json }}, "availability": "https://schema.org/{% if current.available %}InStock{% else %}OutOfStock{% endif %}", "url": {{ request.origin | append: product.url | json }} }
+}
+</script>
+{% schema %}
+{
+  "name": "Product",
+  "blocks": [
+    { "type": "@app" },
+    { "type": "title", "name": "Title", "limit": 1 },
+    { "type": "price", "name": "Price", "limit": 1 },
+    { "type": "event_details", "name": "Date, time and place", "limit": 1 },
+    { "type": "stock", "name": "Stock or places left", "limit": 1 },
+    { "type": "buy", "name": "Options and buy button", "limit": 1, "settings": [
+      { "type": "text", "id": "label", "label": "Button label", "info": "Leave blank for automatic: Add to bag, Book your place (workshops) or Reserve my place (retreats)." }
+    ] },
+    { "type": "description", "name": "Description", "limit": 1 },
+    { "type": "itinerary", "name": "Retreat itinerary", "limit": 1 },
+    { "type": "note", "name": "Note", "settings": [
+      { "type": "richtext", "id": "text", "label": "Text" }
+    ] }
+  ]
+}
+{% endschema %}

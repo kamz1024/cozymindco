@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title" }, "when": { "type": "event_details" }, "price": { "type": "price" }, "stock": { "type": "stock" },
+        "buy": { "type": "buy", "settings": {} }, "desc": { "type": "description" }, "itin": { "type": "itinerary" },
+        "note": { "type": "note", "settings": { "text": "<p>The balance is due 14 days before arrival for UAE retreats and six weeks before for international retreats. See the retreat booking policy for cancellations.</p>" } }
+      },
+      "block_order": ["title", "when", "price", "stock", "buy", "note", "desc", "itin"],
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

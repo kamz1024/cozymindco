@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "header": { "type": "door-header", "settings": { "door": "workshops" } },
+    "calendar": { "type": "main-workshops", "settings": { "hide_past": true } },
+    "private": { "type": "rich-text", "settings": { "heading": "Private and group sessions", "text": "<p>Birthdays, team days and school groups can book a private workshop in the studio or at your venue.</p>", "button_label": "Ask about a private session", "button_link": "shopify://pages/contact", "style": "alt" } },
+    "news": { "type": "newsletter", "settings": { "tag": "workshops" } }
+  },
+  "order": ["header", "calendar", "private", "news"]
+}

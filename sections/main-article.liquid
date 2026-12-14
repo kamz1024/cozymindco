@@ -1,0 +1,12 @@
+<section class="page-hd"><div class="wrap">
+  <a class="back" href="{{ blog.url }}"><svg aria-hidden="true"><use href="#i-back"/></svg>{{ blog.title }}</a>
+  <h1>{{ article.title }}</h1>
+  <p class="small muted">{{ article.published_at | date: '%-d %B %Y' }}</p>
+</div></section>
+<section class="band"><div class="wrap policy rte">
+  {%- if article.image -%}{{ article.image | image_url: width: 1400 | image_tag: style: 'border-radius:16px;margin-bottom:20px' }}{%- endif -%}
+  {{ article.content }}
+</div></section>
+{% schema %}
+{ "name": "Journal entry" }
+{% endschema %}

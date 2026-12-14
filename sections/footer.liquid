@@ -1,0 +1,45 @@
+<footer class="ftr">
+  <div class="wrap ftr-top">
+    <div>
+      <img class="ftr-logo" src="{{ 'logo-ivory.webp' | asset_url }}" alt="" width="640" height="532" loading="lazy">
+      <h2 style="font-size:26px;color:var(--ivory);margin:0">{{ shop.name }}</h2>
+      <p class="tag">{{ section.settings.tagline }}</p>
+      <p class="small" style="max-width:36ch">{{ section.settings.description }}</p>
+      <div class="soc">
+        {%- if settings.instagram_url != blank -%}<a class="btn light sm" href="{{ settings.instagram_url }}" rel="noopener" target="_blank"><svg class="si"><use href="#i-cam"/></svg>Instagram</a>{%- endif -%}
+        {%- if settings.whatsapp_number != blank -%}<a class="btn light sm" href="https://wa.me/{{ settings.whatsapp_number | remove: '+' | remove: ' ' }}" rel="noopener" target="_blank"><svg class="si"><use href="#i-chat"/></svg>WhatsApp</a>{%- endif -%}
+      </div>
+    </div>
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>
+        <h2>{{ block.settings.heading }}</h2>
+        <ul>
+          {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="wrap ftr-bot">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }} · {{ section.settings.legal }}</span>
+    <span class="pay-icons">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'pay-icon' }}{%- endfor -%}</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Creative Paper to Inner Well-being." },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Connecting paper crafting and creative storytelling with personal growth, healing, workshops and retreats." },
+    { "type": "text", "id": "legal", "label": "Legal line", "default": "Dubai, United Arab Emirates · Prices in AED, VAT inclusive" }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "Menu column", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "The five doors" },
+      { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+    ] }
+  ],
+  "presets": [ { "name": "Footer" } ]
+}
+{% endschema %}

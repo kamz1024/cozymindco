@@ -1,0 +1,124 @@
+{%- comment -%}
+  Workshop list with a calendar. Each workshop is a product with metafields:
+  event.date (date), event.start_time, event.end_time, event.mode, event.location, event.host.
+  Places left = the variant's inventory, so a workshop sells out when it is full.
+{%- endcomment -%}
+{%- paginate collection.products by 100 -%}
+{%- liquid
+  assign today = 'now' | date: '%Y-%m-%d'
+  assign keys = ''
+  for p in collection.products limit: 250
+    assign d = p.metafields.event.date.value | date: '%Y-%m-%d'
+    if d == blank
+      continue
+    endif
+    if section.settings.hide_past and d < today
+      continue
+    endif
+    assign keys = keys | append: d | append: '~' | append: forloop.index0 | append: ','
+  endfor
+  assign sorted = keys | split: ',' | sort
+-%}
+<section class="band">
+  <div class="wrap ws-layout">
+    <div class="cal" id="cal" aria-label="Workshop calendar" data-today="{{ today }}"></div>
+    <div>
+      <div class="chips" style="margin-bottom:14px" role="group" aria-label="Filter by format">
+        <button type="button" class="chip" data-mode="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-mode="In person" aria-pressed="false">In person</button>
+        <button type="button" class="chip" data-mode="Online" aria-pressed="false">Online</button>
+      </div>
+      <p class="result-n" id="wsN" aria-live="polite"></p>
+      <div class="wlist" id="wlist">
+        {%- for k in sorted -%}
+          {%- assign i = k | split: '~' | last | plus: 0 -%}
+          {%- assign w = collection.products[i] -%}
+          {%- assign ev = w.metafields.event -%}
+          {%- assign v = w.selected_or_first_available_variant -%}
+          {%- assign cap = ev.capacity.value | default: 0 -%}
+          <article class="wcard" data-date="{{ ev.date.value | date: '%Y-%m-%d' }}" data-mode="{{ ev.mode | escape }}">
+            <div class="wdate" aria-hidden="true"><b>{{ ev.date.value | date: '%-d' }}</b><span>{{ ev.date.value | date: '%b' | upcase }}</span></div>
+            <div>
+              <span class="pcat">{{ w.type }}</span>
+              <h3><a href="{{ w.url }}" style="text-decoration:none;color:inherit">{{ w.title }}</a></h3>
+              <div class="wmeta">
+                <span><svg class="si" aria-hidden="true"><use href="#i-cal"/></svg>{{ ev.date.value | date: '%a %-d %b %Y' }}</span>
+                {%- if ev.start_time != blank -%}<span><svg class="si" aria-hidden="true"><use href="#i-clock"/></svg>{{ ev.start_time }}{% if ev.end_time != blank %}–{{ ev.end_time }}{% endif %}</span>{%- endif -%}
+                {%- if ev.mode != blank -%}<span><svg class="si" aria-hidden="true"><use href="#i-pin"/></svg>{{ ev.mode }}{% if ev.location != blank and ev.mode != 'Online' %}, {{ ev.location }}{% endif %}</span>{%- endif -%}
+              </div>
+              <p class="small" style="margin:0">{{ w.description | strip_html | truncatewords: 26 }}</p>
+            </div>
+            <div class="wside">
+              <span class="price">{{ v.price | money }}</span>
+              {%- if v.inventory_management == 'shopify' -%}
+                {%- assign left = v.inventory_quantity | at_least: 0 -%}
+                <div class="spaces">
+                  {%- if w.available -%}{{ left }} place{% if left != 1 %}s{% endif %} left{%- else -%}Fully booked{%- endif -%}
+                  {%- if cap > 0 -%}
+                    {%- assign taken = cap | minus: left | times: 100 | divided_by: cap -%}
+                    <div class="meter{% if left <= 3 %} low{% endif %}" aria-hidden="true"><i style="width:{{ taken }}%"></i></div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+              <a class="btn sm{% unless w.available %} ghost{% endunless %}" href="{{ w.url }}">{% if w.available %}Book{% else %}Join waiting list{% endif %}</a>
+            </div>
+          </article>
+        {%- else -%}
+          <div class="empty"><p>New workshop dates are coming soon. Join the newsletter to hear first.</p></div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endpaginate -%}
+<script>
+(() => {
+  const cal = document.getElementById('cal'), list = document.getElementById('wlist');
+  if (!cal || !list) return;
+  const cards = [...list.querySelectorAll('.wcard')];
+  const today = cal.dataset.today;
+  const pad = (n) => String(n).padStart(2, '0');
+  const fmt = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); };
+  const first = cards[0] ? cards[0].dataset.date : today;
+  const st = { month: (first > today ? first : today).slice(0, 7), day: '', mode: 'all' };
+  const months = [...new Set(cards.map((c) => c.dataset.date.slice(0, 7)).concat(today.slice(0, 7)))].sort();
+  const render = () => {
+    const [y, m] = st.month.split('-').map(Number);
+    const start = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate(), off = (start.getDay() + 6) % 7;
+    const counts = {};
+    cards.forEach((c) => { if (st.mode === 'all' || c.dataset.mode === st.mode) counts[c.dataset.date] = (counts[c.dataset.date] || 0) + 1; });
+    let cells = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<span class="dow">${d}</span>`).join('') + '<span></span>'.repeat(off);
+    for (let d = 1; d <= days; d++) {
+      const k = `${y}-${pad(m)}-${pad(d)}`, n = counts[k];
+      cells += n ? `<button type="button" class="has ${k === today ? 'today' : ''}" data-day="${k}" aria-pressed="${st.day === k}" aria-label="${fmt(k)}, ${n} workshop${n > 1 ? 's' : ''}">${d}</button>` : `<span class="nd ${k === today ? 'today' : ''}">${d}</span>`;
+    }
+    const mi = months.indexOf(st.month);
+    const label = start.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    cal.innerHTML = `<div class="cal-hd"><button class="ic" type="button" data-mv="-1" aria-label="Previous month" ${mi <= 0 ? 'disabled' : ''}><svg><use href="#i-left"/></svg></button><h3 aria-live="polite">${label}</h3><button class="ic" type="button" data-mv="1" aria-label="Next month" ${mi >= months.length - 1 ? 'disabled' : ''}><svg><use href="#i-right"/></svg></button></div><div class="cal-grid">${cells}</div>${st.day ? '<button class="link small" type="button" data-clear style="margin-top:8px">Show all dates</button>' : ''}`;
+    let shown = 0;
+    cards.forEach((c) => { const ok = (st.mode === 'all' || c.dataset.mode === st.mode) && (!st.day || c.dataset.date === st.day); c.hidden = !ok; if (ok) shown++; });
+    document.getElementById('wsN').textContent = `${shown} workshop${shown === 1 ? '' : 's'}${st.day ? ' on ' + fmt(st.day) : ''}`;
+  };
+  cal.addEventListener('click', (e) => {
+    const mv = e.target.closest('[data-mv]'), day = e.target.closest('[data-day]');
+    if (mv) { const i = months.indexOf(st.month) + +mv.dataset.mv; if (months[i]) { st.month = months[i]; st.day = ''; } }
+    if (day) st.day = st.day === day.dataset.day ? '' : day.dataset.day;
+    if (e.target.closest('[data-clear]')) st.day = '';
+    render();
+  });
+  document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+    st.mode = b.dataset.mode; st.day = '';
+    document.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    render();
+  }));
+  render();
+})();
+</script>
+{% schema %}
+{
+  "name": "Workshop calendar",
+  "settings": [
+    { "type": "checkbox", "id": "hide_past", "label": "Hide workshops that have already happened", "default": true }
+  ]
+}
+{% endschema %}

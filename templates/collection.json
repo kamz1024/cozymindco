@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "header": { "type": "door-header", "settings": { "door": "shop" } },
+    "grid": {
+      "type": "main-collection",
+      "blocks": {
+        "paper": { "type": "menu", "settings": { "heading": "Paper goods", "menu": "shop-paper-goods" } },
+        "gifts": { "type": "menu", "settings": { "heading": "Gifts & collections", "menu": "shop-gifts" } },
+        "digital": { "type": "menu", "settings": { "heading": "Digital downloads", "menu": "shop-digital" } }
+      },
+      "block_order": ["paper", "gifts", "digital"],
+      "settings": {}
+    },
+    "news": { "type": "newsletter", "settings": {} }
+  },
+  "order": ["header", "grid", "news"]
+}

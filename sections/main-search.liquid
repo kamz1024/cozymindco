@@ -1,0 +1,32 @@
+<section class="page-hd"><div class="wrap">
+  <a class="back" href="{{ routes.root_url }}"><svg aria-hidden="true"><use href="#i-back"/></svg>Return to the Library</a>
+  <h1>Search the library</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex;gap:8px;max-width:620px">
+    <label class="sr" for="q">Search products, workshops, retreats and pages</label>
+    <input id="q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Try journal, washi, retreat, writing…">
+    <input type="hidden" name="options[prefix]" value="last">
+    <button class="btn" type="submit">Search</button>
+  </form>
+</div></section>
+<section class="band"><div class="wrap">
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <p class="result-n">{{ search.results_count }} result{% if search.results_count != 1 %}s{% endif %} for “{{ search.terms }}”</p>
+      <div class="grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product: item, index: forloop.index0 %}
+          {%- else -%}
+            <article class="card"><span class="pcat">{{ item.object_type | capitalize }}</span><a class="pname" href="{{ item.url }}" style="position:static">{{ item.title }}</a><p class="small">{{ item.content | strip_html | truncatewords: 24 }}</p></article>
+          {%- endif -%}
+        {%- else -%}
+          <div class="empty"><p>Nothing found. Try a shorter word, such as journal or retreat.</p></div>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}<nav class="chips" style="margin-top:24px" aria-label="Pages">{{ paginate | default_pagination }}</nav>{%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div></section>
+{% schema %}
+{ "name": "Search results" }
+{% endschema %}

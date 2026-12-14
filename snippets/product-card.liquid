@@ -1,0 +1,35 @@
+{%- comment -%} Product tile. Pass: product, index (for the placeholder tone). {%- endcomment -%}
+{%- liquid
+  assign tone = index | default: 0 | modulo: 4
+  assign v = product.selected_or_first_available_variant
+-%}
+<article class="pcard">
+  <div class="ph t{{ tone }}">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 600 | image_tag: alt: product.featured_media.alt, loading: 'lazy', sizes: '(max-width: 600px) 100vw, 300px', style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover' }}
+    {%- else -%}
+      <svg aria-hidden="true"><use href="#p-journal"/></svg>
+    {%- endif -%}
+    <div class="tags">
+      {%- if product.tags contains 'digital' or v.requires_shipping == false -%}<span class="badge green">Digital</span>{%- endif -%}
+      {%- if product.tags contains 'limited' -%}<span class="badge blush">Limited</span>{%- endif -%}
+      {%- if product.tags contains 'seasonal' -%}<span class="badge">Seasonal</span>{%- endif -%}
+      {%- unless product.available -%}<span class="badge blush">Sold out</span>{%- endunless -%}
+    </div>
+  </div>
+  <div class="pbody">
+    <span class="pcat">{{ product.type }}</span>
+    <a class="pname" href="{{ product.url }}">{{ product.title }}</a>
+    <div class="prow">
+      <span class="price">{% if product.price_varies %}From {% endif %}{{ product.price_min | money }}</span>
+      {%- if product.has_only_default_variant and product.available and product.selling_plan_groups.size == 0 -%}
+        {%- form 'product', product -%}
+          <input type="hidden" name="id" value="{{ v.id }}">
+          <button class="btn sm" type="submit" aria-label="Add {{ product.title | escape }} to bag">Add</button>
+        {%- endform -%}
+      {%- else -%}
+        <a class="btn sm ghost" href="{{ product.url }}" style="position:relative;z-index:1">{% if product.available %}Choose{% else %}View{% endif %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

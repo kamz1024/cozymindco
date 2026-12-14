@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "header": { "type": "door-header", "settings": { "door": "community", "intro": "<p>Three gentle circles for readers, journallers and writers. Join one, or all three, and we will send you the invitation.</p>" } },
+    "circles": {
+      "type": "community-circles",
+      "blocks": {
+        "books": { "type": "circle", "settings": { "name": "BookLovers Club", "tag": "booklovers", "icon": "p-book", "cta": "Join the Community", "intro": "<p>A warm, unhurried book club for readers who love good stories, good tea and good company. We read one book a month and meet in person to talk about it.</p>" } },
+        "journal": { "type": "circle", "settings": { "name": "Journalling Community", "tag": "journalling", "icon": "p-journal", "cta": "Join or Register Interest", "intro": "<p>For creative journallers, junk journallers, scrapbookers and reflective writers. Share spreads, try monthly challenges and meet to create side by side.</p>" } },
+        "quill": { "type": "circle", "settings": { "name": "Quill & Whispers Writers Society", "tag": "writers", "icon": "p-quill", "cta": "Join the Writers Community", "intro": "<p>A circle for writers at every stage: storytelling, poetry, memoir and fiction. We write together, share gently and challenge each other to keep going.</p>" } }
+      },
+      "block_order": ["books", "journal", "quill"],
+      "settings": {}
+    },
+    "forms": { "type": "apps", "settings": {} }
+  },
+  "order": ["header", "circles", "forms"]
+}

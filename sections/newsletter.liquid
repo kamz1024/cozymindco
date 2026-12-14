@@ -1,0 +1,31 @@
+<section class="band news">
+  <div class="wrap">
+    <div>
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.text }}</p>
+    </div>
+    {%- form 'customer', class: 'nform', id: section.id -%}
+      <input type="hidden" name="contact[tags]" value="newsletter{% if section.settings.tag != blank %},{{ section.settings.tag }}{% endif %}">
+      {%- if form.posted_successfully? -%}
+        <p class="ok" role="status">Thank you. Please check your inbox for a welcome letter.</p>
+      {%- else -%}
+        <label class="sr" for="em-{{ section.id }}">Email</label>
+        <input id="em-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="Your email address">
+        <button class="btn" type="submit">Subscribe</button>
+        <p class="check small" style="margin:0">You can unsubscribe at any time. See our <a href="{{ shop.privacy_policy.url }}">privacy policy</a>.</p>
+        {%- if form.errors -%}<p class="err" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Newsletter signup",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Letters from the library" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "New collections, workshop dates, retreat openings and a gentle monthly prompt. Never more than twice a month." },
+    { "type": "text", "id": "tag", "label": "Extra customer tag", "info": "Optional. Added to everyone who signs up here, for example homepage." }
+  ],
+  "presets": [ { "name": "Newsletter signup" } ]
+}
+{% endschema %}

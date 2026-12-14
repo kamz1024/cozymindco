@@ -1,0 +1,25 @@
+<div class="dlg-in" id="cartIn" data-cart-count="{{ cart.item_count }}">
+  <div class="dlg-hd"><h2 id="cartTitle">Your bag</h2><button class="ic" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+  <div class="scroll">
+    {%- if cart.item_count == 0 -%}
+      <div class="empty" style="margin-top:16px"><p>Your bag is empty.</p><a class="btn" href="{{ routes.collections_url }}/shop">Visit the shop</a></div>
+    {%- else -%}
+      {% render 'cart-lines' %}
+      <div class="sum">
+        <span>Subtotal</span><span>{{ cart.items_subtotal_price | money }}</span>
+        {%- for d in cart.cart_level_discount_applications -%}<span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span>{%- endfor -%}
+        <span class="tot">Total</span><span class="tot">{{ cart.total_price | money_with_currency }}</span>
+      </div>
+      <p class="small muted">VAT included. Delivery, discount codes and gift cards are added at checkout.</p>
+    {%- endif -%}
+  </div>
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" style="display:grid;gap:8px;padding-top:12px">
+      <button class="btn" type="submit" name="checkout">Checkout</button>
+      <a class="btn ghost" href="{{ routes.cart_url }}">View bag</a>
+    </form>
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Cart drawer" }
+{% endschema %}

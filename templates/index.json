@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "doors": { "type": "home-doors", "settings": {} },
+    "workshops": { "type": "featured-collection", "settings": { "heading": "Upcoming in the studio", "text": "Small classes, warm lantern light and every material provided.", "collection": "workshops", "limit": 3, "link_label": "See the calendar" } },
+    "box": { "type": "image-with-text", "settings": { "eyebrow": "Inner Growth & Transformation", "heading": "The Cozy Mind Box", "text": "<p>Our flagship guided journey in a keepsake box: coaching cards, a guided journal and gentle creative exercises that work together over six weeks.</p>", "button_label": "Discover the box", "button_link": "shopify://collections/inner-growth", "alt": true } },
+    "shop": { "type": "featured-collection", "settings": { "heading": "From the Paper & Bookish Shop", "collection": "shop", "limit": 4, "link_label": "Visit the shop" } },
+    "news": { "type": "newsletter", "settings": { "tag": "homepage" } }
+  },
+  "order": ["doors", "workshops", "box", "shop", "news"]
+}

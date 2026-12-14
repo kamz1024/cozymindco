@@ -1,0 +1,10 @@
+<section class="page-hd"><div class="wrap"><h1>Sign in</h1></div></section>
+<section class="band"><div class="wrap" style="max-width:560px">
+{%- form 'customer_login' -%}
+  {{ form.errors | default_errors }}
+  <div class="field"><label for="le">Email</label><input id="le" type="email" name="customer[email]" autocomplete="email" required></div>
+  <div class="field"><label for="lp">Password</label><input id="lp" type="password" name="customer[password]" autocomplete="current-password" required></div>
+  <button class="btn" type="submit">Sign in</button>
+  <p class="small" style="margin-top:12px"><a href="{{ routes.account_register_url }}">Create an account</a></p>
+{%- endform -%}
+</div></section>

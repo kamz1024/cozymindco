@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "doors": { "type": "menu", "settings": { "heading": "The five doors", "menu": "main-menu" } },
+        "help": { "type": "menu", "settings": { "heading": "Help & about", "menu": "footer" } },
+        "policies": { "type": "menu", "settings": { "heading": "Policies", "menu": "policies" } }
+      },
+      "block_order": ["doors", "help", "policies"],
+      "settings": {}
+    }
+  },
+  "order": ["footer"]
+}

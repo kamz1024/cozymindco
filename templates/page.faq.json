@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "header": { "type": "door-header", "settings": { "door": "none" } },
+    "faq": { "type": "faq", "blocks": {
+      "q1": { "type": "q", "settings": { "question": "Where do you deliver, and how long does it take?", "answer": "<p>Across the UAE. Standard delivery takes 2–4 working days; express arrives the next working day in most areas. Shop orders over AED 250 ship free.</p>" } },
+      "q2": { "type": "q", "settings": { "question": "How do digital downloads work?", "answer": "<p>As soon as payment is verified you receive an email with your download links, and the files are saved in your account to download again later.</p>" } },
+      "q3": { "type": "q", "settings": { "question": "Can I buy physical items, digital files, tickets and retreats together?", "answer": "<p>Yes. Everything shares one bag and one checkout, and each item is delivered the right way: by courier, by email or as a booking confirmation.</p>" } },
+      "q4": { "type": "q", "settings": { "question": "What happens if a workshop is full?", "answer": "<p>Join the waiting list on the workshop page. If a space opens we email you and hold it for 24 hours.</p>" } },
+      "q5": { "type": "q", "settings": { "question": "How do retreat deposits work?", "answer": "<p>Most retreats let you pay a deposit to secure your place, with the balance due before arrival. We send reminders before it is due.</p>" } },
+      "q6": { "type": "q", "settings": { "question": "Is the Cozy Mind Box a form of therapy?", "answer": "<p>No. It is a creative personal development tool built from coaching exercises, journalling and creative activities. It is not a substitute for professional mental health care.</p>" } },
+      "q7": { "type": "q", "settings": { "question": "Can I personalise stationery?", "answer": "<p>Selected journals and stationery sets can carry a name or initials in foil. Personalised pieces are made to order and dispatch in 3–5 working days.</p>" } },
+      "q8": { "type": "q", "settings": { "question": "Which payment methods do you accept?", "answer": "<p>Visa, Mastercard, Apple Pay and Google Pay. Prices are in AED and include VAT.</p>" } },
+      "q9": { "type": "q", "settings": { "question": "Do you offer gift cards?", "answer": "<p>Yes, digital gift cards in AED 100, 250 and 500, redeemable across the shop, workshops, Cozy Mind Boxes and retreats.</p>" } }
+    }, "block_order": ["q1","q2","q3","q4","q5","q6","q7","q8","q9"], "settings": {} },
+    "contact": { "type": "rich-text", "settings": { "text": "<p>Still have a question? <a href=\"/pages/contact\">Write to us</a>.</p>", "style": "alt", "center": true } }
+  },
+  "order": ["header", "faq", "contact"]
+}

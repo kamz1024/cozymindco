@@ -1,0 +1,12 @@
+<section class="page-hd"><div class="wrap"><h1>Your addresses</h1></div></section>
+<section class="band"><div class="wrap" style="max-width:560px">
+<p><a href="{{ routes.account_url }}">Back to your account</a></p>
+{%- for address in customer.addresses -%}<p>{{ address | format_address }}</p>{%- endfor -%}
+{%- form 'customer_address', customer.new_address -%}
+  <div class="field"><label for="a1">Address</label><input id="a1" name="address[address1]" autocomplete="address-line1"></div>
+  <div class="field"><label for="ac">City</label><input id="ac" name="address[city]" autocomplete="address-level2"></div>
+  <div class="field"><label for="ap">Phone</label><input id="ap" name="address[phone]" autocomplete="tel"></div>
+  <input type="hidden" name="address[country]" value="United Arab Emirates">
+  <button class="btn" type="submit">Add address</button>
+{%- endform -%}
+</div></section>

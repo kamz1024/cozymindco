@@ -1,0 +1,7 @@
+<section class="page-hd"><div class="wrap"><h1>Order {{ order.name }}</h1></div></section>
+<section class="band"><div class="wrap" style="max-width:560px">
+<p><a href="{{ routes.account_url }}">Back to your account</a></p>
+{%- for li in order.line_items -%}<p>{{ li.title }} × {{ li.quantity }} · {{ li.final_line_price | money }}{%- if li.product.metafields.event.date != blank %} · {{ li.product.metafields.event.date.value | date: "%a %-d %b %Y" }}{% endif -%}</p>{%- endfor -%}
+<p><b>Total {{ order.total_price | money }}</b> · {{ order.financial_status_label }}</p>
+{%- if order.total_outstanding > 0 -%}<p class="note">Balance still owed: {{ order.total_outstanding | money }}. We will email you a payment link before it is due.</p>{%- endif -%}
+</div></section>

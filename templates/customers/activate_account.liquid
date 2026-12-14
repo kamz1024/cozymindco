@@ -1,0 +1,9 @@
+<section class="page-hd"><div class="wrap"><h1>Activate your account</h1></div></section>
+<section class="band"><div class="wrap" style="max-width:560px">
+{%- form 'activate_customer_password' -%}
+  {{ form.errors | default_errors }}
+  <div class="field"><label for="ap1">Password</label><input id="ap1" type="password" name="customer[password]" autocomplete="new-password"></div>
+  <div class="field"><label for="ap2">Confirm password</label><input id="ap2" type="password" name="customer[password_confirmation]" autocomplete="new-password"></div>
+  <button class="btn" type="submit">Activate</button>
+{%- endform -%}
+</div></section>

@@ -1,0 +1,12 @@
+<section class="page-hd"><div class="wrap"><h1>Create an account</h1></div></section>
+<section class="band"><div class="wrap" style="max-width:560px">
+{%- form 'create_customer' -%}
+  {{ form.errors | default_errors }}
+  <div class="field"><label for="rf">First name</label><input id="rf" type="text" name="customer[first_name]" autocomplete="given-name"></div>
+  <div class="field"><label for="rl">Last name</label><input id="rl" type="text" name="customer[last_name]" autocomplete="family-name"></div>
+  <div class="field"><label for="re">Email</label><input id="re" type="email" name="customer[email]" autocomplete="email" required></div>
+  <div class="field"><label for="rp">Password</label><input id="rp" type="password" name="customer[password]" autocomplete="new-password" required></div>
+  <label class="check"><input type="checkbox" name="customer[accepts_marketing]">Send me letters from the library</label>
+  <p><button class="btn" type="submit">Create account</button></p>
+{%- endform -%}
+</div></section>

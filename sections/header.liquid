@@ -1,0 +1,50 @@
+{%- if section.settings.announcement != blank -%}
+  <div class="util">{{ section.settings.announcement }}</div>
+{%- endif -%}
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <button class="ic menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="menuDlg"><svg><use href="#i-menu"/></svg></button>
+    <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+      <img src="{{ 'logo.webp' | asset_url }}" alt="" width="640" height="530"><span>{{ shop.name }}</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}"{% if link.active or link.child_active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+    <div class="tools">
+      <a class="ic" href="{{ routes.search_url }}" aria-label="Search"><svg><use href="#i-search"/></svg></a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="ic acct" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="Your account"><svg><use href="#i-user"/></svg></a>
+      {%- endif -%}
+      <a class="ic" href="{{ routes.cart_url }}" id="cartBtn" aria-label="Shopping bag, {{ cart.item_count }} items"><svg><use href="#i-bag"/></svg><span class="count" id="cartCount">{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span></a>
+    </div>
+  </div>
+</header>
+<dialog id="menuDlg" class="drawer left" aria-label="Menu">
+  <div class="dlg-in">
+    <div class="dlg-hd">
+      <a class="brand" href="{{ routes.root_url }}"><img src="{{ 'logo.webp' | asset_url }}" alt="" width="640" height="530" style="height:40px;width:auto"><span style="font:600 21px/1 var(--serif)">{{ shop.name }}</span></a>
+      <button class="ic" type="button" data-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <nav class="mnav" aria-label="Mobile">
+      <a href="{{ routes.root_url }}">Return to the Library</a>
+      {%- for link in section.settings.mobile_menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+      {%- for link in section.settings.mobile_menu_secondary.links -%}<a class="sub" href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+      {%- if shop.customer_accounts_enabled -%}<a class="sub" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">Your account</a>{%- endif -%}
+    </nav>
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "inline_richtext", "id": "announcement", "label": "Announcement bar text", "default": "Free UAE delivery on shop orders over AED 250" },
+    { "type": "link_list", "id": "menu", "label": "Desktop menu", "default": "main-menu" },
+    { "type": "link_list", "id": "mobile_menu", "label": "Mobile menu: the five doors", "default": "main-menu" },
+    { "type": "link_list", "id": "mobile_menu_secondary", "label": "Mobile menu: smaller links", "default": "footer" }
+  ]
+}
+{% endschema %}

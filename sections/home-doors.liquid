@@ -1,0 +1,56 @@
+{%- capture u_shop -%}{% render 'door-urls', door: 'shop' %}{%- endcapture -%}
+{%- capture u_workshops -%}{% render 'door-urls', door: 'workshops' %}{%- endcapture -%}
+{%- capture u_growth -%}{% render 'door-urls', door: 'inner-growth' %}{%- endcapture -%}
+{%- capture u_retreats -%}{% render 'door-urls', door: 'retreats' %}{%- endcapture -%}
+{%- capture u_community -%}{% render 'door-urls', door: 'community' %}{%- endcapture -%}
+<div id="home">
+  <h1 class="sr">{{ shop.name }}</h1>
+  <p class="sr">Creative Paper to Inner Well-being.</p>
+  <section class="stage" aria-label="Enchanted library entrance">
+    <div class="hero" id="hero">
+      <picture><source media="(max-width:819px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="{{ 'hero.webp' | asset_url }}" width="1670" height="942" fetchpriority="high" alt="An enchanted library opening onto a misty woodland with a distant gazebo. Beneath the title The Cozy Mind Co. and the tagline Creative Paper to Inner Well-being stand five carved wooden doors with parchment labels."></picture>
+      <canvas id="motes" aria-hidden="true"></canvas>
+      <nav aria-label="The five doors">
+      <svg class="doors" id="doorSvg" viewBox="0 0 1670 942" focusable="false">
+        <defs>
+          <radialGradient id="washG" cx=".5" cy=".72" r=".52"><stop offset="0" stop-color="#F2DFBC" stop-opacity=".9"/><stop offset=".6" stop-color="#F5EDDF" stop-opacity=".35"/><stop offset="1" stop-color="#F5EDDF" stop-opacity="0"/></radialGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+        </defs>
+<a href="{{ u_shop }}" class="door" data-door="shop" aria-label="Paper &amp; Bookish Shop"><path class="wash" d="M60 838V483A161 165 0 0 1 382 483V838Z" fill="url(#washG)"/><path class="halo" d="M60 838V483A161 165 0 0 1 382 483V838Z" filter="url(#soft)"/><path class="rim" d="M60 838V483A161 165 0 0 1 382 483V838Z"/><path class="hit" d="M60 838V483A161 165 0 0 1 382 483V838Z"/></a>
+<a href="{{ u_workshops }}" class="door" data-door="workshops" aria-label="Creative Workshops &amp; Learning"><path class="wash" d="M392 812V500A146 150 0 0 1 684 500V812Z" fill="url(#washG)"/><path class="halo" d="M392 812V500A146 150 0 0 1 684 500V812Z" filter="url(#soft)"/><path class="rim" d="M392 812V500A146 150 0 0 1 684 500V812Z"/><path class="hit" d="M392 812V500A146 150 0 0 1 684 500V812Z"/></a>
+<a href="{{ u_growth }}" class="door" data-door="inner-growth" aria-label="Inner Growth &amp; Transformation"><path class="wash" d="M696 812V502A146 150 0 0 1 988 502V812Z" fill="url(#washG)"/><path class="halo" d="M696 812V502A146 150 0 0 1 988 502V812Z" filter="url(#soft)"/><path class="rim" d="M696 812V502A146 150 0 0 1 988 502V812Z"/><path class="hit" d="M696 812V502A146 150 0 0 1 988 502V812Z"/></a>
+<a href="{{ u_retreats }}" class="door" data-door="retreats" aria-label="Retreats &amp; Escapes"><path class="wash" d="M1000 812V496A147 150 0 0 1 1294 496V812Z" fill="url(#washG)"/><path class="halo" d="M1000 812V496A147 150 0 0 1 1294 496V812Z" filter="url(#soft)"/><path class="rim" d="M1000 812V496A147 150 0 0 1 1294 496V812Z"/><path class="hit" d="M1000 812V496A147 150 0 0 1 1294 496V812Z"/></a>
+<a href="{{ u_community }}" class="door" data-door="community" aria-label="Community &amp; Connection"><path class="wash" d="M1304 838V483A169 165 0 0 1 1642 483V838Z" fill="url(#washG)"/><path class="halo" d="M1304 838V483A169 165 0 0 1 1642 483V838Z" filter="url(#soft)"/><path class="rim" d="M1304 838V483A169 165 0 0 1 1642 483V838Z"/><path class="hit" d="M1304 838V483A169 165 0 0 1 1642 483V838Z"/></a>
+      </svg>
+      </nav>
+    </div>
+  </section>
+  <section class="m-home" aria-label="Enchanted library entrance">
+    <div class="m-top"><img class="m-title" src="{{ 'title.webp' | asset_url }}" width="770" height="294" alt="The Cozy Mind Co. — Creative Paper to Inner Well-being." loading="lazy"></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Doors — swipe or use the arrows"><a class="dcard" href="{{ u_shop }}" data-door="shop"><img src="{{ 'door-shop.webp' | asset_url }}" alt="" width="346" height="548" loading="lazy"><span class="sr">Paper &amp; Bookish Shop</span></a><a class="dcard" href="{{ u_workshops }}" data-door="workshops"><img src="{{ 'door-workshops.webp' | asset_url }}" alt="" width="310" height="488" loading="lazy"><span class="sr">Creative Workshops &amp; Learning</span></a><a class="dcard" href="{{ u_growth }}" data-door="inner-growth"><img src="{{ 'door-inner-growth.webp' | asset_url }}" alt="" width="310" height="486" loading="lazy"><span class="sr">Inner Growth &amp; Transformation</span></a><a class="dcard" href="{{ u_retreats }}" data-door="retreats"><img src="{{ 'door-retreats.webp' | asset_url }}" alt="" width="310" height="492" loading="lazy"><span class="sr">Retreats &amp; Escapes</span></a><a class="dcard" href="{{ u_community }}" data-door="community"><img src="{{ 'door-community.webp' | asset_url }}" alt="" width="358" height="548" loading="lazy"><span class="sr">Community &amp; Connection</span></a></div>
+    <p class="m-cap" id="mCap" aria-hidden="true"></p>
+    <div class="rail-ctl"><button class="ic" type="button" id="railPrev" aria-label="Previous door"><svg><use href="#i-left"/></svg></button><div class="dots" id="dots"><button type="button" aria-label="Door 1: Paper &amp; Bookish Shop"></button><button type="button" aria-label="Door 2: Creative Workshops &amp; Learning"></button><button type="button" aria-label="Door 3: Inner Growth &amp; Transformation"></button><button type="button" aria-label="Door 4: Retreats &amp; Escapes"></button><button type="button" aria-label="Door 5: Community &amp; Connection"></button></div><button class="ic" type="button" id="railNext" aria-label="Next door"><svg><use href="#i-right"/></svg></button></div>
+  </section>
+  <section class="brandband" aria-label="About the brand">
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <p class="brand-desc">{{ section.settings.description }}</p>
+    <button class="link motion" type="button" id="motionBtn" aria-pressed="false">Pause gentle motion</button>
+  </section>
+  <nav class="wrap" aria-label="Doors, as text links"><div class="doorlinks" id="doorLinks">
+    <a href="{{ u_shop }}"><span class="dl-n">Paper &amp; Bookish Shop</span><span class="dl-d">Stationery, journals, kits and digital downloads</span><span class="dl-go" aria-hidden="true">Enter &rarr;</span></a>
+    <a href="{{ u_workshops }}"><span class="dl-n">Creative Workshops &amp; Learning</span><span class="dl-d">Journalling, crafting and writing classes</span><span class="dl-go" aria-hidden="true">Enter &rarr;</span></a>
+    <a href="{{ u_growth }}"><span class="dl-n">Inner Growth &amp; Transformation</span><span class="dl-d">The Cozy Mind Box and guided journeys</span><span class="dl-go" aria-hidden="true">Enter &rarr;</span></a>
+    <a href="{{ u_retreats }}"><span class="dl-n">Retreats &amp; Escapes</span><span class="dl-d">Reading, writing and wellness getaways</span><span class="dl-go" aria-hidden="true">Enter &rarr;</span></a>
+    <a href="{{ u_community }}"><span class="dl-n">Community &amp; Connection</span><span class="dl-d">Book club, journalling and writers circles</span><span class="dl-go" aria-hidden="true">Enter &rarr;</span></a>
+  </div></nav>
+</div>
+
+{% schema %}
+{
+  "name": "Library doors",
+  "settings": [
+    { "type": "textarea", "id": "description", "label": "Brand description", "default": "Connecting paper crafting and creative storytelling with personal growth, healing, workshops and retreats." }
+  ],
+  "presets": [ { "name": "Library doors" } ]
+}
+{% endschema %}

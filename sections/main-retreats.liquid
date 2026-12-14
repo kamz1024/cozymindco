@@ -1,0 +1,38 @@
+{%- comment -%} Retreat cards. Each retreat is a product with metafields retreat.start_date, retreat.end_date, retreat.destination, retreat.kind and retreat.deposit_note. {%- endcomment -%}
+{%- paginate collection.products by 50 -%}
+<section class="band">
+  <div class="wrap">
+    <div class="rlist">
+      {%- for r in collection.products -%}
+        {%- assign rt = r.metafields.retreat -%}
+        <article class="rcard">
+          <div class="rart ph t{{ forloop.index0 | modulo: 4 }}" style="overflow:hidden">
+            {%- if r.featured_media -%}{{ r.featured_media | image_url: width: 700 | image_tag: alt: r.featured_media.alt, loading: 'lazy', style: 'width:100%;height:100%;object-fit:cover' }}{%- else -%}<svg aria-hidden="true"><use href="#p-cottage"/></svg>{%- endif -%}
+          </div>
+          <div class="rbody">
+            <span class="pcat">{{ rt.kind | default: r.type }}</span>
+            <h3><a href="{{ r.url }}" style="text-decoration:none;color:inherit">{{ r.title }}</a></h3>
+            <div class="wmeta">
+              {%- if rt.start_date != blank -%}<span><svg class="si" aria-hidden="true"><use href="#i-cal"/></svg>{{ rt.start_date.value | date: '%-d %b' }}{% if rt.end_date != blank and rt.end_date.value != rt.start_date.value %} – {{ rt.end_date.value | date: '%-d %b %Y' }}{% else %} {{ rt.start_date.value | date: '%Y' }}{% endif %}</span>{%- endif -%}
+              {%- if rt.destination != blank -%}<span><svg class="si" aria-hidden="true"><use href="#i-pin"/></svg>{{ rt.destination }}</span>{%- endif -%}
+            </div>
+            <p class="small">{{ r.description | strip_html | truncatewords: 30 }}</p>
+          </div>
+          <div class="rside">
+            <span class="from">From</span>
+            <span class="big-price">{{ r.price_min | money }}</span>
+            {%- if rt.deposit_note != blank -%}<span class="small">{{ rt.deposit_note }}</span>{%- endif -%}
+            {%- unless r.available -%}<span class="badge blush">Fully booked</span>{%- endunless -%}
+            <a class="btn sm" href="{{ r.url }}">{% if r.available %}View &amp; reserve{% else %}Join waiting list{% endif %}</a>
+          </div>
+        </article>
+      {%- else -%}
+        <div class="empty"><p>New retreats are being planned. Join the newsletter to hear first.</p></div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "Retreat list" }
+{% endschema %}

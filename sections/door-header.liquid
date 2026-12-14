@@ -1,0 +1,44 @@
+{%- liquid
+  assign door = section.settings.door
+  case door
+    when 'shop'
+      assign w = 346
+      assign h = 548
+    when 'community'
+      assign w = 358
+      assign h = 548
+    else
+      assign w = 310
+      assign h = 488
+  endcase
+  assign title = section.settings.title | default: collection.title | default: page.title
+  assign intro = section.settings.intro | default: collection.description | default: ''
+-%}
+<section class="door-hd">
+  <div class="wrap">
+    {%- if door != 'none' -%}<img class="dh-door" src="{{ 'door-' | append: door | append: '.webp' | asset_url }}" alt="" width="{{ w }}" height="{{ h }}">{%- endif -%}
+    <div>
+      <a class="back" href="{{ routes.root_url }}"><svg aria-hidden="true"><use href="#i-back"/></svg>Return to the Library</a>
+      <h1>{{ title }}</h1>
+      {%- if intro != blank -%}<div class="dh-intro">{{ intro }}</div>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Door header",
+  "settings": [
+    { "type": "select", "id": "door", "label": "Door artwork", "default": "shop", "options": [
+      { "value": "shop", "label": "Paper & Bookish Shop" },
+      { "value": "workshops", "label": "Creative Workshops" },
+      { "value": "inner-growth", "label": "Inner Growth" },
+      { "value": "retreats", "label": "Retreats" },
+      { "value": "community", "label": "Community" },
+      { "value": "none", "label": "No door" }
+    ] },
+    { "type": "text", "id": "title", "label": "Heading", "info": "Leave blank to use the collection or page title." },
+    { "type": "richtext", "id": "intro", "label": "Introduction", "info": "Leave blank to use the collection description." }
+  ],
+  "presets": [ { "name": "Door header" } ]
+}
+{% endschema %}

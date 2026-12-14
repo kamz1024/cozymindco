@@ -1,0 +1,32 @@
+<section class="band{% if section.settings.alt %} alt{% endif %}">
+  <div class="wrap flag">
+    <div>
+      {%- if section.settings.image -%}
+        {{ section.settings.image | image_url: width: 1100 | image_tag: alt: section.settings.image.alt, loading: 'lazy', class: 'boxart', style: 'border-radius:20px' }}
+      {%- else -%}
+        <div class="ph t3" style="border-radius:20px;aspect-ratio:4/3"><svg aria-hidden="true"><use href="#p-gift"/></svg></div>
+      {%- endif -%}
+    </div>
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<span class="badge">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="rte">{{ section.settings.text }}</div>
+      {%- if section.settings.button_label != blank -%}<a class="btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Small label" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Cozy Mind Box" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "alt", "label": "Parchment background", "default": false }
+  ],
+  "presets": [ { "name": "Image with text" } ]
+}
+{% endschema %}

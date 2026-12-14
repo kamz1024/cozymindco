@@ -1,0 +1,37 @@
+<section class="page-hd"><div class="wrap">
+  <a class="back" href="{{ routes.collections_url }}/shop"><svg aria-hidden="true"><use href="#i-back"/></svg>Continue shopping</a>
+  <h1>Your bag</h1>
+</div></section>
+<section class="band">
+  <div class="wrap co">
+    {%- if cart.item_count == 0 -%}
+      <div class="empty"><p>Your bag is empty.</p><a class="btn" href="{{ routes.collections_url }}/shop">Visit the shop</a></div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" id="cart-form" class="co-sec" data-no-ajax>
+        {% render 'cart-lines' %}
+        <noscript><button class="btn ghost sm" type="submit" name="update" style="margin-top:12px">Update bag</button></noscript>
+        <div class="field" style="margin-top:16px">
+          <label for="cart-note">Gift message or note (optional)</label>
+          <textarea id="cart-note" name="note">{{ cart.note }}</textarea>
+        </div>
+      </form>
+      <aside class="panel">
+        <h3>Summary</h3>
+        <div class="sum">
+          <span>Subtotal</span><span>{{ cart.items_subtotal_price | money }}</span>
+          {%- for d in cart.cart_level_discount_applications -%}<span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span>{%- endfor -%}
+          <span class="tot">Total</span><span class="tot">{{ cart.total_price | money_with_currency }}</span>
+        </div>
+        <p class="small muted">VAT included. Delivery is calculated at checkout. Discount codes and gift cards are entered at checkout.</p>
+        <button class="btn" type="submit" name="checkout" form="cart-form" style="width:100%">Checkout</button>
+        {%- if additional_checkout_buttons -%}<div style="margin-top:10px">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+      </aside>
+    {%- endif -%}
+  </div>
+</section>
+<script>
+  document.addEventListener('change', (e) => { const f = document.getElementById('cart-form'); if (f && f.contains(e.target) && e.target.name === 'updates[]') f.submit(); });
+</script>
+{% schema %}
+{ "name": "Bag" }
+{% endschema %}

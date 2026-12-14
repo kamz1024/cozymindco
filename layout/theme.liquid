@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183D32">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  {%- if settings.favicon -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">{%- endif -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cinzel:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  {%- if template.name == 'index' -%}<link rel="preload" as="image" href="{{ 'hero.webp' | asset_url }}" fetchpriority="high">{%- endif -%}
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  {{ 'shopify.css' | asset_url | stylesheet_tag }}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":{{ shop.name | json }},"url":{{ shop.url | json }},"slogan":"Creative Paper to Inner Well-being.","areaServed":"AE"}</script>
+  {{ content_for_header }}
+</head>
+<body class="tpl-{{ template.name }}{% if template.suffix %} tpl-{{ template.suffix }}{% endif %}">
+  <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
+  {% render 'icon-sprite' %}
+  {% sections 'header-group' %}
+  <main id="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+  {% sections 'footer-group' %}
+  <dialog id="cartDlg" class="drawer" aria-labelledby="cartTitle">{% section 'cart-drawer' %}</dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    window.cozy = {
+      routes: { cart: {{ routes.cart_url | json }}, cartAdd: {{ routes.cart_add_url | json }}, cartChange: {{ routes.cart_change_url | json }}, search: {{ routes.search_url | json }} },
+      assets: { doorBase: {{ 'door-shop.webp' | asset_url | split: 'door-shop.webp' | first | json }} },
+      strings: { added: {{ 'cart.added' | t | json }}, error: {{ 'cart.error' | t | json }} }
+    };
+  </script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>

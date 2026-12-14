@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "header": { "type": "door-header", "settings": { "door": "retreats" } },
+    "list": { "type": "main-retreats", "settings": {} },
+    "how": { "type": "text-columns", "settings": { "heading": "How booking works", "alt": true }, "blocks": {
+      "a": { "type": "column", "settings": { "title": "RESERVE", "text": "Pay a deposit or the full amount to secure your place." } },
+      "b": { "type": "column", "settings": { "title": "REMINDERS", "text": "We email you before the balance is due, and you can pay it from your account." } },
+      "c": { "type": "column", "settings": { "title": "ARRIVE", "text": "A welcome letter with directions, packing list and timings arrives two weeks before." } }
+    }, "block_order": ["a", "b", "c"] },
+    "news": { "type": "newsletter", "settings": { "tag": "retreats" } }
+  },
+  "order": ["header", "list", "how", "news"]
+}

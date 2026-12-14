@@ -1,0 +1,24 @@
+/* Additions for the Shopify version of the prototype */
+.rte p:last-child{margin-bottom:0}
+.rte img{border-radius:12px;height:auto}
+.rte table{border-collapse:collapse;width:100%}
+.rte td,.rte th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcard form{position:relative;z-index:1;margin:0}
+.pay-icons{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pay-icon{height:22px;width:auto}
+.door-hd .wrap:not(:has(.dh-door)){grid-template-columns:minmax(0,1fr)}
+.cal-grid>span:empty{display:block}
+.wcard[hidden]{display:none}
+.qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.qty input{-moz-appearance:textfield}
+.chip:has(input){cursor:pointer}
+.chip input{width:16px;height:16px;margin:0}
+.chip:has(input:checked){background:var(--forest);border-color:var(--forest);color:var(--ivory)}
+.page a.current,.chips .page.current{font-weight:700}
+.chips>span{display:inline-flex;align-items:center;min-height:40px;padding:0 12px}
+.nform .ok{margin:0}
+.comm .nform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:560px){.comm .nform{grid-template-columns:minmax(0,1fr)}}
+.empty .btn{margin-top:8px}
+.co>.empty{grid-column:1/-1}

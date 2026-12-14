@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "header": { "type": "door-header", "settings": { "door": "none" } },
+    "form": { "type": "contact-form", "settings": {} },
+    "faq": { "type": "rich-text", "settings": { "text": "<p>Looking for delivery times, refunds or booking rules? See the <a href=\"/pages/faq\">FAQ</a>.</p>", "style": "alt" } }
+  },
+  "order": ["header", "form", "faq"]
+}

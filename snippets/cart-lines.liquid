@@ -1,0 +1,29 @@
+{%- comment -%} The bag's line items. Used by the cart drawer and the cart page. {%- endcomment -%}
+<ul class="citems">
+  {%- for item in cart.items -%}
+    <li class="citem">
+      <div class="ph t{{ forloop.index0 | modulo: 4 }}">
+        {%- if item.image -%}{{ item.image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', style: 'width:100%;height:100%;object-fit:cover' }}{%- endif -%}
+      </div>
+      <div>
+        <a href="{{ item.url }}" style="text-decoration:none"><b>{{ item.product.title }}</b></a>
+        {%- unless item.product.has_only_default_variant -%}<span class="small">{{ item.variant.title }}</span><br>{%- endunless -%}
+        {%- if item.selling_plan_allocation -%}<span class="small">{{ item.selling_plan_allocation.selling_plan.name }}</span><br>{%- endif -%}
+        {%- for p in item.properties -%}
+          {%- assign first = p.first | slice: 0 -%}
+          {%- unless p.last == blank or first == '_' -%}<span class="small">{{ p.first }}: {{ p.last }}</span><br>{%- endunless -%}
+        {%- endfor -%}
+        {%- for d in item.line_level_discount_allocations -%}<span class="small">{{ d.discount_application.title }} (−{{ d.amount | money }})</span><br>{%- endfor -%}
+        <div class="qty" style="margin-top:6px">
+          <button type="button" data-step="-1" aria-label="Decrease"><svg class="si"><use href="#i-minus"/></svg></button>
+          <input type="number" aria-label="Quantity for {{ item.product.title | escape }}" data-line="{{ forloop.index }}" name="updates[]" value="{{ item.quantity }}" min="0" {% if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny' %}max="{{ item.variant.inventory_quantity }}"{% endif %} style="width:44px;min-height:0;border:0;background:none;padding:0;text-align:center;font-weight:700">
+          <button type="button" data-step="1" aria-label="Increase"><svg class="si"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div class="ci-r">
+        <span class="price">{{ item.final_line_price | money }}</span>
+        <a href="{{ item.url_to_remove }}" class="link small" data-remove="{{ forloop.index }}">Remove</a>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

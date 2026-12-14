@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "header": { "type": "door-header", "settings": { "door": "inner-growth" } },
+    "box": { "type": "image-with-text", "settings": { "eyebrow": "Our flagship", "heading": "The Cozy Mind Box", "text": "<p>Coaching cards, a guided journal, creative activities and gentle exercises that work together over six weeks.</p>" } },
+    "grid": { "type": "main-collection", "settings": {} },
+    "colls": { "type": "text-columns", "settings": { "heading": "Future collections", "text": "Five themed boxes are in the making.", "alt": true }, "blocks": {
+      "self": { "type": "column", "settings": { "title": "SELF", "text": "Self-worth, identity, the inner critic and self-compassion." } },
+      "mind": { "type": "column", "settings": { "title": "MIND", "text": "Anxiety, overthinking, stress, fear and resilience." } },
+      "heart": { "type": "column", "settings": { "title": "HEART", "text": "Relationships, boundaries, grief and connection." } },
+      "path": { "type": "column", "settings": { "title": "PATH", "text": "Purpose, goals, change and new beginnings." } },
+      "rest": { "type": "column", "settings": { "title": "REST", "text": "Rest, gratitude, slowing down and joy." } }
+    }, "block_order": ["self", "mind", "heart", "path", "rest"] },
+    "disclaimer": { "type": "rich-text", "settings": { "heading": "A gentle note", "text": "<p>The Cozy Mind Box, coaching cards, journals, workshops and retreats are creative personal development tools. They are not therapy, counselling or medical treatment. If you are in crisis, contact local emergency services (999 in the UAE).</p>", "style": "disclaimer" } }
+  },
+  "order": ["header", "box", "grid", "colls", "disclaimer"]
+}
