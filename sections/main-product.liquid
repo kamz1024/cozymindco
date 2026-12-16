@@ -44,6 +44,8 @@
             <p class="pd-price" data-price {{ block.shopify_attributes }}>{{ current.price | money }}</p>
             {%- if current.compare_at_price > current.price -%}<p class="small muted"><s>{{ current.compare_at_price | money }}</s></p>{%- endif -%}
             <p class="small muted">VAT included.</p>
+            {%- assign dep_note = product.metafields.retreat.deposit_note -%}
+            {%- if dep_note != blank -%}<p class="small pd-deposit">{{ dep_note }}</p>{%- endif -%}
           {%- when 'event_details' -%}
             {%- if ev.date != blank -%}
               <div class="wmeta" {{ block.shopify_attributes }}>
