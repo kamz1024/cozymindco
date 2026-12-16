@@ -5,7 +5,7 @@
       "blocks": {
         "title": { "type": "title" }, "price": { "type": "price" }, "when": { "type": "event_details" }, "stock": { "type": "stock" },
         "buy": { "type": "buy", "settings": {} }, "desc": { "type": "description" },
-        "note": { "type": "note", "settings": { "text": "<p>Full refund up to 7 days before. After that, a credit for a future workshop. Tickets can be transferred to a friend.</p>" } }
+        "note": { "type": "note", "settings": { "text": "<p>Full refund up to 14 days before. After that, a credit for a future workshop. Tickets can be transferred to a friend.</p>" } }
       },
       "block_order": ["title", "when", "price", "stock", "buy", "desc", "note"],
       "settings": {}
