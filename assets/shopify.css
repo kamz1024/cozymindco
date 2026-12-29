@@ -22,3 +22,10 @@
 @media(max-width:560px){.comm .nform{grid-template-columns:minmax(0,1fr)}}
 .empty .btn{margin-top:8px}
 .co>.empty{grid-column:1/-1}
+
+/* link-in-bio page */
+.links-page{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 20px;background:radial-gradient(120% 160% at 0% 0%,#F8EFE1 0,#EFE1CB 58%,#E8D6BB 100%)}
+.links-card{width:100%;max-width:440px;text-align:center}
+.links-logo{width:150px;height:auto;margin:0 auto 12px}
+.links-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
+.links-list .btn{width:100%;min-height:56px;font-size:17px}

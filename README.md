@@ -30,7 +30,10 @@ The five homepage doors link to these handles and to the page `community`.
 | Community & Connection | `community` | `page.community` |
 | Contact us | `contact` | `page.contact` |
 | FAQ | `faq` | `page.faq` |
+| Links | `links` | `page.links` |
 | About us & our story | `about` | Default page |
+
+The Links page is the link-in-bio page (website, Instagram, WhatsApp group). Shopify serves it at `/pages/links`; add a redirect from `/links` to `/pages/links` under **Content → Menus → URL redirects** to get the short address. Edit its buttons in the theme editor.
 
 Policies (shipping, returns, privacy, terms) go in **Settings → Policies**; Shopify links them at checkout. Workshop, retreat, digital product and disclaimer policies are ordinary pages.
 

@@ -1,0 +1,16 @@
+{
+  "layout": "links",
+  "sections": {
+    "main": {
+      "type": "main-links",
+      "blocks": {
+        "website": { "type": "link", "settings": { "label": "Visit our website", "url": "", "icon": "arrow" } },
+        "instagram": { "type": "link", "settings": { "label": "Follow us on Instagram", "url": "https://www.instagram.com/thecozymindco?avpt=eXhrcjg3Znp3d2Y2", "icon": "cam" } },
+        "whatsapp": { "type": "link", "settings": { "label": "Join our WhatsApp group", "url": "https://chat.whatsapp.com/KDag5QRqcJs89y9q7ZgABr?s=cl&p=a&iam=2", "icon": "chat" } }
+      },
+      "block_order": ["website", "instagram", "whatsapp"],
+      "settings": { "tagline": "Creative Paper to Inner Well-being." }
+    }
+  },
+  "order": ["main"]
+}
