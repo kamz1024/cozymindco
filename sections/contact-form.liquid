@@ -21,6 +21,7 @@
           <select id="c-topic" name="contact[Topic]"><option>An order</option><option>A workshop booking</option><option>A retreat</option><option>Communities</option><option>Collaborations and press</option><option>Something else</option></select>
         </div>
         <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="contact[body]" required></textarea></div>
+        <p class="small">We use your details only to answer your message. See our <a href="{{ shop.privacy_policy.url }}">privacy policy</a>.</p>
         <button class="btn" type="submit">Send message</button>
       {%- endif -%}
     {%- endform -%}

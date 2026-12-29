@@ -29,3 +29,10 @@
 .links-logo{width:150px;height:auto;margin:0 auto 12px}
 .links-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
 .links-list .btn{width:100%;min-height:56px;font-size:17px}
+/* Policy pages: Shopify's /policies/* and the workshop, retreat, digital and disclaimer pages */
+.shopify-policy__container{max-width:812px;padding:clamp(36px,5vw,72px) 16px;margin:0 auto}
+.shopify-policy__title{text-align:left}
+.shopify-policy__body h2,.policy h2{font-size:28px;margin-top:1.3em}
+.shopify-policy__body table,.policy table{border-collapse:collapse;width:100%;margin:0 0 1.2em}
+.shopify-policy__body th,.shopify-policy__body td,.policy th,.policy td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+.shopify-policy__body li,.policy li{margin-bottom:.35em}
