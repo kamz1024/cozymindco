@@ -84,14 +84,13 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;accen
 .hero img{position:absolute;inset:0;width:100%;height:100%}
 .hero canvas,.hero svg{position:absolute;inset:0;width:100%;height:100%}
 .hero canvas{pointer-events:none}
+.door,.dcard{-webkit-tap-highlight-color:transparent}
 .door{cursor:pointer;outline:none}
 .door .hit{fill:transparent}
 .door .wash{opacity:0;mix-blend-mode:soft-light;transition:opacity .45s ease}
 .door .halo{fill:none;stroke:var(--champ);stroke-width:10;opacity:0;transition:opacity .35s ease}
 .door .rim{fill:none;stroke:var(--ivory);stroke-width:2.4;opacity:0;transition:opacity .35s ease}
 .door:hover .wash,.door:focus-visible .wash{opacity:1}
-.door:hover .halo{opacity:.8}
-.door:hover .rim{opacity:.55}
 .door:focus-visible .halo{opacity:1}
 .door:focus-visible .rim{opacity:1;stroke-width:4}
 .m-home{display:none}
