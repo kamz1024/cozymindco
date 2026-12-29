@@ -1,4 +1,4 @@
-{%- comment -%} One block per community. The join form creates a subscribed customer tagged with the community's tag, which starts that community's welcome email. {%- endcomment -%}
+{%- comment -%} One block per community. The join form creates a subscribed customer tagged with the community's tag, which alerts the team. Adding the tag "approved" to the customer sends the WhatsApp invitation (Shopify Flow). {%- endcomment -%}
 <section class="band">
   <div class="wrap">
     {%- for block in section.blocks -%}
@@ -12,7 +12,7 @@
           {%- form 'customer', id: block.id, class: 'nform', style: 'margin-top:14px' -%}
             <input type="hidden" name="contact[tags]" value="community,{{ block.settings.tag }}">
             {%- if form.posted_successfully? -%}
-              <p class="ok" role="status">Welcome to {{ block.settings.name }}. A host will email you the invitation.</p>
+              <p class="ok" role="status">Thank you for asking to join {{ block.settings.name }}. We will review your request and email you the invitation.</p>
             {%- else -%}
               <label class="sr" for="n-{{ block.id }}">First name</label>
               <input id="n-{{ block.id }}" type="text" name="contact[first_name]" autocomplete="given-name" placeholder="First name" required>
