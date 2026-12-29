@@ -11,7 +11,7 @@
       <svg aria-hidden="true"><use href="#p-journal"/></svg>
     {%- endif -%}
     <div class="tags">
-      {%- if product.tags contains 'digital' or v.requires_shipping == false -%}<span class="badge green">Digital</span>{%- endif -%}
+      {%- if product.tags contains 'digital' -%}<span class="badge green">Digital</span>{%- endif -%}
       {%- if product.tags contains 'limited' -%}<span class="badge blush">Limited</span>{%- endif -%}
       {%- if product.tags contains 'seasonal' -%}<span class="badge">Seasonal</span>{%- endif -%}
       {%- unless product.available -%}<span class="badge blush">Sold out</span>{%- endunless -%}

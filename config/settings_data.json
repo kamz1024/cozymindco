@@ -1,1 +1,8 @@
-{ "current": { "low_stock_threshold": 5 }, "presets": {} }
+{
+  "current": {
+    "low_stock_threshold": 5,
+    "contact_email": "info@thecozymindco.com",
+    "instagram_url": "https://www.instagram.com/thecozymindco/"
+  },
+  "presets": {}
+}

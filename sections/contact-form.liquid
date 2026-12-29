@@ -5,6 +5,7 @@
       <div class="rte">{{ section.settings.text }}</div>
       <p>
         {%- if settings.contact_email != blank -%}<a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a><br>{%- endif -%}
+        {%- if settings.instagram_url != blank -%}<a href="{{ settings.instagram_url }}" target="_blank" rel="noopener">Instagram</a><br>{%- endif -%}
         {%- if settings.whatsapp_number != blank -%}<a href="https://wa.me/{{ settings.whatsapp_number | remove: '+' | remove: ' ' }}">WhatsApp {{ settings.whatsapp_number }}</a>{%- endif -%}
       </p>
     </div>

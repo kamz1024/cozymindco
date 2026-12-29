@@ -5,7 +5,7 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "doors": { "type": "menu", "settings": { "heading": "The five doors", "menu": "main-menu" } },
+        "doors": { "type": "menu", "settings": { "heading": "Explore", "menu": "main-menu" } },
         "help": { "type": "menu", "settings": { "heading": "Help & about", "menu": "footer" } },
         "policies": { "type": "menu", "settings": { "heading": "Policies", "menu": "policies" } }
       },
