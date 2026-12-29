@@ -19,6 +19,7 @@
               <label class="sr" for="e-{{ block.id }}">Email</label>
               <input id="e-{{ block.id }}" type="email" name="contact[email]" autocomplete="email" placeholder="Email" required>
               <button class="btn" type="submit" style="grid-column:1/-1">{{ block.settings.cta }}</button>
+              <p class="small" style="grid-column:1/-1;margin:0">By asking to join, you agree to our <a href="{{ shop.terms_of_service.url }}">community rules</a> and to receive emails from The Cozy Mind Co., including your invitation and our newsletter. You can unsubscribe at any time. See our <a href="{{ shop.privacy_policy.url }}">privacy policy</a>.</p>
               {%- if form.errors -%}<p class="err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
             {%- endif -%}
           {%- endform -%}
