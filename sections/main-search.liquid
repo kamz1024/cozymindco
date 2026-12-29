@@ -4,6 +4,7 @@
   <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex;gap:8px;max-width:620px">
     <label class="sr" for="q">Search products, workshops, retreats and pages</label>
     <input id="q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Try journal, washi, retreat, writing…">
+    <input type="hidden" name="type" value="product,page">
     <input type="hidden" name="options[prefix]" value="last">
     <button class="btn" type="submit">Search</button>
   </form>
@@ -20,7 +21,7 @@
             <article class="card"><span class="pcat">{{ item.object_type | capitalize }}</span><a class="pname" href="{{ item.url }}" style="position:static">{{ item.title }}</a><p class="small">{{ item.content | strip_html | truncatewords: 24 }}</p></article>
           {%- endif -%}
         {%- else -%}
-          <div class="empty"><p>Nothing found. Try a shorter word, such as journal or retreat.</p></div>
+          <div class="empty"><p>Nothing found. Try a shorter word, such as journal or retreat.</p><p>For delivery, returns and bookings, see the <a href="{% render 'door-urls', door: 'faq' %}">FAQ</a> or <a href="{% render 'door-urls', door: 'contact' %}">write to us</a>.</p></div>
         {%- endfor -%}
       </div>
       {%- if paginate.pages > 1 -%}<nav class="chips" style="margin-top:24px" aria-label="Pages">{{ paginate | default_pagination }}</nav>{%- endif -%}

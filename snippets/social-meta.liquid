@@ -1,0 +1,38 @@
+{%- comment -%} Tab icon, search description and link preview tags for every layout. Pass: description (optional) when the page has none. A favicon picked in theme settings, a page description set in admin and a product photo all win over the defaults here. {%- endcomment -%}
+{%- liquid
+  assign meta_description = page_description
+  if meta_description == blank and template.name == 'index'
+    assign meta_description = 'Stationery, journals and creative kits, with workshops, retreats and a community for readers, journallers and writers. Step inside our enchanted library.'
+  endif
+  if meta_description == blank
+    assign meta_description = description
+  endif
+  assign share_title = page_title | default: shop.name
+  assign share_type = 'website'
+  if template.name == 'product'
+    assign share_type = 'product'
+  endif
+-%}
+{%- if meta_description != blank %}
+  <meta name="description" content="{{ meta_description | strip_html | strip_newlines | strip | escape }}">
+  <meta property="og:description" content="{{ meta_description | strip_html | strip_newlines | strip | truncate: 200 | escape }}">
+{%- endif %}
+  <meta property="og:site_name" content="{{ shop.name | escape }}">
+  <meta property="og:title" content="{{ share_title | escape }}">
+  <meta property="og:type" content="{{ share_type }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+{%- if template.name == 'product' and product.featured_image %}
+  <meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">
+{%- else %}
+  <meta property="og:image" content="https:{{ 'share.jpg' | asset_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Cozy Mind Co. enchanted library with five carved wooden doors">
+{%- endif %}
+  <meta name="twitter:card" content="summary_large_image">
+{%- if settings.favicon %}
+  <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 192, height: 192 }}">
+{%- else %}
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ 'favicon.png' | asset_url }}">
+  <link rel="apple-touch-icon" href="{{ 'favicon.png' | asset_url }}">
+{%- endif %}
