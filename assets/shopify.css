@@ -24,11 +24,20 @@
 .co>.empty{grid-column:1/-1}
 
 /* link-in-bio page */
-.links-page{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 20px;background:radial-gradient(120% 160% at 0% 0%,#F8EFE1 0,#EFE1CB 58%,#E8D6BB 100%)}
-.links-card{width:100%;max-width:440px;text-align:center}
-.links-logo{width:150px;height:auto;margin:0 auto 12px}
-.links-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
-.links-list .btn{width:100%;min-height:56px;font-size:17px}
+.tpl-links{background:#032C03}
+.links-page{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:12px 0;background:#032C03 center/256px}
+.links-card{container-type:inline-size;width:min(100%,540px,max(360px,63svh));text-align:center}
+.links-card img{width:100%;height:auto}
+.links-card h1{margin:0;line-height:0}
+.links-mid{margin:-1px 0;min-height:69.4cqw;padding:1.2cqw 20.5cqw 2.5cqw;display:flex;flex-direction:column;justify-content:center;gap:4cqw;background:center/100% 100% no-repeat}
+.links-tag{margin:0;font:600 clamp(18px,5.6cqw,30px)/1.2 "Dancing Script",var(--serif);color:#FCE4BE;text-shadow:0 1px 3px #000a;text-wrap:balance}
+.links-list{list-style:none;margin:0;padding:0;display:grid;gap:2.9cqw}
+.links-btn{--fill:#032C03;display:flex;align-items:center;justify-content:center;gap:8px;min-height:max(46px,12.4cqw);padding:6px 8px;border:2px solid transparent;border-radius:12px;background:linear-gradient(var(--fill),var(--fill)) padding-box,linear-gradient(135deg,#F8E29A,#B67F2B 35%,#F6DA8C 60%,#A8701F) border-box;box-shadow:0 3px 8px #0007;color:#FCE9CB;font:600 clamp(14.5px,4.5cqw,23px)/1.1 var(--serif);text-decoration:none;transition:filter .2s,transform .2s}
+.links-btn.main{--fill:#FFFCF5;color:#0B3316}
+.links-btn:hover{color:#FFF6E3;--fill:#0A4513}
+.links-btn.main:hover{color:#0B3316;--fill:#FBE9C4}
+.links-btn:focus-visible{outline:3px solid #FFF1C9;outline-offset:3px;border-radius:12px}
+.links-btn .si{width:20px;height:20px}
 /* Policy pages: Shopify's /policies/* and the workshop, retreat, digital and disclaimer pages */
 .shopify-policy__container{max-width:812px;padding:clamp(36px,5vw,72px) 16px;margin:0 auto}
 .shopify-policy__title{text-align:left}
