@@ -13,7 +13,7 @@
   {%- if template.name == 'index' -%}<link rel="preload" as="image" href="{{ 'hero.webp' | asset_url }}" fetchpriority="high">{%- endif -%}
   {{ 'base.css' | asset_url | stylesheet_tag }}
   {{ 'shopify.css' | asset_url | stylesheet_tag }}
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":{{ shop.name | json }},"url":{{ shop.url | json }},"slogan":"Creative Paper to Inner Well-being.","areaServed":"AE"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":{{ shop.name | json }},"url":{{ shop.url | json }},"slogan":"A World of Cozy and Creative Discoveries","areaServed":"AE"}</script>
   {{ content_for_header }}
 </head>
 <body class="tpl-{{ template.name }}{% if template.suffix %} tpl-{{ template.suffix }}{% endif %}">
