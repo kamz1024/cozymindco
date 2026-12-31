@@ -31,6 +31,8 @@
 .links-card h1{margin:0;line-height:0}
 .links-mid{margin:-1px 0;min-height:69.4cqw;padding:1.2cqw 20.5cqw 2.5cqw;display:flex;flex-direction:column;justify-content:center;gap:4cqw;background:center/100% 100% no-repeat}
 .links-tag{margin:0;font:600 clamp(18px,5.6cqw,30px)/1.2 "Dancing Script",var(--serif);color:#FCE4BE;text-shadow:0 1px 3px #000a;text-wrap:balance}
+.links-end{position:relative}
+.links-end p{position:absolute;inset:0 25cqw auto;height:11cqw;margin:0;display:grid;place-content:center;font:600 4.5cqw/1.05 "Dancing Script",var(--serif);color:#FCE4BE;text-shadow:0 1px 3px #000a;text-wrap:balance}
 .links-list{list-style:none;margin:0;padding:0;display:grid;gap:2.9cqw}
 .links-btn{--fill:#032C03;display:flex;align-items:center;justify-content:center;gap:8px;min-height:max(46px,12.4cqw);padding:6px 8px;border:2px solid transparent;border-radius:12px;background:linear-gradient(var(--fill),var(--fill)) padding-box,linear-gradient(135deg,#F8E29A,#B67F2B 35%,#F6DA8C 60%,#A8701F) border-box;box-shadow:0 3px 8px #0007;color:#FCE9CB;font:600 clamp(14.5px,4.5cqw,23px)/1.1 var(--serif);text-decoration:none;transition:filter .2s,transform .2s}
 .links-btn.main{--fill:#FFFCF5;color:#0B3316}

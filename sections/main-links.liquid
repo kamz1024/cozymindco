@@ -22,14 +22,15 @@
       {%- endfor -%}
     </ul>
     </div>
-    <img src="{{ 'links-bottom.webp' | asset_url }}" alt="We'd love to welcome you into our community." width="1024" height="280">
+    <div class="links-end"><img src="{{ 'links-bottom.webp' | asset_url }}" alt="" width="1024" height="280">{%- if section.settings.closing != blank -%}<p>{{ section.settings.closing }}</p>{%- endif -%}</div>
   </div>
 </section>
 {% schema %}
 {
   "name": "Links",
   "settings": [
-    { "type": "text", "id": "tagline", "label": "Tagline", "default": "A World of Cozy and Creative Discoveries" }
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "A World of Cozy and Creative Discoveries" },
+    { "type": "text", "id": "closing", "label": "Closing line", "default": "Your enchanted journey begins here" }
   ],
   "blocks": [
     { "type": "link", "name": "Link", "settings": [

@@ -9,7 +9,7 @@
         "whatsapp": { "type": "link", "settings": { "label": "Join our WhatsApp group", "url": "https://chat.whatsapp.com/KDag5QRqcJs89y9q7ZgABr?s=cl&p=a&iam=2", "icon": "chat" } }
       },
       "block_order": ["website", "instagram", "whatsapp"],
-      "settings": { "tagline": "A World of Cozy and Creative Discoveries" }
+      "settings": { "tagline": "A World of Cozy and Creative Discoveries", "closing": "Your enchanted journey begins here" }
     }
   },
   "order": ["main"]
