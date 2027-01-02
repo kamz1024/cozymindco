@@ -26,15 +26,15 @@
 /* link-in-bio page */
 .tpl-links{background:#032C03}
 .links-page{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:12px 0;background:#032C03 center/256px}
-.links-card{container-type:inline-size;width:min(100%,540px,max(360px,63svh));text-align:center}
+.links-card{container-type:inline-size;width:min(100%,540px,max(360px,62svh));text-align:center}
 .links-card img{width:100%;height:auto}
 .links-card h1{margin:0;line-height:0}
-.links-mid{margin:-1px 0;min-height:69.4cqw;padding:1.2cqw 20.5cqw 2.5cqw;display:flex;flex-direction:column;justify-content:center;gap:4cqw;background:center/100% 100% no-repeat}
-.links-tag{margin:0;font:600 clamp(18px,5.6cqw,30px)/1.2 "Dancing Script",var(--serif);color:#FCE4BE;text-shadow:0 1px 3px #000a;text-wrap:balance}
+.links-mid{margin:-1px 0;min-height:54.7cqw;padding:.5cqw 19.5cqw 2.6cqw;display:flex;flex-direction:column;justify-content:center;gap:3.2cqw;background:center/100% 100% no-repeat}
+.links-tag{margin:0;font:400 clamp(17px,5.3cqw,29px)/1.2 Playball,var(--serif);color:#FCE4BE;text-shadow:0 1px 3px #000a;text-wrap:balance}
 .links-end{position:relative}
-.links-end p{position:absolute;inset:0 25cqw auto;height:11cqw;margin:0;display:grid;place-content:center;font:600 4.5cqw/1.05 "Dancing Script",var(--serif);color:#FCE4BE;text-shadow:0 1px 3px #000a;text-wrap:balance}
-.links-list{list-style:none;margin:0;padding:0;display:grid;gap:2.9cqw}
-.links-btn{--fill:#032C03;display:flex;align-items:center;justify-content:center;gap:8px;min-height:max(46px,12.4cqw);padding:6px 8px;border:2px solid transparent;border-radius:12px;background:linear-gradient(var(--fill),var(--fill)) padding-box,linear-gradient(135deg,#F8E29A,#B67F2B 35%,#F6DA8C 60%,#A8701F) border-box;box-shadow:0 3px 8px #0007;color:#FCE9CB;font:600 clamp(14.5px,4.5cqw,23px)/1.1 var(--serif);text-decoration:none;transition:filter .2s,transform .2s}
+.links-end p{position:absolute;inset:0 22cqw auto;height:10.5cqw;margin:0;display:grid;place-content:center;font:400 4.5cqw/1.15 Playball,var(--serif);color:#FCE4BE;text-shadow:0 1px 3px #000a;text-wrap:balance}
+.links-list{list-style:none;margin:0;padding:0;display:grid;gap:2.6cqw}
+.links-btn{--fill:#032C03;display:flex;align-items:center;justify-content:center;gap:8px;min-height:max(46px,11.8cqw);padding:6px 8px;border:2px solid transparent;border-radius:12px;background:linear-gradient(var(--fill),var(--fill)) padding-box,linear-gradient(135deg,#F8E29A,#B67F2B 35%,#F6DA8C 60%,#A8701F) border-box;box-shadow:0 3px 8px #0007;color:#FCE9CB;font:400 clamp(14.5px,4.5cqw,24px)/1.1 Playball,var(--serif);text-decoration:none;transition:filter .2s,transform .2s}
 .links-btn.main{--fill:#FFFCF5;color:#0B3316}
 .links-btn:hover{color:#FFF6E3;--fill:#0A4513}
 .links-btn.main:hover{color:#0B3316;--fill:#FBE9C4}

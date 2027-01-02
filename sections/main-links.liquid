@@ -1,7 +1,7 @@
 {%- comment -%} The frame is the client's poster artwork cut into top, middle and bottom. Only the middle stretches when links are added. {%- endcomment -%}
 <section class="links-page" style="background-image:url({{ 'links-felt.webp' | asset_url }})">
   <div class="links-card">
-    <h1><img src="{{ 'links-top.webp' | asset_url }}" alt="{{ shop.name | escape }}" width="1600" height="853" fetchpriority="high"></h1>
+    <h1><img src="{{ 'links-top.webp' | asset_url }}" alt="{{ shop.name | escape }}" width="1600" height="1024" fetchpriority="high"></h1>
     <div class="links-mid" style="background-image:url({{ 'links-mid.webp' | asset_url }})">
     {%- if section.settings.tagline != blank -%}<p class="links-tag">{{ section.settings.tagline }}</p>{%- endif -%}
     <ul class="links-list" role="list">
@@ -22,7 +22,7 @@
       {%- endfor -%}
     </ul>
     </div>
-    <div class="links-end"><img src="{{ 'links-bottom.webp' | asset_url }}" alt="" width="1600" height="438">{%- if section.settings.closing != blank -%}<p>{{ section.settings.closing }}</p>{%- endif -%}</div>
+    <div class="links-end"><img src="{{ 'links-bottom.webp' | asset_url }}" alt="" width="1600" height="501">{%- if section.settings.closing != blank -%}<p>{{ section.settings.closing }}</p>{%- endif -%}</div>
   </div>
 </section>
 {% schema %}
